@@ -54,6 +54,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .hero-who{margin-top:10px;font-size:0.78rem;letter-spacing:0.14em;color:#7A7490;text-shadow:0 1px 10px rgba(251,245,238,0.8);}
 .hero-map{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;background:rgba(251,245,238,0.88);border:1px solid rgba(59,52,80,0.18);border-radius:999px;text-decoration:none;color:var(--ink);font-family:var(--mincho);font-weight:600;letter-spacing:0.08em;font-size:0.92rem;box-shadow:0 6px 18px -10px rgba(60,40,80,0.4);transition:transform .2s}
 .hero-map:hover{transform:translateY(-2px)}
+.hero-sns{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+.hero-sns a{font-family:var(--en);font-size:0.74rem;letter-spacing:0.14em;border:0.5px solid rgba(59,52,80,0.3);border-radius:20px;padding:6px 15px;color:var(--ink);background:rgba(251,245,238,0.75);text-decoration:none;transition:border-color .25s,color .25s;}
+.hero-sns a:hover{border-color:var(--swallow);color:var(--swallow);}
+@media(max-width:820px){.hero-sns{justify-content:center;}}
 .hero-map img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none}
 .hero-map span{display:flex;flex-direction:column;line-height:1.4;text-align:left}
 .hero-map small{font-family:var(--sans,inherit);font-weight:400;font-size:0.68rem;letter-spacing:0.14em;color:var(--vermilion)}
@@ -260,6 +264,12 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
       <a class="btn btn-line" href="#contact">ご相談はこちら</a>
     </div>
     <a class="hero-map" href="map/"><img src="assets/map/edo.jpg" alt="" loading="lazy"><span><small>3D模型・35本</small>動く歴史地図で遊ぶ →</span></a>
+    <div class="hero-sns">
+      <a href="https://x.com/kurumirekishi" target="_blank" rel="noopener">X</a>
+      <a href="https://www.instagram.com/kurumi_rekishi/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@His-tori-K" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://note.com/rssh613k" target="_blank" rel="noopener">note</a>
+    </div>
   </div>
 </header>
 
