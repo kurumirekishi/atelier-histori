@@ -172,9 +172,9 @@
 <header class="plaque">
   <div class="head-row">
     <div class="daisen"><h1>静岡</h1><span class="seal">ひす鳥</span></div>
-    <p class="sub">神話の土地は、<br>掘ったら<br>ほんとうに出てきた。</p>
+    <p class="sub">道を通った人が、<br>茶畑を<br>ひらいた。</p>
   </div>
-  <div class="meta">弥生〜いま ・ 北が上 ・ 標高＝国土地理院（高さ2倍） ・ 本殿は1.6倍 ・ 印は大きく強調 ・ 線は目安</div>
+  <div class="meta">縄文〜いま ・ 北が上 ・ 標高＝国土地理院（高さ2倍） ・ 模型と印は大きく強調 ・ 線は目安</div>
   <nav class="tools" aria-label="表示">
     <div class="grp">
       <button id="bXray"><span class="sw"></span>名前をすべて</button>
@@ -184,7 +184,7 @@
     <div class="vl">視点</div>
     <div class="grp">
       <button data-view="bird">鳥瞰</button>
-      <button data-view="castle">本殿へ寄る</button>
+      <button data-view="castle">駿府城へ寄る</button>
       <button data-view="top">真上</button>
       <button data-view="section">断面</button>
     </div>
@@ -945,6 +945,7 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
 /* 凡例（下に色の丸・その拍に出ている色だけ） */
 const LGI={road:[TK_C,'東海道（道すじは目安）'],shuku:['#f4efe2','宿場'],cha:[CHA_C,'お茶の道（目安）'],ppl:[JIN_C,'人の行き来（模式）']};
 const LG_BY={UTSU:['road'],SHUKU:['road','shuku'],OURAI:['road','ppl'],MAKI:['ppl'],PORT:['cha']};
+$('legend').innerHTML=Object.values(LGI).filter((v,i,a)=>a.findIndex(w=>w[1]===v[1])===i).map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');   /* 横の凡例＝この模型の色（下の凡例と同じもと）。出雲の凡例が残っていたのを直した（11/30 読者の指摘・内匠寮） */
 function drawLegendK(ctx,W,Hh,u,vert,t){ const i=clamp(Math.round(t),0,NS-1), items=(LG_BY[BEATS[i].k]||[]).map(k=>LGI[k]); const a=(1-ss(0.25,0.48,Math.abs(t-i)))*(1-ENDF); if(!items.length||a<0.01) return; ctx.save(); ctx.globalAlpha*=a;
   ctx.font=`700 ${29*u}px "Zen Old Mincho", serif`; ctx.textBaseline='middle'; const tw=items.reduce((s2,[c,n])=>s2+ctx.measureText(n).width+62*u,0); let x=Math.max(60*u,(W-tw)/2); const yy=vert?Hh*0.9:Hh-60*u;
   ctx.fillStyle='rgba(246,239,222,.9)'; ctx.fillRect(x-18*u,yy-30*u,tw+20*u,60*u); if(window.__RC) window.__LG=[x-18*u,yy-30*u,tw+20*u,60*u];
@@ -1132,7 +1133,7 @@ const pct=t=>(t/(NS-1)*100);
 EVENTS.forEach(ev=>{ if(ev.t<0||ev.t>NS-1) return; const d=document.createElement('div'); d.className='tick'+(ev.kind?' '+ev.kind:''); d.style.left=pct(ev.t)+'%'; d.title=ev.disp+' '+ev.text; track.appendChild(d); });
 const nodes=STOPS.map((s,i)=>{ const b=document.createElement('button'); b.className='node'+(s.bury?' bury':''); b.style.left=pct(i)+'%'; b.innerHTML=`<span class="ny">${s.ny}</span><span class="dot"></span><span class="ne">${s.short}</span>`; b.setAttribute('aria-label',s.era+' '+s.ny);
   b.addEventListener('pointerdown',e=>e.stopPropagation()); b.addEventListener('click',()=>{ stopPlay(); jump(i,1.8); }); track.appendChild(b); return b; });
-$('legend').innerHTML=[['#d9b8f5','ラベンダー＝国引きの綱（言い伝え）'],['#c9a24a','青銅＝青銅器'],['#f4efe2','白＝伝わる48mの本殿（模式）'],['#b58a5e','茶＝たたらで削った山'],['#d4a017','金＝神さまの道（模式）']].map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');
+$('legend').innerHTML=[].map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');
 
 let T=0, lastT=null, lastStop=-1, tw=null, playing=false, holdUntil=0;
 const easeIO=u=>u<0.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
