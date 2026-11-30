@@ -962,7 +962,7 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
 /* 凡例（下に色の丸・その拍に出ている色だけ） */
 const LGI={cal:[CAL_C,'熊野カルデラ（目安）'],shell:[STONE_C,'貝塚'],kami:[KAMI_C,'熊野への道'],hotoke:[HOTOKE_C,'高野山への道'],kohe:[HOTOKE_C,'高野山と熊野をむすぶ道'],choishi:[STONE_C,'町石'],mikan:[MIKAN_COL,'みかん畑（目安）'],wh:[WHG_C,'世界遺産'],giahs:[GIAHS_C,'世界農業遺産（目安）']};
 const LG_BY={CALDERA:['cal'],GYOKO:['kami'],CHOISHI:['hotoke','choishi'],ARI:['kami','kohe'],MIKAN:['mikan'],WH:['wh'],GIAHS:['mikan','giahs'],NOW:['kami']};
-$('legend').innerHTML=Object.values(LGI).filter((v,i,a)=>a.findIndex(w=>w[1]===v[1])===i).map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');   /* 横の凡例＝この模型の色（下の凡例と同じもと）。出雲の凡例が残っていたのを直した（11/30 読者の指摘・内匠寮） */
+$('legend').innerHTML=[...new Set(Object.values(LG_BY).flat())].map(k=>LGI[k]).filter((v,i,a)=>a.findIndex(w=>w[1]===v[1])===i).map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');   /* 横の凡例＝この模型の色（下の凡例と同じもと）。出雲の凡例が残っていたのを直した（11/30 読者の指摘・内匠寮） */
 function drawLegendK(ctx,W,Hh,u,vert,t){ const i=clamp(Math.round(t),0,NS-1), items=(LG_BY[BEATS[i].k]||[]).map(k=>LGI[k]); const a=(1-ss(0.25,0.48,Math.abs(t-i)))*(1-ENDF); if(!items.length||a<0.01) return; ctx.save(); ctx.globalAlpha*=a;
   ctx.font=`700 ${29*u}px "Zen Old Mincho", serif`; ctx.textBaseline='middle'; const tw=items.reduce((s2,[c,n])=>s2+ctx.measureText(n).width+62*u,0); let x=Math.max(60*u,(W-tw)/2); const yy=vert?Hh*0.9:Hh-60*u;
   ctx.fillStyle='rgba(246,239,222,.9)'; ctx.fillRect(x-18*u,yy-30*u,tw+20*u,60*u); if(window.__RC) window.__LG=[x-18*u,yy-30*u,tw+20*u,60*u];

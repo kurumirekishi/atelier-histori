@@ -945,7 +945,7 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
 /* 凡例（下に色の丸・その拍に出ている色だけ） */
 const LGI={road:[TK_C,'東海道（道すじは目安）'],shuku:['#f4efe2','宿場'],cha:[CHA_C,'お茶の道（目安）'],ppl:[JIN_C,'人の行き来（模式）']};
 const LG_BY={UTSU:['road'],SHUKU:['road','shuku'],OURAI:['road','ppl'],MAKI:['ppl'],PORT:['cha']};
-$('legend').innerHTML=Object.values(LGI).filter((v,i,a)=>a.findIndex(w=>w[1]===v[1])===i).map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');   /* 横の凡例＝この模型の色（下の凡例と同じもと）。出雲の凡例が残っていたのを直した（11/30 読者の指摘・内匠寮） */
+$('legend').innerHTML=[...new Set(Object.values(LG_BY).flat())].map(k=>LGI[k]).filter((v,i,a)=>a.findIndex(w=>w[1]===v[1])===i).map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');   /* 横の凡例＝この模型の色（下の凡例と同じもと）。出雲の凡例が残っていたのを直した（11/30 読者の指摘・内匠寮） */
 function drawLegendK(ctx,W,Hh,u,vert,t){ const i=clamp(Math.round(t),0,NS-1), items=(LG_BY[BEATS[i].k]||[]).map(k=>LGI[k]); const a=(1-ss(0.25,0.48,Math.abs(t-i)))*(1-ENDF); if(!items.length||a<0.01) return; ctx.save(); ctx.globalAlpha*=a;
   ctx.font=`700 ${29*u}px "Zen Old Mincho", serif`; ctx.textBaseline='middle'; const tw=items.reduce((s2,[c,n])=>s2+ctx.measureText(n).width+62*u,0); let x=Math.max(60*u,(W-tw)/2); const yy=vert?Hh*0.9:Hh-60*u;
   ctx.fillStyle='rgba(246,239,222,.9)'; ctx.fillRect(x-18*u,yy-30*u,tw+20*u,60*u); if(window.__RC) window.__LG=[x-18*u,yy-30*u,tw+20*u,60*u];
