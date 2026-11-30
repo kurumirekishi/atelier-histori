@@ -1152,7 +1152,6 @@ const pct=t=>(t/(NS-1)*100);
 EVENTS.forEach(ev=>{ if(ev.t<0||ev.t>NS-1) return; const d=document.createElement('div'); d.className='tick'+(ev.kind?' '+ev.kind:''); d.style.left=pct(ev.t)+'%'; d.title=ev.disp+' '+ev.text; track.appendChild(d); });
 const nodes=STOPS.map((s,i)=>{ const b=document.createElement('button'); b.className='node'+(s.bury?' bury':''); b.style.left=pct(i)+'%'; b.innerHTML=`<span class="ny">${s.ny}</span><span class="dot"></span><span class="ne">${s.short}</span>`; b.setAttribute('aria-label',s.era+' '+s.ny);
   b.addEventListener('pointerdown',e=>e.stopPropagation()); b.addEventListener('click',()=>{ stopPlay(); jump(i,1.8); }); track.appendChild(b); return b; });
-$('legend').innerHTML=[].map(([c,n])=>`<li><s style="background:${c}"></s>${n}</li>`).join('');
 
 let T=0, lastT=null, lastStop=-1, tw=null, playing=false, holdUntil=0;
 const easeIO=u=>u<0.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
