@@ -147,6 +147,11 @@ section{padding:92px 8vw;}
 .work-desc{font-size:0.82rem;color:var(--ink-soft);line-height:1.9;}
 .work-link{margin-top:auto;font-size:0.75rem;letter-spacing:0.14em;color:var(--swallow);}
 .work-link:hover{text-decoration:underline;}
+.work.wide{grid-column:1/-1;}
+@media(min-width:860px){.work.wide{flex-direction:row;align-items:stretch;}.work.wide .work-media{flex:0 0 56%;margin:22px 0 22px 22px;}.work.wide .work-body{padding:26px 28px;justify-content:center;}.work.wide .work-title{font-size:1.25rem;}}
+.dj-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.dj-links a{font-family:var(--en);font-size:0.74rem;letter-spacing:0.14em;border:0.5px solid rgba(59,52,80,0.3);border-radius:20px;padding:5px 15px;color:var(--ink);background:#fff;}
+.dj-links a:hover{border-color:var(--swallow);color:var(--swallow);}
 .spotify-card{padding:0;background:var(--cream);}
 .spotify-card iframe{border:0;width:100%;height:100%;min-height:352px;display:block;}
 .works-more{text-align:center;margin-top:48px;}
@@ -319,6 +324,36 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
     </div>
 
     <div class="cat rv">
+      <div class="cat-head"><span class="cat-en">Digital Castle Town</span><span class="cat-ja">デジタル城下町（運営メンバー）</span></div>
+      <div class="grid">
+        <div class="work wide">
+          <div class="work-media">
+            <video src="assets/cm.mp4" controls preload="metadata" playsinline></video>
+          </div>
+          <div class="work-body">
+            <span class="work-badge prize">2024年5月〜 運営メンバー</span>
+            <div class="work-title">デジタル城下町 ― お城めぐりのアプリ ―</div>
+            <p class="work-desc">お城の現地のパネルやアプリの配布で「町民証」を集める、お城好きのためのアプリ。運営メンバーとして、公式X・Instagram・アプリの管理・LINE配信を担当しています。お城を空から見るリール、週末のお城イベントのまとめ、ランキングなど、毎日の発信を企画から制作まで。このCMも制作しました。</p>
+            <div class="dj-links">
+              <a href="https://jkrs.jp/" target="_blank" rel="noopener">公式サイト</a>
+              <a href="https://x.com/digitaljokers" target="_blank" rel="noopener">X</a>
+              <a href="https://www.instagram.com/digitaljokers_makami/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+        </div>
+        <a class="work" href="https://note.com/digitaljokers/n/n6e54d451b6af" target="_blank" rel="noopener">
+          <div class="work-media"><img src="assets/matsue.jpg" alt="松江城前に勢揃いした、まつえ時代案内人の武者たち" loading="lazy"></div>
+          <div class="work-body">
+            <span class="work-badge">Interview</span>
+            <div class="work-title">松江市インタビュー記事</div>
+            <p class="work-desc">松江の人たちが持つ、土地やお城への愛情と熱量。イベントそのものだけでなく、裏側の想いや情熱を多くの人に届けたいと思い執筆しました。</p>
+            <span class="work-link">noteで読む</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="cat rv">
       <div class="cat-head"><span class="cat-en">History &times; Music</span><span class="cat-ja">歴史 × 音楽</span></div>
       <div class="grid">
         <a class="work" href="video/#oto">
@@ -391,8 +426,17 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
     </div>
 
     <div class="cat rv">
-      <div class="cat-head"><span class="cat-en">Game &amp; Interactive</span><span class="cat-ja">ゲーム・インタラクティブ</span></div>
+      <div class="cat-head"><span class="cat-en">Original Projects</span><span class="cat-ja">自主制作（ゲーム・欲望博物館）</span></div>
       <div class="grid">
+        <a class="work" href="https://museum.his-tori.com/" target="_blank" rel="noopener">
+          <div class="work-media"><img src="assets/moh-hero.jpg" alt="欲望博物館 Museum of Hungers — 夜の博物館を歩く欲望たちの行列と案内人の猫" loading="lazy"></div>
+          <div class="work-body">
+            <span class="work-badge prize">2026.8.4 開館</span>
+            <div class="work-title">欲望博物館 ― Museum of Hungers ―</div>
+            <p class="work-desc">「人類の欲望を収蔵する博物館」。13曲のメタルアルバム・MV・Webサイト・立体模型を束ねた、歴史×音楽の自主制作プロジェクト。企画・作詞作曲・映像・サイト制作まで一貫して手がけています。表題曲のMVは、館内の映像室で上映中。</p>
+            <span class="work-link">博物館へ入る</span>
+          </div>
+        </a>
         <a class="work" href="roton/" target="_blank" rel="noopener">
           <div class="work-media"><img src="assets/roton-thumb.jpg" alt="帰ってきたロトンインザサマー！？ タイトル画面 — 花火の上がる夜の街" loading="lazy"><div class="play"><span></span></div></div>
           <div class="work-body">
@@ -406,42 +450,8 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
     </div>
 
     <div class="cat rv">
-      <div class="cat-head"><span class="cat-en">Museum of Hungers</span><span class="cat-ja">欲望博物館（自主プロジェクト）</span></div>
-      <div class="grid">
-        <a class="work" style="grid-column:1/-1;" href="https://museum.his-tori.com/" target="_blank" rel="noopener">
-          <div class="work-media"><img src="assets/moh-hero.jpg" alt="欲望博物館 Museum of Hungers — 夜の博物館を歩く欲望たちの行列と案内人の猫" loading="lazy"></div>
-          <div class="work-body">
-            <span class="work-badge prize">2026.8.4 開館</span>
-            <div class="work-title">欲望博物館 ― Museum of Hungers ―</div>
-            <p class="work-desc">「人類の欲望を収蔵する博物館」。13曲のメタルアルバム・MV・Webサイト・立体模型を束ねた、歴史×音楽の自主制作プロジェクト。企画・作詞作曲・映像・サイト制作まで一貫して手がけています。表題曲のMVは、館内の映像室で上映中。</p>
-            <span class="work-link">博物館へ入る</span>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <div class="cat rv">
       <div class="cat-head"><span class="cat-en">Local &amp; Community</span><span class="cat-ja">地域・応援</span></div>
       <div class="grid">
-        <div class="work">
-          <div class="work-media">
-            <video src="assets/cm.mp4" controls preload="metadata" playsinline></video>
-          </div>
-          <div class="work-body">
-            <span class="work-badge">CM Movie</span>
-            <div class="work-title">デジタル城下町CM</div>
-            <p class="work-desc">お城や城下町を楽しみ、地域を盛り上げるプロジェクト。もっと多くの人に伝えたくて制作しました。</p>
-          </div>
-        </div>
-        <a class="work" href="https://note.com/digitaljokers/n/n6e54d451b6af" target="_blank" rel="noopener">
-          <div class="work-media"><img src="assets/matsue.jpg" alt="松江城前に勢揃いした、まつえ時代案内人の武者たち" loading="lazy"></div>
-          <div class="work-body">
-            <span class="work-badge">Interview</span>
-            <div class="work-title">松江市インタビュー記事</div>
-            <p class="work-desc">松江の人たちが持つ、土地やお城への愛情と熱量。イベントそのものだけでなく、裏側の想いや情熱を多くの人に届けたいと思い執筆しました。</p>
-            <span class="work-link">noteで読む</span>
-          </div>
-        </a>
         <div class="work">
           <div class="work-media pad"><img src="assets/otsu.jpg" alt="おーつーさんのnote部・ファンミーティング・推し本企画のデザイン制作物" loading="lazy"></div>
           <div class="work-body">
