@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作っている途中を、メールで｜Atelier ひす鳥</title>
+<meta name="description" content="AIと3D（Blender・Three.js・画像や動画の生成）で作っている途中のことを、メールでお届けします。いま作っている「世界観のカタログ」は、できあがったら登録した方に最初にお届けします。">
+<meta property="og:title" content="作っている途中を、メールで｜Atelier ひす鳥">
+<meta property="og:description" content="AIと3Dで作っている途中のことを、メールでお届けします。世界観のカタログは、できあがったら登録した方に最初にお届けします。">
+<meta property="og:image" content="https://his-tori.com/letter/img/kage_tree.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --vermilion:#DD4A2B; --cream:#FBF5EE; --blush:#F9E9DF; --lav-soft:#EEEAF6;
+  --peri:#8E8BC9; --peri-deep:#5E5A9E; --swallow:#2E86C8; --ink:#3B3450; --ink-soft:#7A7490;
+  --en:'Cormorant Garamond',serif; --mincho:'Shippori Mincho',serif; --gothic:'Zen Kaku Gothic New',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--gothic);color:var(--ink);background:var(--cream);line-height:2;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;gap:12px;position:absolute;top:0;left:0;right:0;z-index:2;color:#fff}
+.brand{font-family:var(--mincho);font-weight:600;letter-spacing:.1em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.brand span{font-family:var(--en);color:#FFD9CC;margin-right:.4em}
+.nlinks{display:flex;gap:18px;font-size:.8rem;letter-spacing:.12em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+
+.hero{position:relative}
+.hero img{width:100%;height:min(56vw,460px);object-fit:cover;object-position:50% 40%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,40,.25) 0%,rgba(251,245,238,0) 30%,rgba(251,245,238,0) 60%,var(--cream) 100%)}
+
+main{max-width:620px;margin:0 auto;padding:8px 24px 72px;text-align:center}
+.en{font-family:var(--en);font-size:1.05rem;letter-spacing:.3em;color:var(--vermilion)}
+h1{font-family:var(--mincho);font-weight:600;font-size:1.9rem;letter-spacing:.12em;line-height:1.6;margin:6px 0 18px}
+.lead{font-size:.95rem;line-height:2.2}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:34px 0 0}
+.cap{font-size:.75rem;color:var(--ink-soft);letter-spacing:.1em;margin:8px 0 30px}
+.trio img{aspect-ratio:16/10;object-fit:cover;width:100%}
+
+.form{background:#fff;border:.5px solid rgba(59,52,80,.12);padding:30px 28px;position:relative;text-align:center}
+.form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--vermilion),var(--peri))}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 18px;border:1px solid rgba(59,52,80,.25);border-radius:32px;background:var(--cream);color:var(--ink)}
+.row input:focus{outline:2px solid var(--peri);outline-offset:1px}
+.row button{font-family:var(--mincho);letter-spacing:.16em;font-size:.9rem;padding:12px 30px;border-radius:32px;border:0;background:var(--swallow);color:#fff;cursor:pointer;white-space:nowrap}
+.row button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.small{font-size:.75rem;color:var(--ink-soft);margin-top:12px;line-height:1.9}
+.msg{display:none;font-size:.9rem;line-height:2;padding:6px 0}
+.msg.ok{color:var(--peri-deep)}
+.msg.ng{color:var(--vermilion)}
+.form.done .row,.form.done .small{display:none}
+
+.what{text-align:left;margin-top:44px;font-size:.88rem;color:var(--ink-soft);line-height:2.1}
+.what h2{font-family:var(--mincho);font-size:1.05rem;letter-spacing:.12em;color:var(--ink);margin-bottom:8px;text-align:center}
+.what ul{list-style:none;max-width:440px;margin:0 auto}
+.what li::before{content:'◆';color:var(--peri);font-size:.6rem;margin-right:10px;vertical-align:2px}
+
+footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14em;color:var(--ink-soft)}
+@media (max-width:560px){
+  .row{flex-direction:column}
+  .trio{grid-template-columns:1fr 1fr}
+  .trio img:nth-child(3){display:none}
+  h1{font-size:1.5rem}
+  .lead{text-align:left;font-size:.92rem}
+  .lead br,.small br{display:none}
+  .nlinks{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../"><span>Atelier</span>ひす鳥</a>
+  <div class="nlinks">
+    <a href="../map/">歴史地図</a>
+    <a href="../video/">映像</a>
+    <a href="../#contact">ご相談</a>
+  </div>
+</nav>
+
+<div class="hero"><img src="img/kage_tree.jpg" alt="影絵の市場とクリスマスツリー"><div class="shade"></div></div>
+
+<main>
+  <div class="en">Letter</div>
+  <h1>作っている途中を<br>メールで</h1>
+  <p class="lead">AIと3D（Blender・Three.js・画像や動画の生成）で<br>作っている途中のことを、メールでお届けします。<br>いま「世界観のカタログ」を作っています。<br>できあがったら、登録してくださった方に最初にお届けします。</p>
+
+  <div class="trio">
+    <img src="img/okashi.jpg" alt="お菓子の家の市場" loading="lazy">
+    <img src="img/glass_tree.jpg" alt="ガラス細工の市場" loading="lazy">
+    <img src="img/kage_shop.jpg" alt="影絵の屋台" loading="lazy">
+  </div>
+  <p class="cap">準備中の「世界観のカタログ」から</p>
+
+  <form class="form" id="f" novalidate>
+    <div class="row">
+      <input type="email" name="email" id="email" placeholder="メールアドレス" autocomplete="email" required aria-label="メールアドレス">
+      <button type="submit" id="go">登録する</button>
+    </div>
+    <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="small">いつでも1クリックで解除できます。<br>アドレスは、このメールを送るためだけに使います。</p>
+    <p class="msg ok" id="ok">ありがとうございます。<br>確かめのメールを送りました。中のボタンを押すと、登録が終わります。<br>届かない時は、迷惑メールのフォルダも見てみてください。</p>
+    <p class="msg ng" id="ng"></p>
+  </form>
+
+  <div class="what">
+    <h2>届くもの</h2>
+    <ul>
+      <li>どの場面を、どの道具で作ったか</li>
+      <li>うまくいかなかった所と、どう直したか</li>
+      <li>新しい作品のお知らせ</li>
+      <li>世界観のカタログ（できあがったら最初に）</li>
+    </ul>
+  </div>
+</main>
+
+<footer><a href="../">← Atelier ひす鳥　his-tori.com</a></footer>
+
+<script>
+// 登録を受ける所（Cloudflare Worker）
+const API = 'https://letter.his-tori.com/subscribe';
+const f = document.getElementById('f'), go = document.getElementById('go');
+const ok = document.getElementById('ok'), ng = document.getElementById('ng');
+// どこから来たか（?from=note など）を名簿に残す
+const from = new URLSearchParams(location.search).get('from') || (document.referrer ? new URL(document.referrer).hostname : 'direct');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  ng.style.display = 'none';
+  const email = f.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { ng.textContent = 'メールアドレスの形を確かめてください。'; ng.style.display = 'block'; return; }
+  go.disabled = true;
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, website: f.website.value, from: from.slice(0, 60) }) });
+    if (!r.ok) throw new Error(r.status);
+    f.classList.add('done'); ok.style.display = 'block';
+  } catch (err) {
+    ng.textContent = 'うまく送れませんでした。少しおいて、もう一度ためしてください。'; ng.style.display = 'block';
+  } finally { go.disabled = false; }
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c3249dbaec143cf8943cc8c2cf31450"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
