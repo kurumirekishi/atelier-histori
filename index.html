@@ -73,21 +73,34 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .after ul{list-style:none;}
 .after li{font-size:0.86rem;padding:5px 0 5px 22px;position:relative;line-height:1.8;}
 .after li::before{content:'';position:absolute;left:0;top:13px;width:10px;height:5px;border-left:2px solid var(--swallow);border-bottom:2px solid var(--swallow);transform:rotate(-45deg);}
-/* ---------- showreel band ---------- */
-.reel{background:#2a2536;color:#F3EEF8;padding:56px 6vw 50px;}
-.reel-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px;}
-.reel-en{font-family:var(--en);font-size:1.6rem;font-weight:600;letter-spacing:0.16em;color:#C9C4F0;}
-.reel-ja{font-family:var(--mincho);font-size:0.9rem;letter-spacing:0.3em;}
-.reel-lead{font-family:var(--mincho);font-size:0.95rem;letter-spacing:0.08em;color:#E8C9BC;margin-left:auto;}
-.reel-row{display:flex;gap:12px;height:220px;}
-.r-item{position:relative;overflow:hidden;border-radius:4px;flex:none;}
-.r-item.wide{flex:1 1 0;}
-.r-item.tall{width:124px;}
-.r-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
-.reel-row:hover .r-item img{transform:scale(1.04);}
-.r-item em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:0.68rem;letter-spacing:0.1em;background:rgba(20,16,28,0.7);padding:1px 8px;border-radius:8px;}
-.reel-more{display:inline-block;margin-top:18px;font-family:var(--mincho);letter-spacing:0.14em;font-size:0.88rem;border-bottom:1px solid #C9C4F0;color:#F3EEF8;}
-@media(max-width:820px){.reel-row{height:170px;overflow-x:auto;}.r-item.wide{flex:none;width:300px;}.r-item.tall{width:96px;}.reel-lead{margin-left:0;width:100%;}}
+/* ---------- new works（映像を先頭に・2026-12-15） ---------- */
+.new{background:#2a2536;color:#F3EEF8;padding:72px 6vw 64px;}
+.new .wrap{max-width:1120px;}
+.new-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px;}
+.new-en{font-family:var(--en);font-size:1.75rem;font-weight:600;letter-spacing:0.16em;color:#C9C4F0;}
+.new-ja{font-family:var(--mincho);font-size:0.92rem;letter-spacing:0.3em;}
+.new-lead{font-family:var(--mincho);font-size:0.95rem;letter-spacing:0.08em;color:#E8C9BC;margin-left:auto;}
+.nm{position:relative;aspect-ratio:16/9;background:#17141f;overflow:hidden;}
+.nm img,.nm video,.nm iframe{width:100%;height:100%;object-fit:cover;border:0;display:block;}
+.nm video.tate{object-fit:contain;}
+.nm.yt{cursor:pointer;}
+.nm .play span{width:66px;height:66px;background:rgba(221,74,43,.9);border:0;box-shadow:0 6px 18px rgba(0,0,0,.35);}
+.nm.yt:hover .play span{background:var(--vermilion);}
+.n-badge{display:inline-block;font-size:0.68rem;letter-spacing:0.14em;color:#2a2536;background:#C9C4F0;padding:3px 12px;border-radius:14px;}
+.feat{display:grid;grid-template-columns:1.75fr 1fr;gap:30px;align-items:center;margin-bottom:44px;}
+.feat h3{font-family:var(--mincho);font-weight:600;font-size:1.35rem;letter-spacing:0.08em;line-height:1.7;margin:14px 0 10px;}
+.feat p{font-size:0.86rem;line-height:2;color:#DCD6EA;}
+.feat-links{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.feat-links a{align-self:flex-start;font-family:var(--mincho);font-size:0.88rem;letter-spacing:0.1em;color:#F3EEF8;border:1px solid rgba(201,196,240,0.55);border-radius:24px;padding:8px 20px;transition:background .25s,border-color .25s;}
+.feat-links a:hover{background:rgba(201,196,240,0.14);border-color:#C9C4F0;}
+.new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 26px;}
+.ni h4{font-family:var(--mincho);font-weight:600;font-size:1.02rem;letter-spacing:0.06em;margin:12px 0 4px;}
+.ni-cap{padding-top:12px;}
+.ni-cap h4{margin-top:8px;}
+.ni p{font-size:0.8rem;line-height:1.95;color:#CFC9DD;}
+.new-more{display:block;width:max-content;margin:44px auto 0;font-family:var(--mincho);letter-spacing:0.16em;font-size:0.92rem;color:#2a2536;background:#F3EEF8;padding:12px 34px;border-radius:30px;transition:opacity .25s;}
+.new-more:hover{opacity:.85;}
+@media(max-width:860px){.new{padding:56px 5vw 52px;}.feat{grid-template-columns:1fr;gap:16px;}.new-grid{grid-template-columns:1fr;}.new-lead{margin-left:0;width:100%;}.feat h3{font-size:1.15rem;}}
 /* ---------- stats ---------- */
 .stats{background:linear-gradient(90deg,var(--vermilion),var(--coral) 35%,var(--peri));padding:2px 0;}
 .stats-in{background:var(--cream);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 54px;padding:26px 24px;}
@@ -266,7 +279,7 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
     <p class="hero-sub">歴史や地域の魅力を、<br>3D地図・短い動画・アニメ・<br>SNS運用で届けます。</p>
     <p class="hero-who">自治体・企業・学校・個人、どなたでも</p>
     <div class="hero-btns">
-      <a class="btn btn-blue" href="#works">作品を見る</a>
+      <a class="btn btn-blue" href="#new">作品を見る</a>
       <a class="btn btn-line" href="#contact">ご相談はこちら</a>
     </div>
     <a class="hero-map" href="map/"><img src="assets/map/edo.jpg" alt="" loading="lazy"><span><small>3D模型・36本</small>動く歴史地図で遊ぶ →</span></a>
@@ -288,16 +301,36 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
   </div>
 </div>
 
-<section class="reel" id="reel">
-  <div class="wrap rv">
-    <div class="reel-head"><span class="reel-en">Showreel</span><span class="reel-ja">映像の棚</span><span class="reel-lead">頼んだら、こういうものが届きます。</span></div>
-    <a class="reel-row" href="video/">
-      <span class="r-item wide"><img src="video/media/himeji.jpg" alt="姫路城 大天守 — 3DCGで組み上げ、白漆喰で塗りこめた天守群" loading="lazy"><em>姫路城｜3DCG</em></span>
-      <span class="r-item wide"><img src="video/media/ehon.jpg" alt="飛び出す絵本 千年前と同じ紅葉 — 光る切り絵の紅葉と鳥居" loading="lazy"><em>飛び出す絵本｜3DCG</em></span>
-      <span class="r-item tall"><img src="video/media/kamakura.jpg" alt="動く歴史地図 鎌倉" loading="lazy"><em>動く歴史地図</em></span>
-      <span class="r-item wide"><img src="video/media/orgel.jpg" alt="オルゴール × モーツァルト K.616 — 3DCGの円筒オルゴール" loading="lazy"><em>オルゴール｜3DCG×音楽</em></span>
-    </a>
-    <a class="reel-more" href="video/">映像の棚を見る →</a>
+<section class="new" id="new">
+  <div class="wrap">
+    <div class="new-head rv"><span class="new-en">New Works</span><span class="new-ja">新しい作品</span><span class="new-lead">最近つくったもの。</span></div>
+    <div class="feat rv">
+      <div class="nm yt" data-id="QVup5JX2Nww"><img src="https://i.ytimg.com/vi/QVup5JX2Nww/maxresdefault.jpg" alt="咲耶『お伽の樵の入神の一撃』MV" loading="lazy"><div class="play"><span></span></div></div>
+      <div class="feat-body">
+        <span class="n-badge">受託制作のMV｜2026年12月公開</span>
+        <h3>咲耶『お伽の樵の入神の一撃』</h3>
+        <p>リチャード・ダッドが病院の中で9年かけて描き、描きかけのまま残した絵。その絵の中を、紙の妖精たちが動く3Dの世界にしました。メイキング動画と、中を歩ける世界もいっしょに作っています。</p>
+        <div class="feat-links">
+          <a href="video/#mv">メイキングを見る（約4分）→</a>
+          <a href="https://claude.ai/artifact/CTcosHm64LGvMnELhJRoXq" target="_blank" rel="noopener">世界の中を歩く →</a>
+        </div>
+      </div>
+    </div>
+    <div class="new-grid rv">
+      <div class="ni">
+        <div class="nm yt" data-id="1BLX0x2WD_o"><img src="https://i.ytimg.com/vi/1BLX0x2WD_o/maxresdefault.jpg" alt="秀吉が聴いた音「ラウデ」" loading="lazy"><div class="play"><span></span></div></div>
+        <div class="ni-cap"><span class="n-badge">長尺の解説｜10分</span><h4>秀吉が聴いた音「ラウデ」</h4><p>1591年、聚楽第で秀吉の前で弾かれたヨーロッパの楽器。その名前をたどると、スペイン、バグダッド、そして正倉院の琵琶へ。</p></div>
+      </div>
+      <div class="ni">
+        <div class="nm"><video class="tate" src="video/media/ezu_nagoya.mp4" poster="video/media/ezu_nagoya.jpg" controls playsinline preload="none"></video></div>
+        <div class="ni-cap"><span class="n-badge">絵図を歩く｜縦動画・約1分</span><h4>名古屋城</h4><p>江戸時代の絵図から城を立てて、いまの町に重ねる。県庁も市役所も、じつは城の中に立っていた。</p></div>
+      </div>
+      <div class="ni">
+        <div class="nm"><video src="video/media/himeji.mp4" poster="video/media/himeji.jpg" controls playsinline preload="none"></video></div>
+        <div class="ni-cap"><span class="n-badge">3DCG｜約2分</span><h4>姫路城 大天守　外は五重、中は七階</h4><p>石垣が据わり、4つのブロックが積み木のように重なって、2本の大柱が貫く。最後に白漆喰で塗りこめる。</p></div>
+      </div>
+    </div>
+    <a class="new-more rv" href="video/">映像を全部見る →</a>
   </div>
 </section>
 
@@ -342,7 +375,7 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
             </div>
           </div>
         </div>
-        <a class="work" href="https://note.com/digitaljokers/n/n6e54d451b6af" target="_blank" rel="noopener">
+        <a class="work wide" href="https://note.com/digitaljokers/n/n6e54d451b6af" target="_blank" rel="noopener">
           <div class="work-media"><img src="assets/matsue.jpg" alt="松江城前に勢揃いした、まつえ時代案内人の武者たち" loading="lazy"></div>
           <div class="work-body">
             <span class="work-badge">Interview</span>
@@ -357,7 +390,7 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
     <div class="cat rv">
       <div class="cat-head"><span class="cat-en">History &times; Music</span><span class="cat-ja">歴史 × 音楽</span></div>
       <div class="grid">
-        <a class="work" href="video/#oto">
+        <a class="work wide" href="video/#oto">
           <div class="work-media">
             <img src="video/media/hydraulis.jpg" alt="水オルガン × セイキロスの墓碑銘 — 夕焼けの円形闘技場の水オルガン" loading="lazy">
             <div class="play"><span></span></div>
@@ -369,49 +402,13 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
             <span class="work-link">映像の棚で見る</span>
           </div>
         </a>
-        <a class="work" href="https://youtu.be/X_hTcdYXO-8" target="_blank" rel="noopener">
-          <div class="work-media">
-            <img src="https://i.ytimg.com/vi/X_hTcdYXO-8/hqdefault.jpg" alt="GOLD" loading="lazy">
-            <div class="play"><span></span></div>
-          </div>
-          <div class="work-body">
-            <span class="work-badge">Music Video</span>
-            <div class="work-title">GOLD</div>
-            <p class="work-desc">金の歴史をテーマに、人間の狂気と無常を表現した作品です。</p>
-            <span class="work-link">YouTubeで見る</span>
-          </div>
-        </a>
       </div>
     </div>
 
     <div class="cat rv">
-      <div class="cat-head"><span class="cat-en">AI Animation</span><span class="cat-ja">AIアニメ・映像</span></div>
+      <div class="cat-head"><span class="cat-en">AI Animation</span><span class="cat-ja">AIアニメ（チーム制作）</span></div>
       <div class="grid">
-        <a class="work" href="https://youtu.be/rqw45fghx-0" target="_blank" rel="noopener">
-          <div class="work-media">
-            <img src="https://i.ytimg.com/vi/rqw45fghx-0/maxresdefault.jpg" alt="ROTON IN THE SUMMER - 夏が逝く -" loading="lazy">
-            <div class="play"><span></span></div>
-          </div>
-          <div class="work-body">
-            <span class="work-badge prize">CryptoNinja×AI動画コンテスト2026夏 2位</span>
-            <div class="work-title">ROTON IN THE SUMMER ― 夏が逝く ―</div>
-            <p class="work-desc">CryptoNinjaのロトンと過ごす、夏の終わりの物語。2026年夏のコンテストで2位を受賞しました。</p>
-            <span class="work-link">YouTubeで見る</span>
-          </div>
-        </a>
-        <a class="work" href="https://youtu.be/9ZjYKuLUReQ" target="_blank" rel="noopener">
-          <div class="work-media">
-            <img src="https://i.ytimg.com/vi/9ZjYKuLUReQ/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/9ZjYKuLUReQ/hqdefault.jpg'" alt="Ethereum - The Eternal Chain" loading="lazy">
-            <div class="play"><span></span></div>
-          </div>
-          <div class="work-body">
-            <span class="work-badge prize">AI魔法コンテスト 審査員特別賞</span>
-            <div class="work-title">Ethereum - The Eternal Chain</div>
-            <p class="work-desc">「記憶の鎖」をテーマに、神話的な世界観の物語を創作しました。</p>
-            <span class="work-link">YouTubeで見る</span>
-          </div>
-        </a>
-        <a class="work" href="https://youtu.be/qKrRWRvHeeE" target="_blank" rel="noopener">
+        <a class="work wide" href="https://youtu.be/qKrRWRvHeeE" target="_blank" rel="noopener">
           <div class="work-media">
             <img src="https://i.ytimg.com/vi/qKrRWRvHeeE/hqdefault.jpg" alt="ニンジャ犯科帳シリーズ" loading="lazy">
             <div class="play"><span></span></div>
@@ -427,30 +424,6 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
     </div>
 
     <div class="cat rv">
-      <div class="cat-head"><span class="cat-en">Original Projects</span><span class="cat-ja">自主制作（ゲーム・欲望博物館）</span></div>
-      <div class="grid">
-        <a class="work" href="https://museum.his-tori.com/" target="_blank" rel="noopener">
-          <div class="work-media"><img src="assets/moh-hero.jpg" alt="欲望博物館 Museum of Hungers — 夜の博物館を歩く欲望たちの行列と案内人の猫" loading="lazy"></div>
-          <div class="work-body">
-            <span class="work-badge prize">2026.8.4 開館</span>
-            <div class="work-title">欲望博物館 ― Museum of Hungers ―</div>
-            <p class="work-desc">「人類の欲望を収蔵する博物館」。13曲のメタルアルバム・MV・Webサイト・立体模型を束ねた、歴史×音楽の自主制作プロジェクト。企画・作詞作曲・映像・サイト制作まで一貫して手がけています。表題曲のMVは、館内の映像室で上映中。</p>
-            <span class="work-link">博物館へ入る</span>
-          </div>
-        </a>
-        <a class="work" href="roton/" target="_blank" rel="noopener">
-          <div class="work-media"><img src="assets/roton-thumb.jpg" alt="帰ってきたロトンインザサマー！？ タイトル画面 — 花火の上がる夜の街" loading="lazy"><div class="play"><span></span></div></div>
-          <div class="work-body">
-            <span class="work-badge">Browser Game｜試作版</span>
-            <div class="work-title">帰ってきたロトンインザサマー！？</div>
-            <p class="work-desc">祭りに行くはずが異界へ——メタラーを目指すロトンのミニゲーム。ブラウザでそのまま遊べます。企画・コード・素材・音楽まで一貫制作。</p>
-            <span class="work-link">ブラウザで遊ぶ</span>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <div class="cat rv">
       <div class="cat-head"><span class="cat-en">Local &amp; Community</span><span class="cat-ja">地域・応援</span></div>
       <div class="grid">
         <div class="work">
@@ -459,6 +432,14 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
             <span class="work-badge">Design Support</span>
             <div class="work-title">コンテンツ制作 長期サポート</div>
             <p class="work-desc">おーつーさんの活動に共感し、デザイン面でサポート。太陽のような人柄と熱量を、それぞれのデザインに合わせて表現しています。</p>
+          </div>
+        </div>
+        <div class="work">
+          <div class="work-media"><video src="assets/jibusuki.mp4" poster="assets/jibusuki.jpg" controls playsinline preload="none"></video></div>
+          <div class="work-body">
+            <span class="work-badge">Video｜39秒</span>
+            <div class="work-title">じぶすき文化祭の紹介動画</div>
+            <p class="work-desc">西荻窪の「じぶすき文化祭」（2026年11月）の紹介動画。会場の雰囲気が伝わるように、絵の中をカメラがゆっくり移り、紅葉と音符が舞います。</p>
           </div>
         </div>
         <div class="work">
@@ -525,18 +506,23 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
       </ul>
     </div>
     <div class="rec">
-      <h3>音楽・映像・AI</h3>
+      <h3>映像・3DCG</h3>
       <ul>
         <li>3DCG（Blender）の歴史映像 10本以上——姫路城・名古屋城の天守、飛び出す絵本、古楽器を鳴らすシリーズほか</li>
-        <li>音楽アルバム 12枚制作（13枚目制作中）</li>
         <li>オリジナルMV 10本以上——国宝の屏風の中を歩く「洛中洛外」、絵巻の妖怪が行列する「百鬼夜行」の解説つきMVほか</li>
         <li>ナレーションつきの長尺解説動画 3本（YouTube）——「大航海時代の『驚異の部屋』」（26分）、「秀吉が聴いた音『ラウデ』」（10分）ほか</li>
         <li>受託MV制作——咲耶『お伽の樵の入神の一撃』（メイキング動画と、中を歩ける3Dの世界つき）、『蚤の幽霊』</li>
+        <li>ブラウザゲーム・3Dコンテンツ制作（試作版公開中）</li>
+      </ul>
+    </div>
+    <div class="rec">
+      <h3>音楽・アニメ・受賞</h3>
+      <ul>
+        <li>音楽アルバム 12枚制作（13枚目制作中）</li>
         <li>Studio VIBE 所属アニメーター・参加5作品</li>
         <li>CryptoNinja×AI動画コンテスト2026夏 2位</li>
         <li>AI魔法コンテスト 審査員特別賞</li>
         <li>小学校の6年生を送る会の曲『おぬしの推しは？』——子どもたちの言葉を歌詞にしたラップ調の曲。しばらく校内で流れ続けた（リピート依頼あり）</li>
-        <li>ブラウザゲーム・3Dコンテンツ制作（試作版公開中）</li>
       </ul>
     </div>
   </div>
@@ -725,6 +711,15 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
 <script>
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:0.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.nm.yt').forEach(function(el){
+  el.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.id+'?autoplay=1&rel=0&playsinline=1';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title='動画';
+    el.innerHTML=''; el.appendChild(f);
+  },{once:true});
+});
+document.querySelectorAll('video').forEach(function(v){ v.addEventListener('play',function(){ document.querySelectorAll('video').forEach(function(o){ if(o!==v) o.pause(); }); }); });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c3249dbaec143cf8943cc8c2cf31450"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
