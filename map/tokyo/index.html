@@ -639,11 +639,11 @@ const OLDSEA_MAT=new THREE.ShaderMaterial({uniforms:OLDSEA_U,transparent:true,de
     col=mix(col,vec3(0.62,0.80,0.95),lineJ*(1.0-w)); al=max(al,lineJ*0.9);
     col=mix(col,vec3(0.62,0.80,0.95),lineI); al=max(al,lineI*0.95);
     if(al<0.01) discard; gl_FragColor=vec4(col,al); }`});
-/* いまの海も同じ1色で（光や距離で色が変わらない）。昔の海と重なっても境目が出ない（目付 11/05） */
+
 water.material=new THREE.ShaderMaterial({uniforms:{uW:OLDSEA_U.uW,uDim:OLDSEA_U.uDim},transparent:true,depthWrite:true,
   vertexShader:`void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader:`uniform sampler2D uW; uniform float uDim; void main(){ vec3 wc=min(texture2D(uW,vec2(0.3,0.3)).rgb*1.16,vec3(1.0))*uDim; gl_FragColor=vec4(wc*vec3(0.87,0.915,1.015),1.0); }`});
-const oldSea=new THREE.Mesh(tgeo,OLDSEA_MAT); oldSea.position.y=0.05; oldSea.renderOrder=3.5;   /* 川より後に塗る＝昔の海の上に、いまの川を出さない（社長 11/06） */ scene.add(oldSea);
+const oldSea=new THREE.Mesh(tgeo,OLDSEA_MAT); oldSea.position.y=0.05; oldSea.renderOrder=3.5;    scene.add(oldSea);
 /* 神田山（駿河台の丘）: 1603から削れて低くなる */
 const KANDA_M=(()=>{ const g=new THREE.CircleGeometry(3.6,48,0,Math.PI*2); g.rotateX(-Math.PI/2); const p=g.attributes.position, base=[], bump=[]; const [cx,cz]=TP.kanda;
   for(let i=0;i<p.count;i++){ const x=p.getX(i)+cx, z=p.getZ(i)+cz, r=Math.hypot(x-cx,(z-cz)*1.3); base.push(heightAt(x,z)+0.015); bump.push(0.55*Math.exp(-r*r/6)); p.setX(i,x); p.setZ(i,z); }
@@ -804,7 +804,7 @@ function updateKochi(now){ const y=Y(), tm=now/1000;
     OLDSEA_U.uI.value=T<0.02?(HOOK_P<0.72?1.02-1.04*ss(0.1,0.25,HOOK_P)*(1-ss(0.3,0.36,HOOK_P)):-0.02):iFill*1.02-0.01+(T>S_FILL+0.02?0.01:0);
     OLDSEA_U.uGI.value=1;
     OLDSEA_U.uE.value=T<0.02?1.02-1.04*ss(0.72,0.82,HOOK_P):-0.02+1.04*ss(1600,1720,y);
-    OLDSEA_U.uM.value=T<0.02?1.02-1.04*ss(0.72,0.82,HOOK_P):-0.02+1.04*meijiK(Math.min(y,2000));   /* 2000より先は「いま」の拍で埋める（行って戻らない・社長 11/06） */
+    OLDSEA_U.uM.value=T<0.02?1.02-1.04*ss(0.72,0.82,HOOK_P):-0.02+1.04*meijiK(Math.min(y,2000));   
     OLDSEA_U.uGE.value=1; OLDSEA_U.uGM.value=1; }
   let pN; [pN,tNow]=stopAnim(S_NOW,now,tNow,5200);
   if(at(S_NOW)) OLDSEA_U.uM.value=-0.02+1.04*lerp(meijiK(2000),1,ss(0.05,0.9,pN)); else if(T>S_NOW) OLDSEA_U.uM.value=1.02;
@@ -815,7 +815,7 @@ function updateKochi(now){ const y=Y(), tm=now/1000;
   /* 縄文の貝塚 */
   { const a=near(S_KAI,0.8); D_KAI.forEach(([k,D])=>putDisc(D,TP[k],0.9*a,1)); putDisc(D_YAYOI,TP.yayoi,0.95*near(S_YAYOI,0.8),1); }
   /* 浅草寺と川の舟 */
-  { const a=near(S628,0.8); putDisc(D_SENSO,TP.sensoji,0.85*a,1); const ph=(tm*0.12)%1; const S=RIVERS.find(r=>r.n==='隅田川'&&r.P.length>6); BOAT.visible=false;   /* 名札のない白い点になるので出さない（目付 11/05） */ }
+  { const a=near(S628,0.8); putDisc(D_SENSO,TP.sensoji,0.85*a,1); const ph=(tm*0.12)%1; const S=RIVERS.find(r=>r.n==='隅田川'&&r.P.length>6); BOAT.visible=false;    }
   putDisc(D_EDOSHI,TP.edoshi,0.9*near(S1180,0.8),1);
   putDisc(D_MINATO,TP.minato,0.6*near(S1457,0.8),1);
   putDisc(D_CASTLE,TP.castle,0.85*Math.max(near(S1457,0.8),near(S1590,0.8)),T>=S1590-0.3?1.3:1);
@@ -856,7 +856,7 @@ function updateKochi(now){ const y=Y(), tm=now/1000;
     HW.instanceMatrix.needsUpdate=true; HR.instanceMatrix.needsUpdate=true; } }
   /* 冒頭のいまの町: 線路と新幹線も一瞬 */
   KTM.visible=y>1590||T<0.02; KTM2.visible=(T>S_FILL+0.02)||(at(S_FILL)&&pF>0.85)||T<0.02;
-  /* 名札のない建物は出さない（目付 11/04）: 東京駅は1964の拍だけ・寛永寺と増上寺は出さない・浅草寺は628の拍の前後 */
+  
   tstE.roots.forEach(r=>r.visible=r.visible&&near(S1964,0.8)>0.05); tochoE.roots.forEach(r=>r.visible=r.visible&&near(S1991,0.8)>0.05); kaneiE.roots.forEach(r=>r.visible=false); zojoE.roots.forEach(r=>r.visible=false); sensoE.roots.forEach(r=>r.visible=r.visible&&near(S628,1.0)>0.05);
   ENDK=0.4*(T>S_END-0.02?1:0); updateWards(); updateTowers(y);
 }
@@ -1019,7 +1019,7 @@ const BI={}; POI.forEach(k=>BI[k.id]=[]); STOPS.forEach((st,i)=>{ (st.beat.feat|
 const MOMENTS=POI.map(k=>{ const ts=tOf(k.y0), y=heightAt(k.p[0],k.p[1])+k.h; return {id:k.id,text:k.n,ks:BI[k.id],p:new THREE.Vector3(k.p[0],y+0.1,k.p[1]),g:new THREE.Vector3(k.p[0],y,k.p[1]),
   show:yy=>{ const t=tOf(yy); if(allNames) return t>=ts-0.02&&!(['saitama','hamura','kandayama','inlet','minato','musashino','teichi'].includes(k.id))&&!(k.id==='castle'&&t>=tOf(1868))&&!(k.id==='kokyo'&&t<tOf(1868)); if(t<0.02&&HOOK_P<0.8) return false; return BI[k.id].some(q=>Math.abs(t-q)<0.55); } }; })
  .map(m=>{ const el=document.createElement('div'); el.className='lbl off'; el.innerHTML='<s></s>'+m.text; document.body.appendChild(el); return Object.assign(m,{el,ln:null}); });
-{ const SH={tokyost:[4.5,2],cityhall:[5,3],takanawa:[-5,0]}; MOMENTS.forEach(m=>{ const d=SH[m.id]; if(d) m.sh=new THREE.Vector3(m.g.x+d[0],m.g.y,m.g.z+d[1]); }); }   /* 名札を横に出して線でつなぐ（目付 11/05） */
+{ const SH={tokyost:[4.5,2],cityhall:[5,3],takanawa:[-5,0]}; MOMENTS.forEach(m=>{ const d=SH[m.id]; if(d) m.sh=new THREE.Vector3(m.g.x+d[0],m.g.y,m.g.z+d[1]); }); }   
 const wide=()=>orbit.dist>140;
 const GEO=[
  {text:'隅田川',ll:[35.768,139.803],water:true,show:y=>y>=500},{text:'東京湾',ll:[35.585,139.860],water:true},{text:'荒川',ll:[35.775,139.840],water:true,show:y=>y>=1930},{text:'多摩川',ll:[35.570,139.685],water:true},{text:'江戸川',ll:[35.735,139.893],water:true,show:y=>y>=500},

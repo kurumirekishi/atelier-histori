@@ -249,8 +249,7 @@ function rng(seed){ let s=seed>>>0; return ()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; 
 const inRect=(x,z,r)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 const $=id=>document.getElementById(id);
 
-/* ============ time: 和歌山 v1（2026-11-24 台本 v1・社長OK「おすすめで進めて」）。芯＝火山の岩と滝を拝んだ山へ、千年前から人が歩いて通い、その道をいまも歩ける。糸＝道
-   字幕は自然なまとまりで区切る（文節ごとに空けない）・歴史用語はそのまま（初出だけ（ ）で一言） ============ */
+
 const HOOK2='熊野本宮大社は　もとはどこにあった？', ENDLINE='千年前の道を　いまも歩ける', CARD_PLACE='和歌山', CARD_SUB='神と仏へ続く道';
 /* w: 'g'＝日本地図・'c'＝和歌山の地図。gv＝日本地図の見る所 [緯度,経度,中心からの距離] */
 const BEATS=[
@@ -351,8 +350,8 @@ function sdSea(x,z){ const m=fineM(x,z), c=samp2(SD2,x,z)/2-0.35; if(m<=0) retur
 function hM(x,z){ const m=fineM(x,z), vc=samp2(HV2,x,z)/THVK, c=vc*vc-5; if(m<=0) return c; const v=samp(HVA,x,z)/THVK, f=v*v-5; return m>=15?f:lerp(c,f,ss(0,15,m)); }
 const SEA={}; const sdPoly=(x,z,P)=>sdSea(x,z);
 const RIV_W={'熊野川':2.2,'北山川':1.4,'紀の川':2.4,'有田川':1.2,'日高川':1.4,'富田川':1.0,'日置川':1.0,'貴志川':1.0,'会津川':0.8,'左会津川':0.6,'右会津川':0.6,'那智川':0.5,'南部川':0.6,'切目川':0.6,'広川':0.6,'音無川':0.7};
-const OYU_C=LL(33.8352,135.7757), OYU_R=2.6;   /* 大斎原の中州: 川の帯はこの円の外を通す（社殿の中を川が通らない＝目付 11/24） */
-/* 川: 同じ名前の道（OSMの way）を端どうしでつないで1本にする（継ぎ目の白い切れ目・ひげを出さない＝目付 11/24） */
+const OYU_C=LL(33.8352,135.7757), OYU_R=2.6;   
+
 function chainWays(ws){ const L=ws.map(w=>w.slice()), D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]); let merged=true;
   while(merged){ merged=false; for(let a=0;a<L.length&&!merged;a++) for(let b=0;b<L.length&&!merged;b++){ if(a===b) continue; const A=L[a], B=L[b];
     if(D(A[A.length-1],B[0])<0.4){ L[a]=A.concat(B.slice(1)); L.splice(b,1); merged=true; }
@@ -776,7 +775,7 @@ const SHR=(()=>{ const g=new THREE.Group(); g.position.set(TP.oyu[0],GY(TP.oyu),
 const SHR_NEW=(()=>{ const g=new THREE.Group(); g.position.set(TP.hongu[0],GY(TP.hongu),TP.hongu[1]); softPad(g,1.9,'#d9cfae'); g.visible=false; scene.add(g); return g; })();
 const HOKORA=(()=>{ const g=new THREE.Group(); g.position.set(TP.oyu[0],GY(TP.oyu),TP.oyu[1]); [[-0.4,0.1],[0.4,0.1]].forEach(([x,z])=>{ bx(g,0.22,0.22,0.2,x,0,z,'#9a968c'); const r=new THREE.Mesh(frustumGeo(0.34,0.3,0.1,0.06,0.06),mt('#7c786f')); r.position.set(x,0.27,z); g.add(r); }); g.visible=false; scene.add(g); return g; })();
 const FLOODW=(()=>{ const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'); const g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'#fff'); g.addColorStop(0.55,'#fff'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,256,256);
-  const m=new THREE.Mesh(new THREE.CircleGeometry(16,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:C('#5f86b4'),alphaMap:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthWrite:false,toneMapped:false}));   /* 大きく・ふちをぼかす（板のふちと川の重なりが四角に見えた＝目付 11/24） */ m.position.set(TP.oyu[0],GY(TP.oyu),TP.oyu[1]+0.6); m.renderOrder=6; m.visible=false; scene.add(m); return m; })();
+  const m=new THREE.Mesh(new THREE.CircleGeometry(16,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:C('#5f86b4'),alphaMap:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthWrite:false,toneMapped:false}));    m.position.set(TP.oyu[0],GY(TP.oyu),TP.oyu[1]+0.6); m.renderOrder=6; m.visible=false; scene.add(m); return m; })();
 const MOVE_ARC=dashed([[TP.oyu[0],TP.oyu[1]-1.2],[(TP.oyu[0]+TP.hongu[0])/2-0.3,(TP.oyu[1]+TP.hongu[1])/2],[TP.hongu[0],TP.hongu[1]+1.0]],0.22,KAMI_C,{lift:0.35,depth:true,ro:7,dash:0.5,res:4});   /* 社殿の通る道すじ（屋根の下に描く） */   /* 社殿の屋根の上を通さない（横を通す） */
 /* ---------- 世界遺産（2004年）: 三山と高野山の金の印 ---------- */
 const WH_P=[TP.hongu,TP.hayatama,TP.nachi,TP.daito], D_WH=WH_P.map(()=>disc(WHG_C,3.6,RIMTEX)); D_WH.forEach(d=>d.renderOrder=9);
@@ -1176,7 +1175,7 @@ function currentEvent(t,atStop){ let ev=null; if(atStop) return null; for(const 
 function setNote(id,html){ const n=$(id); if(html){ n.hidden=false; n.querySelector('span').innerHTML=html; } else n.hidden=true; }
 function updateCard(t){
   const P=yearParts(t), s=P.s;
-  if(P.i!==lastStop){ lastStop=P.i; $('cEra').textContent=s.era; $('cTitle').textContent=s.title; $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
+  if(P.i!==lastStop){ lastStop=P.i; { const _o=!s.title&&P.i===0, _e=!s.title&&P.i===STOPS.length-1, _j=t=>t; $('cTitle').style.cssText='white-space:pre-line;word-break:auto-phrase'; $('cEra').textContent=_o||_e?'いま':s.era; $('cTitle').textContent=_o?_j(HOOK2==='いま'?CARD_SUB:HOOK2):_e?_j(ENDLINE):s.title; } $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
   $('cPre').textContent=P.pre; $('cYear').textContent=P.num; $('cSuf').textContent=P.suf; $('cWa').textContent=P.wa;
   head.style.left=pct(t)+'%'; fillbar.style.width=pct(t)+'%'; track.setAttribute('aria-valuetext',P.num+P.suf);
   const ev=currentEvent(t,Math.abs(t-P.i)<0.015);
@@ -1233,7 +1232,7 @@ function drawTitleCard(ctx,W,Hh,a,outro){
   const place=CARD_PLACE, sub=CARD_SUB, big=(place.length<=2?150:112)*k;
   let y=vt(place,Y0+70*k,big,big*1.05,900,'#1f1a14');
   y+=22*k; ctx.fillStyle='#c8412e'; ctx.fillRect(cx-30*k,y-1.5*k,60*k,3*k); y+=40*k;
-  // 副題が長い時は縦2行（北前船 11/08 社長「文字の大きさ、だいぶ小さくない？」）
+
   const cols=sub.split('／'), units=t=>[...t].reduce((s2,c)=>s2+(c===' '?0.5:1),0), n=Math.max(...cols.map(units)), sstep=Math.min(52*k,(Y1-110*k-y)/n), gap=sstep*1.15;
   cols.forEach((t,i)=>vt(t,y,sstep/1.12,sstep,700,'#3c342c',cx+(cols.length-1)*gap/2-i*gap));
   ctx.fillStyle='#b33a26'; ctx.fillRect(cx-19*k,Y1-95*k,38*k,52*k); ctx.fillStyle='#f7eee0'; ctx.font=`700 ${15*k}px "Zen Old Mincho", serif`; ctx.fillText('ひす',cx,Y1-79*k); ctx.fillText('鳥',cx,Y1-61*k);

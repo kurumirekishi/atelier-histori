@@ -248,7 +248,7 @@ function rng(seed){ let s=seed>>>0; return ()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; 
 const inRect=(x,z,r)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 const $=id=>document.getElementById(id);
 
-/* ============ time: 本能寺のお引越し v2（2026-11-04 社長「本能寺のお引越し」・時代を戻らない・場所ごとに色と番号の足あと・変は燃やす・「能」の字は豆知識のカードで）。事実は素材メモ（SNS絵所 2026-10-27/28）のまま ============ */
+
 const BEATS=[
  {y:1400,k:'open',ev:'start',era:'',num:'いま',suf:'の京都',wa:'',title:'本能寺は 寺町御池にある',note:'',hold0:7600,cam:'open',feat:['now0','gosho','nijo','kamo'],
   desc:'いまの本能寺は寺町御池（京都市中京区）。秀吉の命で移ったもの（京都市埋蔵文化財研究所）。'},
@@ -712,7 +712,7 @@ let ARR={i:-1,t:0}, FIN=null; const MYT=new THREE.Vector3();
 let CARD_A=0, GLYPH_P=0, TILE_A=0, LAST_HK=null;
 /* 1つの寺の一生: 建つ(a0の拍で立ち上がる) → 去る(a1の拍) */
 function lifeK(a0,a1){ return ss(a0-0.5,a0-0.05,T)*(1-ss(a1-0.5,a1-0.1,T)); }
-/* 海の板は京都に要らない（遠景で地面のすき間から青いすじになって見えた＝11/04 社長「ノイズ」） */
+
 water.visible=false;
 const SITE_F=[0,0,0,0,0];
 function updateKochi(now){ const y=Y(), tm=now/1000; SITE_F.fill(0);
@@ -737,7 +737,7 @@ function updateKochi(now){ const y=Y(), tm=now/1000; SITE_F.fill(0);
     else if(T>BK.s1582&&T<BK.s1589-0.3) k=0;
     else if(T>=BK.s1589-0.3){ const p9=prog(BK.s1589,now); k=T<BK.s1589-0.02?0:at(BK.s1589)?0.5*ss(0.1,0.45,p9):0.5*(1-ss(BK.s1589+0.1,BK.s1589+0.5,T)); }
     showE(oldE,k,ch,f);
-    stripSet(OLD_OUT,0.95*near(BK.s1560,1.0));   /* 境内の枠は名札のある信長のころの拍だけ（社長 11/04「なんの枠かわからなくなっちゃう」） */
+    stripSet(OLD_OUT,0.95*near(BK.s1560,1.0));   
     const gray=ss(BK.s1592-0.3,BK.s1592,T)*(1-ss(BK.s1600+0.4,BK.s1600+0.8,T))+(T>S_END-0.6?ss(S_END-0.6,S_END,T):0); stripSet(OLD_GRAY,0.9*clamp(gray,0,1));
     const p00=prog(BK.s1600,now); const mo=near(BK.s1560,1.0)+(at(BK.s1600)?1-ss(0.15,0.6,p00):0); stripSet(MOAT,0.9*clamp(mo,0,1)); stripSet(MOAT_L,0.9*clamp(mo,0,1));
     const p89=prog(BK.s1589,now); stripSet(REB,0); }

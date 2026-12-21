@@ -839,7 +839,7 @@ function currentEvent(t,atStop){ let ev=null; if(atStop) return null; for(const 
 function setNote(id,html){ const n=$(id); if(html){ n.hidden=false; n.querySelector('span').innerHTML=html; } else n.hidden=true; }
 function updateCard(t){
   const P=yearParts(t), s=P.s;
-  if(P.i!==lastStop){ lastStop=P.i; $('cEra').textContent=s.era; $('cTitle').textContent=s.title; $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
+  if(P.i!==lastStop){ lastStop=P.i; { const _o=!s.title&&P.i===0, _e=!s.title&&P.i===STOPS.length-1, _j=t=>t; $('cTitle').style.cssText='white-space:pre-line;word-break:auto-phrase'; $('cEra').textContent=_o||_e?'いま':s.era; $('cTitle').textContent=_o?_j(HOOK2==='いま'?CARD_SUB:HOOK2):_e?_j(ENDLINE):s.title; } $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
   $('cPre').textContent=P.pre; $('cYear').textContent=P.num; $('cSuf').textContent=P.suf; $('cWa').textContent=P.wa;
   head.style.left=pct(t)+'%'; fillbar.style.width=pct(t)+'%'; track.setAttribute('aria-valuetext',P.num+P.suf);
   const ev=currentEvent(t,Math.abs(t-P.i)<0.015);

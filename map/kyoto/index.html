@@ -1196,7 +1196,7 @@ function enLine(ctx,txt,size,weight,minSize,x,y,maxW,u,blur){ let sz=fitFont(ctx
 function drawTitleCardEN(ctx,W,Hh,a){ ctx.save(); ctx.globalAlpha=a; ctx.fillStyle='rgba(218,196,140,.3)'; ctx.fillRect(0,0,W,Hh);
   const vert=rec.mode==='v', k=vert?W/1080:Hh*0.86/1164, cx=W/2, cy=vert?960*k:Hh/2, pw=224*k, ph=1164*k, Y0=cy-ph/2, Y1=cy+ph/2;
   drawPanel(ctx,cx,cy,pw,ph); ctx.fillStyle='#1f1a14'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  const word='KYOTO', big=150*k, step=178*k, top=Y0+60*k, room=(Y1-110*k)-top; ctx.font=`900 ${big}px "Zen Old Mincho", serif`; let y=top+(room-step*word.length)/2+step/2; for(const ch of word){ ctx.fillText(ch,cx,y); y+=step; }   /* 題箋は KYOTO だけ（社長 10/07） */
+  const word='KYOTO', big=150*k, step=178*k, top=Y0+60*k, room=(Y1-110*k)-top; ctx.font=`900 ${big}px "Zen Old Mincho", serif`; let y=top+(room-step*word.length)/2+step/2; for(const ch of word){ ctx.fillText(ch,cx,y); y+=step; }   
   ctx.fillStyle='#b33a26'; ctx.fillRect(cx-19*k,Y1-95*k,38*k,52*k); ctx.fillStyle='#f7eee0'; ctx.font=`700 ${15*k}px "Zen Old Mincho", serif`; ctx.fillText('ひす',cx,Y1-79*k); ctx.fillText('鳥',cx,Y1-61*k);
   ctx.fillStyle='#1f1a14'; ctx.font=`700 ${36*k}px "Zen Old Mincho", serif`; glow(ctx,'Atelier His-tori',cx,vert?1608*k:Y1+40*k,14*k); ctx.restore(); }
 function drawOverlay(ctx,W,Hh,t,y,now){

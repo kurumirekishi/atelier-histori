@@ -80,7 +80,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .new-en{font-family:var(--en);font-size:1.75rem;font-weight:600;letter-spacing:0.16em;color:#C9C4F0;}
 .new-ja{font-family:var(--mincho);font-size:0.92rem;letter-spacing:0.3em;}
 .new-lead{font-family:var(--mincho);font-size:0.95rem;letter-spacing:0.08em;color:#E8C9BC;margin-left:auto;}
-.nm{position:relative;aspect-ratio:16/9;background:#17141f;overflow:hidden;}
+.nm{display:block;position:relative;aspect-ratio:16/9;background:#17141f;overflow:hidden;}
 .nm img,.nm video,.nm iframe{width:100%;height:100%;object-fit:cover;border:0;display:block;}
 .nm video.tate{object-fit:contain;}
 .nm.yt{cursor:pointer;}
@@ -282,7 +282,7 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
       <a class="btn btn-blue" href="#new">作品を見る</a>
       <a class="btn btn-line" href="#contact">ご相談はこちら</a>
     </div>
-    <a class="hero-map" href="map/"><img src="assets/map/edo.jpg" alt="" loading="lazy"><span><small>3D模型・36本</small>動く歴史地図で遊ぶ →</span></a>
+    <a class="hero-map" href="map/"><img src="assets/map/edo.jpg" alt="" loading="lazy"><span><small>3D模型・41本</small>動く歴史地図で遊ぶ →</span></a>
     <div class="hero-sns">
       <a href="https://x.com/kurumirekishi" target="_blank" rel="noopener">X</a>
       <a href="https://www.instagram.com/kurumi_rekishi/" target="_blank" rel="noopener">Instagram</a>
@@ -294,7 +294,7 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
 
 <div class="stats">
   <div class="stats-in">
-    <div class="stat"><div class="num">36<small>本</small></div><div class="lab">動く歴史地図（3D模型）</div></div>
+    <div class="stat"><div class="num">41<small>本</small></div><div class="lab">動く歴史地図（3D模型）</div></div>
     <div class="stat"><div class="num">10<small>本+</small></div><div class="lab">3DCG映像（Blender）</div></div>
     <div class="stat"><div class="num">10<small>本+</small></div><div class="lab">MV制作（受託あり）</div></div>
     <div class="stat"><div class="num">400<small>本+</small></div><div class="lab">納品記事</div></div>
@@ -322,8 +322,8 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
         <div class="ni-cap"><span class="n-badge">長尺の解説｜10分</span><h4>秀吉が聴いた音「ラウデ」</h4><p>1591年、聚楽第で秀吉の前で弾かれたヨーロッパの楽器。その名前をたどると、スペイン、バグダッド、そして正倉院の琵琶へ。</p></div>
       </div>
       <div class="ni">
-        <div class="nm"><video class="tate" src="video/media/ezu_nagoya.mp4" poster="video/media/ezu_nagoya.jpg" controls playsinline preload="none"></video></div>
-        <div class="ni-cap"><span class="n-badge">絵図を歩く｜縦動画・約1分</span><h4>名古屋城</h4><p>江戸時代の絵図から城を立てて、いまの町に重ねる。県庁も市役所も、じつは城の中に立っていた。</p></div>
+        <a class="nm" href="map/aizu/"><img src="assets/map/aizu.jpg" alt="会津の3D模型 — 磐梯山と猪苗代湖" loading="lazy"></a>
+        <div class="ni-cap"><span class="n-badge">動く歴史地図｜さわれる3D模型</span><h4>会津</h4><p>「会津」の名前は、人が会った場所だから。旧石器のころからいままで、人が会いに来た跡を模型でたどる。</p></div>
       </div>
       <div class="ni">
         <div class="nm"><video src="video/media/himeji.mp4" poster="video/media/himeji.jpg" controls playsinline preload="none"></video></div>
@@ -348,9 +348,9 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
         <a class="work" style="grid-column:1/-1;" href="map/">
           <div class="work-media"><img src="assets/map/collage.jpg" alt="動く歴史地図 — 江戸城・慶長の築城ラッシュ・奈良・大阪奈良の古墳の3D模型" loading="lazy"></div>
           <div class="work-body">
-            <span class="work-badge prize">3D Map｜36本・インスタで公開中</span>
+            <span class="work-badge prize">3D Map｜41本・インスタで公開中</span>
             <div class="work-title">動く歴史地図</div>
-            <p class="work-desc">城や都や古墳のまわりで、何が建ち、燃え、埋められてきたか。江戸城・東京・大坂城・名古屋城・京都・本能寺・琵琶湖・鎌倉・金沢・高知・太宰府・平氏と瀬戸内・しまなみ・北海道・みちのく・仙台・琉球のグスク・奈良・大阪奈良の古墳・慶長の築城ラッシュ・縄文海進と貝塚・縄文の北東北、番外編のハロウィン——時代をたどって動かせる3D模型の部屋です。いただいた指摘と、どう直したかの記録「直しました帳」も公開しています。</p>
+            <p class="work-desc">城や都や古墳のまわりで、何が建ち、燃え、埋められてきたか。江戸城・東京・大坂城・名古屋城・京都・本能寺・琵琶湖・鎌倉・金沢・高知・太宰府・平氏と瀬戸内・しまなみ・北海道・みちのく・仙台・会津・新潟・関ヶ原・岡山・香川・琉球のグスク・奈良・大阪奈良の古墳・慶長の築城ラッシュ・縄文海進と貝塚・縄文の北東北、番外編のハロウィン——時代をたどって動かせる3D模型の部屋です。いただいた指摘と、どう直したかの記録「直しました帳」も公開しています。</p>
             <span class="work-link">部屋に入る</span>
           </div>
         </a>
@@ -470,8 +470,8 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
       <h3>歴史・地域</h3>
       <ul>
         <li>京丹波町の山城・古墳36か所を3D地図に</li>
-        <li>動く歴史地図 36本（Instagram・2026年10月〜／さわれる版をサイトで公開）</li>
-        <li>「足もとの歴史」シリーズ——地面の下の町を3Dで透かす（一乗谷・堺・博多ほか）</li>
+        <li>動く歴史地図 41本（Instagram・2026年10月〜／さわれる版をサイトで公開）</li>
+        <li>「足もとの歴史」シリーズ——地面の下の町を3Dで透かす（一乗谷・聚楽第・新橋ほか）</li>
         <li>地域の伝統の踊り「文七踊り」をロックにアレンジ（文七ロック）——保存会の方にも好評、イベントで再演の声</li>
         <li>小学校の地域史資料づくり（京都府内）</li>
         <li>松江市 観光振興課インタビュー記事</li>

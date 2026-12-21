@@ -249,8 +249,7 @@ function rng(seed){ let s=seed>>>0; return ()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; 
 const inRect=(x,z,r)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 const $=id=>document.getElementById(id);
 
-/* ============ time: 長野 v3（2026-11-17 台本v3・社長「Bいいね」「道っていいじゃん、一番繋がってて、わかりやすい。今も歩ける」「bで！2変えて！」「3いれて！」）
-   芯＝善光寺平は 北（日本海）と 南（甲斐・江戸）の 道が 出会う 所。画面の糸＝北⇄南に動くもの（ヒスイ・人・ちびキャラ・仏・金・行列・鉄道・新幹線）。問いと回収はなし ============ */
+
 const HOOK2='いま', ENDLINE='北と 南の 道が 出会う 所に 善光寺が ある', CARD_PLACE='長野', CARD_SUB='北と 南が 出会う 道';
 /* w: 'g'＝地球儀・'c'＝善光寺平の地図と模型。gv＝地球儀の見る所 [緯度,経度,中心からの距離] */
 const BEATS=[
@@ -700,7 +699,7 @@ const P_WEST=strip([[TP.zenkoji[0]-3.2,TP.zenkoji[1]+1.0],[TP.zenkoji[0]-0.9,TP.
 const P_TEMPLE=strip([TP.daimon,P_(36.6598,138.1877),[TP.zenkoji[0],TP.zenkoji[1]+1.2]],0.1,'#000',{lift:0.2,res:3});
 function putPeople(list,a){ PDOTS.forEach((m,k)=>{ const it=list[k], e=m.userData.e; const ok=!!it&&a>0.01; m.visible=e.visible=ok; if(!ok) return; const [x,z,sc]=it; m.position.set(x,Math.max(heightAt(x,z),0.03)+0.5,z); const s=(sc||1)*clamp(orbit.dist/60,0.35,1.8); m.scale.setScalar(s); e.position.copy(m.position); e.scale.setScalar(s); m.material.opacity=a; e.material.opacity=a*0.8; }); }
 function flowOn(S,n,sp,off,tm){ const out=[]; for(let k=0;k<n;k++){ const f=((tm*sp+(k+0.38*Math.sin(k*7.3))/n+off)%1+1)%1; out.push([...pathAt(S,f),Math.min(1,ss(0,0.06,f)*(1-ss(0.94,1,f))*1.2)]); } return out; }
-/* ---------- 川中島（1553〜1564）: 北から上杉の青・南から武田の赤の点が八幡原で5回ぶつかる（模式・社長 11/17 ちびキャラは不要） ---------- */
+
 const ARMY=['take','ue'].flatMap((side,j)=>Array.from({length:7},(_,k)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(0.5,20,14),new THREE.MeshBasicMaterial({color:C(j?UESUGI_C:TAKEDA_C),transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false})); m.renderOrder=8; m.visible=false; scene.add(m); return {m,j,k}; }));
 const AMA=P_(36.5495,138.1474), SHIO=P_(36.5498,138.0953);
 /* ---------- 縄文のムラ・弥生のムラ（模式） ---------- */
@@ -796,7 +795,7 @@ const headOn=(R,f)=>{ const q=f*(R.n-1), i=Math.floor(q); return R.P[Math.min(i,
 const HEAD_R=gdot(0,0,GOLD_C,{tex:HARDTEX,px:0.045,top:1,pos:()=>headOn(HON_R,HON_R.prog()),vis:()=>at(S1558)&&U1558()>0.05&&U1558()<0.4?1:0});
 const HEAD_B=gdot(0,0,GOLD_C,{tex:HARDTEX,px:0.045,top:1,pos:()=>headOn(ECHI_R,ECHI_R.prog()),vis:()=>at(S1558)&&U1558()>0.4&&U1558()<0.74?1:0});
 /* 輪がゆっくり広がる（止まって見せない） */
-const rip=(D,t0,a,big)=>0;   /* 波紋はやめる（社長 11/17「オーバー。大人しくして」） */
+const rip=(D,t0,a,big)=>0;   
 const RK=[0,0.5].map((t0,k)=>gdot(KOFU[0],KOFU[1],RED_C,{tex:RINGTEX,px:0.1,vis:()=>rip(RK[k],t0,at(S1558)?ss(0.36,0.42,U1558()):0,1.2)}));
 const RE=[0.25,0.75].map((t0,k)=>gdot(JOETSU[0],JOETSU[1],BLUE_C,{tex:RINGTEX,px:0.1,vis:()=>rip(RE[k],t0,at(S1558)?ss(0.7,0.76,U1558()):0,1.2)}));
 const RZ=[0,0.5].map((t0,k)=>gdot(ZEN[0],ZEN[1],GOLD_C,{tex:RINGTEX,px:0.1,vis:()=>rip(RZ[k],t0,at(S1558)?1:0,1.2)}));
@@ -806,7 +805,7 @@ const G_KOFU=gdot(KOFU[0],KOFU[1],'#5a5048',{tex:RIMTEX,px:0.03,vis:()=>near(S15
 const G_JOE=gdot(JOETSU[0],JOETSU[1],'#5a5048',{tex:RIMTEX,px:0.03,vis:()=>near(S1558,0.8)});
 /* 1998 世界から長野へ（模式）→ 日本に寄って 前の年の新幹線（東京→長野） */
 const NAG=[36.6438,138.188];
-const WORLD=[[49,106],[46,102],[49,113],[43,104],[50,117],[48,166],[42,170],[40,116],[38,126.5],[14,142]];   /* 選手が来た向きの例（社長 11/17「矢印でいろんな国の選手が来たみたいな」）: ヨーロッパ・ロシア（西）・北アメリカ（東）・中国・韓国・オーストラリア（南）。矢印は向きの模式＝出発点ではない */
+const WORLD=[[49,106],[46,102],[49,113],[43,104],[50,117],[48,166],[42,170],[40,116],[38,126.5],[14,142]];   
 const U1998=()=>bt(S1998,STOPS[S1998].hold-500,400);
 const W_R=WORLD.map((p,k)=>{ const R=groute([p,NAG],BLUE_C,{px:0.016,edge:'#123a5a',lift:0.12,step:0.4}); R.prog=()=>{ if(T<S1998-0.02) return 0; if(at(S1998)) return easeIOv(ss(0.1+k*0.03,0.45+k*0.03,U1998())); return 0; }; R.op=()=>0.9*(at(S1998)?1-ss(0.88,0.98,U1998()):0); return R; });
 const W_H=W_R.map((R,k)=>gdot(0,0,BLUE_C,{tex:HARDTEX,px:0.03,top:1,pos:()=>headOn(R,R.prog()),vis:()=>at(S1998)&&R.prog()>0.01&&R.prog()<0.995?1:0}));
@@ -891,7 +890,7 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
   if(tw&&T>0.02){ const i=Math.floor(T), j=Math.min(NS-1,i+1), u=T-i, A0=STOPS[i].cam, dr=BEATS[i].drift, A=A0&&dr?[A0[0]+dr[0],A0[1],A0[2]+dr[1],A0[3]*(1+dr[2]),A0[4]]:A0, B=STOPS[j].cam;   /* 寄りきった所から次へ（海津城→松代城で引きに戻らない） */
     if(A&&B&&BEATS[i].w==='c'&&BEATS[j].w==='c'){ const d=Math.hypot(A[0]-B[0],A[2]-B[2]), mn=Math.min(A[3],B[3]); if(d>mn*1.2){ let hv=Math.max(B[3],Math.exp(lerp(Math.log(A[3]),Math.log(B[3]),u))+Math.pow(Math.sin(u*Math.PI),0.35)*(d*1.3+(mn<20?70:0))); if(Math.max(A[3],B[3])>d*0.8) hv=Math.min(hv,Math.max(A[3],B[3]));   /* 引きの場面との行き来では行き過ぎない */ orbit.tDist=hv*vk; }   /* 先に上がってから横へ動く */
       orbit.tPhi=orbit.dist>12?Math.min(B[4],0.85):B[4]; if(orbit.dist>8) orbit.phi=Math.min(orbit.phi,0.95); } }
-  else if(T>0.02&&!tw){ const i=clamp(Math.round(T),0,NS-1), c=STOPS[i].cam; if(at(i)&&c&&BEATS[i].w==='c'&&!BEATS[i].drift&&i!==S_END){ orbit.tDist=c[3]*vk*(1-0.09*easeIOv(bt(i,STOPS[i].hold||HOLD,0))); orbit.tPhi=c[4]; }   /* 止まっている間もゆっくり寄る（静止画に見せない＝社長 11/14） */ }
+  else if(T>0.02&&!tw){ const i=clamp(Math.round(T),0,NS-1), c=STOPS[i].cam; if(at(i)&&c&&BEATS[i].w==='c'&&!BEATS[i].drift&&i!==S_END){ orbit.tDist=c[3]*vk*(1-0.09*easeIOv(bt(i,STOPS[i].hold||HOLD,0))); orbit.tPhi=c[4]; }    }
   if(T>=S_END-0.02&&endT0!=null){ const c=STOPS[S_END].cam; orbit.tDist=c[3]*vk*(1+0.14*ss(0,5000,now-endT0)); }
   camera.near=clamp(orbit.dist*0.05,0.01,60); camera.far=Math.max(3000,orbit.dist*40); camera.updateProjectionMatrix();
   updateRivers();
@@ -915,7 +914,7 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
     const e=pers(S_NOW,1600,900); TEMPLE.ekou.visible=e>0.01; TEMPLE.ekou.scale.set(1,Math.max(0.001,easeOut(e)),1);
     putDisc(D_ZEN,TP.zenkoji,0.95*Math.max((at(S7C)?ss(0.5,0.9,a):0)*gk2,near(S_NOW,0.9)*ap(S_NOW,1)*gk2*0.8,(at(S_EDO)||at(S_KAGA)||at(S_END))?0.9*gk:0),1); }
   if(at(S7C)&&bt(S7C,1200,300)>0.8) emitters.push({p:[TP.zenkoji[0],GY(TP.zenkoji)+0.7,TP.zenkoji[1]+0.55],rate:2,s:0.6,dark:false});   /* 香の煙 */
-  { const a=at(S7C)?ss(0.5,0.8,bt(S7C,1600,300))*gc:0, gy=GY(TP.zenkoji)+0.03; putDisc(D_GLOW,TP.zenkoji,0.35*a*(0.8+0.2*Math.sin(tm*1.6)),9,gy); putDisc(D_GLOW2,TP.zenkoji,0,1,gy); }   /* おとなしく（社長 11/17「オーバー」） */   /* 秘仏の光の輪 */
+  { const a=at(S7C)?ss(0.5,0.8,bt(S7C,1600,300))*gc:0, gy=GY(TP.zenkoji)+0.03; putDisc(D_GLOW,TP.zenkoji,0.35*a*(0.8+0.2*Math.sin(tm*1.6)),9,gy); putDisc(D_GLOW2,TP.zenkoji,0,1,gy); }      /* 秘仏の光の輪 */
   /* 1553 川中島: 北から上杉の青・南から武田の赤の点が来て、八幡原で5回ぶつかる */
   { const H=TP.hachiman; let mode=at(S1553), u=mode?bt(S1553,STOPS[S1553].hold-300,200):0, na=1;
     if(!mode&&T>S1553&&T<S1553+0.5){ mode=true; u=1; na=1-ss(0.03,0.15,T-S1553); }
@@ -969,7 +968,7 @@ function drawLegendK(ctx,W,Hh,u,vert,t){ const i=clamp(Math.round(t),0,NS-1), it
 const PHOTOS=[];
 let PHON=false;
 function drawPhotos(){ PHON=false; }
-function drawCardsK(ctx,W,Hh,u,vert){ drawPhotos(ctx,W,Hh,u,vert); const k=Math.max(0.5*(1-GA),(1-ss(14,40,orbit.dist))*(1-GA),GA*0.97,ss(300,620,orbit.dist)*(1-GA),ss(0.03,0.15,Math.abs(T-Math.round(T)))*(1-GA)*0.85,(1-GA)*0.6*ss(40,90,orbit.dist));   /* 森の上の字幕も読めるように（目付 11/14） */ if(k>0.01){ ctx.save(); const g=ctx.createLinearGradient(0,0,0,Hh*0.5); g.addColorStop(0,`rgba(246,239,222,${0.88*k})`); g.addColorStop(0.62,`rgba(246,239,222,${0.62*k})`); g.addColorStop(1,'rgba(246,239,222,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,Hh*0.5); ctx.restore(); }
+function drawCardsK(ctx,W,Hh,u,vert){ drawPhotos(ctx,W,Hh,u,vert); const k=Math.max(0.5*(1-GA),(1-ss(14,40,orbit.dist))*(1-GA),GA*0.97,ss(300,620,orbit.dist)*(1-GA),ss(0.03,0.15,Math.abs(T-Math.round(T)))*(1-GA)*0.85,(1-GA)*0.6*ss(40,90,orbit.dist));    if(k>0.01){ ctx.save(); const g=ctx.createLinearGradient(0,0,0,Hh*0.5); g.addColorStop(0,`rgba(246,239,222,${0.88*k})`); g.addColorStop(0.62,`rgba(246,239,222,${0.62*k})`); g.addColorStop(1,'rgba(246,239,222,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,Hh*0.5); ctx.restore(); }
   drawGlobeLabels(ctx,W,Hh,u,vert); }
 let ENDF=0;
 function updateEnding(now,dt){ updateIse(now); ENDF=endT0!=null?ss(0,500,now-endT0):0; if(T>=NS-1-0.02){ if(endT0==null) endT0=now; } else if(T<NS-1.2) endT0=null; }
@@ -1153,7 +1152,7 @@ function currentEvent(t,atStop){ let ev=null; if(atStop) return null; for(const 
 function setNote(id,html){ const n=$(id); if(html){ n.hidden=false; n.querySelector('span').innerHTML=html; } else n.hidden=true; }
 function updateCard(t){
   const P=yearParts(t), s=P.s;
-  if(P.i!==lastStop){ lastStop=P.i; $('cEra').textContent=s.era; $('cTitle').textContent=s.title; $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
+  if(P.i!==lastStop){ lastStop=P.i; { const _o=!s.title&&P.i===0, _e=!s.title&&P.i===STOPS.length-1, _j=t=>t; $('cTitle').style.cssText='white-space:pre-line;word-break:auto-phrase'; $('cEra').textContent=_o||_e?'いま':s.era; $('cTitle').textContent=_o?_j(HOOK2==='いま'?CARD_SUB:HOOK2):_e?_j(ENDLINE):s.title; } $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
   $('cPre').textContent=P.pre; $('cYear').textContent=P.num; $('cSuf').textContent=P.suf; $('cWa').textContent=P.wa;
   head.style.left=pct(t)+'%'; fillbar.style.width=pct(t)+'%'; track.setAttribute('aria-valuetext',P.num+P.suf);
   const ev=currentEvent(t,Math.abs(t-P.i)<0.015);
@@ -1210,7 +1209,7 @@ function drawTitleCard(ctx,W,Hh,a,outro){
   const place=CARD_PLACE, sub=CARD_SUB, big=(place.length<=2?150:112)*k;
   let y=vt(place,Y0+70*k,big,big*1.05,900,'#1f1a14');
   y+=22*k; ctx.fillStyle='#c8412e'; ctx.fillRect(cx-30*k,y-1.5*k,60*k,3*k); y+=40*k;
-  // 副題が長い時は縦2行（北前船 11/08 社長「文字の大きさ、だいぶ小さくない？」）
+
   const cols=sub.split('／'), units=t=>[...t].reduce((s2,c)=>s2+(c===' '?0.5:1),0), n=Math.max(...cols.map(units)), sstep=Math.min(52*k,(Y1-110*k-y)/n), gap=sstep*1.15;
   cols.forEach((t,i)=>vt(t,y,sstep/1.12,sstep,700,'#3c342c',cx+(cols.length-1)*gap/2-i*gap));
   ctx.fillStyle='#b33a26'; ctx.fillRect(cx-19*k,Y1-95*k,38*k,52*k); ctx.fillStyle='#f7eee0'; ctx.font=`700 ${15*k}px "Zen Old Mincho", serif`; ctx.fillText('ひす',cx,Y1-79*k); ctx.fillText('鳥',cx,Y1-61*k);

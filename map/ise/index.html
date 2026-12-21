@@ -249,7 +249,7 @@ function rng(seed){ let s=seed>>>0; return ()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; 
 const inRect=(x,z,r)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 const $=id=>document.getElementById(id);
 
-/* ============ time: 伊勢 v2（2026-11-09 社長「もっと広く伊勢の歴史」「アニミズム、始まりから」）。物語＝海と森の恵みに手を合わせた土地に 人が集まり続ける。正宮の寄りは式年遷宮の2拍と、いま ============ */
+
 const HOOK2='伊勢に 人が 集まるのは なぜ？', ENDLINE='海と 森の 恵みに いまも 人が 集まる', CARD_PLACE='伊勢', CARD_SUB='神さまと 海の／恵みの くに';
 /* w: 'g'＝地球儀（日本地図）・'c'＝伊勢の地図と正宮の模型。gv＝地球儀の見る所 [緯度,経度,中心からの距離] */
 const BEATS=[
@@ -852,7 +852,7 @@ const ROUTE_W={
 };
 const ROUTES={}; Object.entries(ROUTE_W).forEach(([k,W])=>{ ROUTES[k]=groute(W,RASP_C,{px:0.012,edge:'#3a1424'}); });
 /* 参る人（白い点）: 線にそって伊勢へ。御師（金の点）: 伊勢から外へ */
-/* 1830: 御師（水色）が伊勢から外へ出て、線がのびる → 参る人（白い点）がゆっくり伊勢へ歩く（v1は速すぎた＝社長 11/09「赤血球みたい」） */
+
 const FLOW_T0=4200, PPS=9;   /* 参る人: 1秒に9目盛り（約0.7度）＝東海道を約8秒 */
 const OSHI_U=()=>bt(S1830,3400,300);
 const FLOW=[]; Object.entries(ROUTES).forEach(([k,R],ri)=>{ R.rev=true; for(let j=0;j<3;j++){ const D=gdot(0,0,WHITE_C,{tex:HARDTEX,px:0.017,top:1,pos:()=>{ const e=Math.max(0,(_now-(ARR[S1830]??_now)-FLOW_T0)/1000); const f=((e*PPS)/R.n+j/3+ri*0.07)%1; D._f=f; const q=f*(R.n-1), i=Math.floor(q), u=q-i; return R.P[i].clone().lerp(R.P[Math.min(R.n-1,i+1)],u); },
@@ -860,7 +860,7 @@ const FLOW=[]; Object.entries(ROUTES).forEach(([k,R],ri)=>{ R.rev=true; for(let 
 const OSHI_D=[]; Object.entries(ROUTES).forEach(([k,R])=>{ OSHI_D.push(gdot(0,0,BLUE_C,{tex:RIMTEX,px:0.026,top:1,pos:()=>{ const u=easeIOv(OSHI_U()); const q=(1-u)*(R.n-1), i=Math.floor(q); return R.P[i].clone().lerp(R.P[Math.min(R.n-1,i+1)],q-i); },vis:()=>near(S1830,0.8)*ss(0,0.04,OSHI_U())*(at(S1830)?1-ss(FLOW_T0+400,FLOW_T0+1600,_now-(ARR[S1830]??_now)):0)})); });
 function ROUTE_K(){ if(T<S1830-0.02) return 0; if(at(S1830)) return easeIOv(OSHI_U()); return 1; }
 Object.entries(ROUTES).forEach(([k,R])=>{ R.prog=ROUTE_K; R.op=()=>0.95; R.pxF=()=>1.35; });
-/* 倭姫命の旅（日本書紀: 菟田の筱幡→近江→東美濃→伊勢）。止まりながら点々と進む（社長 11/09「てんてんとした」）。道すじは模式 */
+
 const Y_STOPS=[[34.537,135.857],[34.535,136.0],[35.25,136.2],[35.43,136.68],ISE];
 const Y_R=groute([Y_STOPS[0],Y_STOPS[1],[34.77,136.13],[35.0,136.12],Y_STOPS[2],Y_STOPS[3],[35.12,136.6],[34.95,136.56],[34.72,136.47],[34.55,136.6],ISE],LAV_C,{px:0.016,edge:'#3a2a50'});
 const Y_IDX=Y_STOPS.map(p=>{ const v=GV(p[0],p[1],0).normalize(); let b=0,bd=9; Y_R.P.forEach((q,i)=>{ const d=q.clone().normalize().distanceTo(v); if(d<bd){ bd=d; b=i; } }); return b; });
@@ -1193,7 +1193,7 @@ function currentEvent(t,atStop){ let ev=null; if(atStop) return null; for(const 
 function setNote(id,html){ const n=$(id); if(html){ n.hidden=false; n.querySelector('span').innerHTML=html; } else n.hidden=true; }
 function updateCard(t){
   const P=yearParts(t), s=P.s;
-  if(P.i!==lastStop){ lastStop=P.i; $('cEra').textContent=s.era; $('cTitle').textContent=s.title; $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
+  if(P.i!==lastStop){ lastStop=P.i; { const _o=!s.title&&P.i===0, _e=!s.title&&P.i===STOPS.length-1, _j=t=>t; $('cTitle').style.cssText='white-space:pre-line;word-break:auto-phrase'; $('cEra').textContent=_o||_e?'いま':s.era; $('cTitle').textContent=_o?_j(HOOK2==='いま'?CARD_SUB:HOOK2):_e?_j(ENDLINE):s.title; } $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
   $('cPre').textContent=P.pre; $('cYear').textContent=P.num; $('cSuf').textContent=P.suf; $('cWa').textContent=P.wa;
   head.style.left=pct(t)+'%'; fillbar.style.width=pct(t)+'%'; track.setAttribute('aria-valuetext',P.num+P.suf);
   const ev=currentEvent(t,Math.abs(t-P.i)<0.015);
@@ -1250,7 +1250,7 @@ function drawTitleCard(ctx,W,Hh,a,outro){
   const place=CARD_PLACE, sub=CARD_SUB, big=(place.length<=2?150:112)*k;
   let y=vt(place,Y0+70*k,big,big*1.05,900,'#1f1a14');
   y+=22*k; ctx.fillStyle='#c8412e'; ctx.fillRect(cx-30*k,y-1.5*k,60*k,3*k); y+=40*k;
-  // 副題が長い時は縦2行（北前船 11/08 社長「文字の大きさ、だいぶ小さくない？」）
+
   const cols=sub.split('／'), units=t=>[...t].reduce((s2,c)=>s2+(c===' '?0.5:1),0), n=Math.max(...cols.map(units)), sstep=Math.min(52*k,(Y1-110*k-y)/n), gap=sstep*1.15;
   cols.forEach((t,i)=>vt(t,y,sstep/1.12,sstep,700,'#3c342c',cx+(cols.length-1)*gap/2-i*gap));
   ctx.fillStyle='#b33a26'; ctx.fillRect(cx-19*k,Y1-95*k,38*k,52*k); ctx.fillStyle='#f7eee0'; ctx.font=`700 ${15*k}px "Zen Old Mincho", serif`; ctx.fillText('ひす',cx,Y1-79*k); ctx.fillText('鳥',cx,Y1-61*k);

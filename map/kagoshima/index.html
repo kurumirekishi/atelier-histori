@@ -249,7 +249,7 @@ function rng(seed){ let s=seed>>>0; return ()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; 
 const inRect=(x,z,r)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 const $=id=>document.getElementById(id);
 
-/* ============ time: 鹿児島 v1（2026-11-11 台本v1 社長「おっけー。進めて」）。物語＝火の山のとなりで、海のむこうを見つづけたまち ============ */
+
 const HOOK2='桜島は いま 島じゃない？', ENDLINE='火の山の となりで いまも 暮らす', CARD_PLACE='鹿児島', CARD_SUB='火山と 島津の くに';
 /* w: 'g'＝地球儀・'c'＝鹿児島の地図。gv＝地球儀の見る所 [緯度,経度,中心からの距離]・gv2＝拍の終わりの見る所 */
 const BEATS=[
@@ -1089,7 +1089,7 @@ function currentEvent(t,atStop){ let ev=null; if(atStop) return null; for(const 
 function setNote(id,html){ const n=$(id); if(html){ n.hidden=false; n.querySelector('span').innerHTML=html; } else n.hidden=true; }
 function updateCard(t){
   const P=yearParts(t), s=P.s;
-  if(P.i!==lastStop){ lastStop=P.i; $('cEra').textContent=s.era; $('cTitle').textContent=s.title; $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
+  if(P.i!==lastStop){ lastStop=P.i; { const _o=!s.title&&P.i===0, _e=!s.title&&P.i===STOPS.length-1, _j=t=>t; $('cTitle').style.cssText='white-space:pre-line;word-break:auto-phrase'; $('cEra').textContent=_o||_e?'いま':s.era; $('cTitle').textContent=_o?_j(HOOK2==='いま'?CARD_SUB:HOOK2):_e?_j(ENDLINE):s.title; } $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
   $('cPre').textContent=P.pre; $('cYear').textContent=P.num; $('cSuf').textContent=P.suf; $('cWa').textContent=P.wa;
   head.style.left=pct(t)+'%'; fillbar.style.width=pct(t)+'%'; track.setAttribute('aria-valuetext',P.num+P.suf);
   const ev=currentEvent(t,Math.abs(t-P.i)<0.015);
@@ -1146,7 +1146,7 @@ function drawTitleCard(ctx,W,Hh,a,outro){
   const place=CARD_PLACE, sub=CARD_SUB, big=(place.length<=2?150:112)*k;
   let y=vt(place,Y0+70*k,big,big*1.05,900,'#1f1a14');
   y+=22*k; ctx.fillStyle='#c8412e'; ctx.fillRect(cx-30*k,y-1.5*k,60*k,3*k); y+=40*k;
-  // 副題が長い時は縦2行（北前船 11/08 社長「文字の大きさ、だいぶ小さくない？」）
+
   const cols=sub.split('／'), units=t=>[...t].reduce((s2,c)=>s2+(c===' '?0.5:1),0), n=Math.max(...cols.map(units)), sstep=Math.min(52*k,(Y1-110*k-y)/n), gap=sstep*1.15;
   cols.forEach((t,i)=>vt(t,y,sstep/1.12,sstep,700,'#3c342c',cx+(cols.length-1)*gap/2-i*gap));
   ctx.fillStyle='#b33a26'; ctx.fillRect(cx-19*k,Y1-95*k,38*k,52*k); ctx.fillStyle='#f7eee0'; ctx.font=`700 ${15*k}px "Zen Old Mincho", serif`; ctx.fillText('ひす',cx,Y1-79*k); ctx.fillText('鳥',cx,Y1-61*k);

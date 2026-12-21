@@ -1143,7 +1143,7 @@ function drawTitleCard(ctx,W,Hh,a,outro){
   const place='北前船', sub='北海道の 昆布が／沖縄の 料理に なるまで', big=(place.length<=2?150:112)*k;
   let y=vt(place,Y0+70*k,big,big*1.05,900,'#1f1a14');
   y+=22*k; ctx.fillStyle='#c8412e'; ctx.fillRect(cx-30*k,y-1.5*k,60*k,3*k); y+=40*k;
-  // 副題が長い時は縦2行（右から読む）。1行に詰めると字が小さくなる（北前船 11/08 社長「文字の大きさ、だいぶ小さくない？」）
+
   const cols=sub.split('／'), units=t=>[...t].reduce((s2,c)=>s2+(c===' '?0.5:1),0), n=Math.max(...cols.map(units)), sstep=Math.min(52*k,(Y1-110*k-y)/n), gap=sstep*1.15;
   cols.forEach((t,i)=>vt(t,y,sstep/1.12,sstep,700,'#3c342c',cx+(cols.length-1)*gap/2-i*gap));
   ctx.fillStyle='#b33a26'; ctx.fillRect(cx-19*k,Y1-95*k,38*k,52*k); ctx.fillStyle='#f7eee0'; ctx.font=`700 ${15*k}px "Zen Old Mincho", serif`; ctx.fillText('ひす',cx,Y1-79*k); ctx.fillText('鳥',cx,Y1-61*k);

@@ -249,9 +249,7 @@ function rng(seed){ let s=seed>>>0; return ()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; 
 const inRect=(x,z,r)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 const $=id=>document.getElementById(id);
 
-/* ============ time: 横須賀 v1（2026-12-01 社長「おすすめでいいよ！」＝芯「東京湾の入口で、船を迎える海の道」・副A「東京湾の 入口の まち」・問い①・締めa）
-   ＋社長 12/01「過度に暗い場面を避ける必要もないのかも。適度に」→ 1180の落城を1行・1945の引揚げ船を1拍
-   字幕は自然なまとまりで区切る（文節ごとに空けない）・歴史用語はそのまま ============ */
+
 const HOOK2='江戸へ向かう船は　なぜ浦賀に寄った？', ENDLINE='むかしと同じ海を\nいまも船でわたる', CARD_PLACE='横須賀', CARD_SUB='東京湾の 入口の まち';
 /* w: 'c'＝横須賀の地図 */
 const BEATS=[
@@ -372,7 +370,7 @@ const TP={natsu:[-63.3,-79.6],hashirimizu:P_(35.2620,139.7315),futtsu:P_(35.3130
   verny:P_(35.2834,139.6590),uraga:P_(35.2380,139.7200)};
 /* 岸は高さをなめらかにつなぐ */
 function elevRaw(x,z){ const sd=sdSea(x,z);
-  if(sd<0) return 0.2*Math.max(sd,-0.6)-0.6*ss(1.4,8,-sd);   /* 岸の坂をきつめに（寄りの絵で水面と地面が同じ高さで重なってチラつく＝1871 社長 12/02） */
+  if(sd<0) return 0.2*Math.max(sd,-0.6)-0.6*ss(1.4,8,-sd);   
   const h=hM(x,z); const e=0.04+HSC*Math.max(h,0);
   return e*ss(0,0.6,sd)+0.2*Math.min(sd,0.3); }
 /* 模型を置く所は平らに（斜面に台が浮かないように） */
@@ -411,7 +409,7 @@ const OUTER=(()=>{ const ow=ONX*OCELL, od=ONZ*OCELL, g=new THREE.PlaneGeometry(o
   for(let i=0;i<n;i++){ const x=pos[i*3]+OX0+ow/2, z=pos[i*3+2]+OZ0+od/2; pos[i*3]=x; pos[i*3+2]=z; const m=fineM(x,z); if(m>OCELL*1.1){ pos[i*3+1]=-8; col.set([0.5,0.6,0.4],i*3); continue; } const h=elev(x,z); pos[i*3+1]=h-0.04; const c=colorXZ(x,z,h); col.set([c[0],c[1],c[2]],i*3); }
   g.setAttribute('color',new THREE.BufferAttribute(col,3)); g.computeVertexNormals(); const tx=paddyTex.clone(); tx.needsUpdate=true; tx.repeat.set(300*ow/TW,314*od/TD);
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.96,metalness:0,map:tx})); m.receiveShadow=true; scene.add(m); return m; })();
-/* 寄りで海岸が階段に見える所だけ、細かい網目の地形を重ねる（同じ高さ・色・模様。佐賀の目付 11/25から） */
+
 function finePatch(cx,cz,w,d,step){ const nx=Math.round(w/step), nz=Math.round(d/step), g=new THREE.PlaneGeometry(w,d,nx,nz); g.rotateX(-Math.PI/2); const n=g.attributes.position.count, pos=g.attributes.position.array, col=new Float32Array(n*3), uv=g.attributes.uv.array;
   const X0m=GX-TW/2, Z0m=GZ-TD/2;
   for(let i=0;i<n;i++){ const x=pos[i*3]+cx, z=pos[i*3+2]+cz; pos[i*3]=x; pos[i*3+2]=z; const h=heightAt(x,z); pos[i*3+1]=h; const c=colorXZ(x,z,h); col.set([c[0],c[1],c[2]],i*3); uv[i*2]=(x-X0m)/TW; uv[i*2+1]=1-(z-Z0m)/TD; }
@@ -926,7 +924,7 @@ function pers(i,dur,delay){ if(T<i-0.02) return 0; if(at(i)) return bt(i,dur,del
 const ap=(i,x)=>T<i-0.02?0:at(i)?x:1;   /* 着いてから出す（近づく途中は0） */
 function grow(g,a,s){ g.visible=a>0.01; if(g.visible) g.scale.set(s,s*Math.max(0.001,easeOut(a)),s); }
 const vis=(i,lo,hi)=>T>i-(lo??0.7)&&T<i+(hi??0.7);
-const leave=i=>T>i+0.02?1-ss(i+0.02,i+0.22,T):1;   /* 次の拍へ動き出したらすぐ消す（寄りの絵に前の線が大きく残る＝黒船 社長 12/02） */
+const leave=i=>T>i+0.02?1-ss(i+0.02,i+0.22,T):1;   
 function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.start?now-recS.start:now-LOAD0)/1000; arrive();
   bt(clamp(Math.round(T),0,NS-1),1); const y=Y(), tm=now/1000, vk=(typeof rec!=='undefined'&&rec&&rec.mode==='v')?1.15:1;
   if(T<0.02&&!tw){ const z=easeIOv(ss(0.2,4.6,HK)); orbit.tTarget.set(lerp(HOOK_A[0],HOOK_B[0],z),0.3,lerp(HOOK_A[2],HOOK_B[2],z)); orbit.target.copy(orbit.tTarget); orbit.dist=orbit.tDist=lerp(HOOK_A[3],HOOK_B[3],z)*vk; orbit.phi=orbit.tPhi=lerp(HOOK_A[4],HOOK_B[4],z); orbit.theta=orbit.tTheta=0; }
@@ -1216,7 +1214,7 @@ function currentEvent(t,atStop){ let ev=null; if(atStop) return null; for(const 
 function setNote(id,html){ const n=$(id); if(html){ n.hidden=false; n.querySelector('span').innerHTML=html; } else n.hidden=true; }
 function updateCard(t){
   const P=yearParts(t), s=P.s;
-  if(P.i!==lastStop){ lastStop=P.i; $('cEra').textContent=s.era; $('cTitle').textContent=s.title; $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
+  if(P.i!==lastStop){ lastStop=P.i; { const _o=!s.title&&P.i===0, _e=!s.title&&P.i===STOPS.length-1, _j=t=>t; $('cTitle').style.cssText='white-space:pre-line;word-break:auto-phrase'; $('cEra').textContent=_o||_e?'いま':s.era; $('cTitle').textContent=_o?_j(HOOK2==='いま'?CARD_SUB:HOOK2):_e?_j(ENDLINE):s.title; } $('cDesc').textContent=s.desc; setNote('cFire',s.fire); setNote('cEnd',s.end); setNote('cUnder',s.under); nodes.forEach((n,k)=>n.classList.toggle('on',k===P.i)); }
   $('cPre').textContent=P.pre; $('cYear').textContent=P.num; $('cSuf').textContent=P.suf; $('cWa').textContent=P.wa;
   head.style.left=pct(t)+'%'; fillbar.style.width=pct(t)+'%'; track.setAttribute('aria-valuetext',P.num+P.suf);
   const ev=currentEvent(t,Math.abs(t-P.i)<0.015);
@@ -1273,7 +1271,7 @@ function drawTitleCard(ctx,W,Hh,a,outro){
   const place=CARD_PLACE, sub=CARD_SUB, big=(place.length<=2?150:112)*k;
   let y=vt(place,Y0+70*k,big,big*1.05,900,'#1f1a14');
   y+=22*k; ctx.fillStyle='#c8412e'; ctx.fillRect(cx-30*k,y-1.5*k,60*k,3*k); y+=40*k;
-  // 副題が長い時は縦2行（北前船 11/08 社長「文字の大きさ、だいぶ小さくない？」）
+
   const cols=sub.split('／'), units=t=>[...t].reduce((s2,c)=>s2+(c===' '?0.5:1),0), n=Math.max(...cols.map(units)), sstep=Math.min(52*k,(Y1-110*k-y)/n), gap=sstep*1.15;
   cols.forEach((t,i)=>vt(t,y,sstep/1.12,sstep,700,'#3c342c',cx+(cols.length-1)*gap/2-i*gap));
   ctx.fillStyle='#b33a26'; ctx.fillRect(cx-19*k,Y1-95*k,38*k,52*k); ctx.fillStyle='#f7eee0'; ctx.font=`700 ${15*k}px "Zen Old Mincho", serif`; ctx.fillText('ひす',cx,Y1-79*k); ctx.fillText('鳥',cx,Y1-61*k);
