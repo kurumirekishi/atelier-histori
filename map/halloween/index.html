@@ -783,6 +783,16 @@ function updateLabels(t,y){
 
 /* ============ camera ============ */
 const orbit={target:new THREE.Vector3(0,0,0),theta:0,phi:1.5708,dist:230,tTarget:new THREE.Vector3(0,0,0),tTheta:0,tPhi:1.5708,tDist:230,auto:!reduced,lastUser:0};
+/* FREE_CAM 触ったら自由に見られる（2026-12-22）: 場面が止まってから回す・寄る・動かすをしたら、次に場面が動くまで updateEnding の中でのカメラの書きこみを止める。動画の書き出しでは使わない */
+let CAM_T0=0, CAM_P=null, CAM_LOCK=false; const camFree=()=>orbit.lastUser>CAM_T0;
+/* 自由に見たあと次の場面へ移る時: 決まったカメラへ1コマで飛ぶ作りの地図は、0.7秒かけてなめらかに戻す */
+let CAM_WAS=false, CAM_REL=-1e9, CAM_OFF=null, CAM_RAW=null; const camGet=()=>[Math.log(orbit.dist),orbit.phi,orbit.theta,orbit.target.x,orbit.target.y,orbit.target.z], camSet=a=>{ orbit.dist=Math.exp(a[0]); orbit.phi=a[1]; orbit.theta=a[2]; orbit.target.set(a[3],a[4],a[5]); };
+function camUpdate(now,dt){ if(tw||rec||CAM_P===null||Math.abs(T-CAM_P)>1e-5) CAM_T0=now; CAM_P=T; const free=camFree(), rel=CAM_WAS&&!free; if(rel) CAM_REL=now; const out=!free&&!rec&&!CAM_OFF&&now-CAM_REL<250; if(CAM_RAW){ camSet(CAM_RAW); CAM_RAW=null; } const U=out?camGet():null;
+  CAM_LOCK=free; try{ updateEnding(now,dt); } finally { CAM_LOCK=false; }
+  if(out){ const A=camGet(), d=U.map((v,i)=>v-A[i]); CAM_OFF=Math.abs(d[0])>0.1||Math.abs(d[1])>0.05||Math.abs(d[2])>0.05||Math.hypot(d[3],d[5])>0.05*orbit.dist?{t:now,d}:null; }
+  if(CAM_OFF){ const u=clamp((now-CAM_OFF.t)/700,0,1), k=1-u*u*(3-2*u); if(u>=1||free||rec){ CAM_OFF=null; CAM_REL=-1e9; } else { CAM_RAW=camGet(); camSet(CAM_RAW.map((v,i)=>v+CAM_OFF.d[i]*k)); } }
+  CAM_WAS=free; }
+{ const lock=(o,k)=>{ let v=o[k]; Object.defineProperty(o,k,{configurable:true,enumerable:true,get:()=>v,set:x=>{ if(!CAM_LOCK) v=x; }}); }; ['theta','phi','dist','tTheta','tPhi','tDist'].forEach(k=>lock(orbit,k)); [orbit.target,orbit.tTarget].forEach(V=>['x','y','z'].forEach(k=>lock(V,k))); }
 function applyCamera(){ const s=0.07; orbit.theta+=(orbit.tTheta-orbit.theta)*s; orbit.phi+=(orbit.tPhi-orbit.phi)*s; orbit.dist+=(orbit.tDist-orbit.dist)*s; orbit.target.lerp(orbit.tTarget,s);
   const p=orbit.phi,t=orbit.theta; camera.position.set(orbit.target.x+orbit.dist*Math.sin(p)*Math.sin(t),orbit.target.y+orbit.dist*Math.cos(p),orbit.target.z+orbit.dist*Math.sin(p)*Math.cos(t)); camera.lookAt(orbit.target); }
 let drag=null,pinch=null;
@@ -1003,7 +1013,7 @@ function frame(){
   if(lastT===null||Math.abs(T-lastT)>1e-5){ lastT=T; updateTerrain(y); updateSkirt(); updateInstances(y); }
   fires=[]; emitters=[];
   for(const E of ERAS) updateEra(E,T,time);
-  updateEnding(now,dt);
+  camUpdate(now,dt);
   let strongest=null;
   for(const f of fires){ if(!strongest||f.i>strongest.i) strongest=f;
     const ne=Math.floor(f.i*dt*90+Math.random()); for(let k=0;k<ne;k++){ const a=Math.random()*6.28, r=Math.random()*f.r; embers.spawn(f.p.x+Math.cos(a)*r,f.p.y-2+Math.random()*3,f.p.z+Math.sin(a)*r,(Math.random()-0.5)*1.5+0.6,3+Math.random()*4,(Math.random()-0.5)*1.5,1.2+Math.random()*1.2,0.35,-0.2); }
@@ -1015,7 +1025,7 @@ function frame(){
   sun.intensity=(1.15-0.3*vig)*(1-0.5*ENDK); hemi.intensity=(0.62-0.12*vig)*(1-0.4*ENDK); sun.color.setRGB(1-0.3*ENDK,0.94-0.22*ENDK,0.82+0.08*ENDK);
   waterTex.offset.x+=dt*0.003;
   clouds.forEach(c=>{ c.m.position.x=c.x+Math.sin(time*0.05+c.i)*2.5; });
-  if(orbit.auto&&!drag&&now-orbit.lastUser>6000) orbit.tTheta+=dt*(rec?0.004:0.02);
+  if(orbit.auto&&!drag&&now-orbit.lastUser>6000&&!camFree()) orbit.tTheta+=dt*(rec?0.004:0.02);
   applyCamera(); renderer.render(scene,camera);
   if(rec){ cx2.drawImage(recBg(),0,0); cx2.drawImage(canvas,0,0,rec.W,rec.H); drawOverlay(cx2,rec.W,rec.H,T,y,now); }
   else { updateCard(T); updateLabels(T,y); }
