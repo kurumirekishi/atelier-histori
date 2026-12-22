@@ -184,7 +184,7 @@
     <div class="vl">視点</div>
     <div class="grp">
       <button data-view="bird">鳥瞰</button>
-      <button data-view="castle">鶴ヶ城へ寄る</button>
+      <button data-view="castle">鶴ヶ城へ寄る</button><button id="bKame">亀ヶ城を見る</button>
       <button data-view="top">真上</button>
       <button data-view="section">断面</button>
     </div>
@@ -273,7 +273,10 @@ const BEATS=[
   desc:'慧日寺＝開基が明らかな寺として東北最古（町）・磐梯山を奥の院（文化庁）。勝常寺＝国宝の薬師三尊。開いた年は806年とも807年ともいう。'},
  {k:'ASHINA',y:1189,era:'鎌倉時代',num:'1189',suf:'年',title:'三浦半島の 一族が　会津の 殿様に',note:'のちの 蘆名氏',w:'c',cam:'ashina',feat:['ashina'],extra:800,leg:3.0,
   desc:'1189 佐原義連が会津に所領・子孫が蘆名（市）。館＝東黒川館（1384・いまの若松城のあたり）。'},
- {k:'SURIAGE',y:1589,era:'戦国時代',num:'1589',suf:'年',title:'磐梯山の ふもとで　伊達政宗が 蘆名を 破る',note:'慧日寺も　このころ 焼けた',w:'c',cam:'suriage',feat:['suriage','eniichi'],extra:1000,leg:2.8,
+ /* 2026-12-22 亀ヶ城（猪苗代城）を足した＝リールのコメント「亀ヶ城は？」から（サイトの遊べる模型だけ。投稿した動画には無い）。事実＝../事実の確かめ_v3_亀ヶ城.md */
+ {k:'KAME',y:1589,era:'戦国時代',num:'1589',suf:'年',title:'亀ヶ城の 猪苗代氏が　伊達政宗の 味方に',note:'合戦の日 政宗は　城の 櫓から 敵を 見た',w:'c',cam:'kame',feat:['kame','kame_s'],hold:10800,drift:[-26,-22,5.4],driftV:[-30,-22,6.7],dd:4600,leg:3.0,
+  desc:'亀ヶ城＝猪苗代城の別名（猪苗代町）。合戦の日、政宗は摺上の方が見える櫓に登って敵を見た（『貞山公治家記録』・猪苗代町「亀ヶ城の歩き方」）。江戸時代も会津藩の東を守る城として残り、1868年の戊辰戦争で焼けた。いまは桜の公園で、福島県の指定史跡。建物の形と櫓の位置は模式。'},
+ {k:'SURIAGE',y:1589,era:'戦国時代',num:'1589',suf:'年',title:'磐梯山の ふもとで　伊達政宗が 蘆名を 破る',note:'慧日寺も　このころ 焼けた',w:'c',cam:'suriage',feat:['suriage','eniichi','kame'],extra:1000,leg:2.8,
   desc:'摺上原の戦い（県・市）・慧日寺は16世紀後半の伊達・葦名の合戦で兵火（文化庁）。旗の位置は目安。'},
  {k:'HIDE',y:1590,era:'安土桃山時代',num:'1590',suf:'年',title:'秀吉が 会津まで 来た　蒲生氏郷が 城主に',note:'黒川を「若松」に　七重の 天守と 金の 瓦',w:'c',cam:'hide',feat:['tsuruga','rinkaku'],extra:1400,leg:2.8,
   desc:'奥州仕置（県・市）。七層の天守が築かれたとされ・金箔瓦は発掘で出土（市）。麟閣＝利休の子 少庵をかくまった（市）。'},
@@ -289,8 +292,8 @@ const BEATS=[
   desc:'斗南藩＝23万石から3万石・会津の藩士が陸奥の南部（いまの青森）へ（市・国会図書館）・ワカマツ・コロニー 1869（加州公園）。矢印は方角だけ。'},
  {k:'RED',y:2011,era:'昭和',num:'1965',suf:'年',title:'天守が もどり',note:'2011年　赤い 瓦の 天守に　日本で ここだけ',w:'c',cam:'red',feat:['tsuruga2'],extra:2800,leg:3.4,
   desc:'明治に取り壊し（博物館）→1965再建→2011赤瓦（市）・赤瓦の天守は日本で唯一（国交省）。'},
- {k:'END',y:2027,ev:'end',era:'',num:'',suf:'',title:'',note:'',w:'c',cam:'end',feat:['e_tsuruga','e_ouchi','e_eniichi','e_shojoji','e_kamegamori','e_hanitsu'],hold:6600,leg:3.8,
-  desc:'盆地ぜんたい。巡りたくなる場所の名札が全部ともる。', end:'名札の位置は代表点。'},
+ {k:'END',y:2027,ev:'end',era:'',num:'',suf:'',title:'',note:'',w:'c',cam:'end',feat:['e_tsuruga','e_kame','e_ouchi','e_eniichi','e_shojoji','e_kamegamori','e_hanitsu'],hold:6600,leg:3.8,
+  desc:'会津の全体。名札は、いま訪ねられる場所。', end:'名札の位置は代表点。'},
 ];
 
 const KEN_N=[[[140.28,37.977],[140.351,37.95],[140.357,37.958],[140.385,37.953],[140.387,37.968],[140.408,37.973],[140.41,37.964],[140.432,37.954],[140.475,37.947],[140.47,37.92],[140.488,37.9],[140.562,37.911],[140.567,37.923],[140.592,37.906],[140.612,37.916],[140.625,37.9],[140.661,37.901],[140.69,37.888],[140.683,37.874],[140.692,37.852],[140.679,37.837],[140.695,37.803],[140.714,37.8],[140.728,37.782],[140.746,37.788],[140.793,37.773],[140.803,37.78],[140.765,37.796],[140.775,37.806],[140.832,37.795],[140.853,37.796],[140.857,37.804],[140.851,37.851],[140.862,37.863],[140.857,37.891],[140.899,37.904],[140.92,37.893],[140.931,37.896],[140.947,37.854],[140.956,37.86],[140.95,37.855],[140.96,37.832],[140.987,37.824],[140.991,37.769],[141.01,37.745],[141.016,37.671],[141.028,37.667],[141.018,37.663],[141.043,37.481],[141.035,37.427],[141.039,37.364],[141.026,37.324],[141.036,37.319],[141.028,37.322],[141.028,37.315],[141.037,37.317],[141.026,37.314],[141.012,37.241],[141.02,37.24],[141.017,37.23],[141.028,37.238],[141.012,37.229],[141.006,37.213],[140.999,37.111],[140.979,37.075],[140.973,37.038],[140.982,36.995],[140.951,36.955],[140.921,36.934],[140.908,36.946],[140.896,36.943],[140.869,36.932],[140.872,36.923],[140.818,36.909],[140.801,36.894],[140.786,36.856],[140.759,36.872],[140.718,36.872],[140.681,36.893],[140.616,36.904],[140.593,36.928],[140.594,36.939],[140.576,36.943],[140.568,36.937],[140.565,36.913],[140.581,36.905],[140.592,36.873],[140.539,36.859],[140.512,36.822],[140.488,36.818],[140.479,36.798],[140.464,36.792],[140.439,36.822],[140.377,36.838],[140.363,36.885],[140.326,36.893],[140.318,36.913],[140.294,36.932],[140.243,36.944],[140.253,36.963],[140.241,37.001],[140.252,37.009],[140.249,37.026],[140.205,37.024],[140.194,37.064],[140.16,37.08],[140.149,37.097],[140.101,37.123],[140.06,37.126],[140.023,37.143],[139.955,37.155],[139.866,37.147],[139.816,37.118],[139.822,37.085],[139.776,37.092],[139.753,37.071],[139.673,37.058],[139.665,37.041],[139.627,37.034],[139.611,37.014],[139.583,37.015],[139.577,37.003],[139.536,36.981],[139.495,36.968],[139.485,36.975],[139.46,36.97],[139.428,36.925],[139.41,36.927],[139.393,36.911],[139.372,36.918],[139.35,36.913],[139.341,36.928],[139.305,36.926],[139.266,36.941],[139.242,36.93],[139.231,36.937],[139.25,36.956],[139.247,36.981],[139.255,36.99],[139.244,37.015],[139.26,37.047],[139.236,37.116],[139.253,37.165],[139.221,37.209],[139.197,37.194],[139.165,37.238],[139.212,37.286],[139.224,37.32],[139.218,37.334],[139.234,37.344],[139.232,37.388],[139.21,37.395],[139.197,37.411],[139.223,37.449],[139.281,37.45],[139.362,37.47],[139.398,37.46],[139.406,37.466],[139.414,37.51],[139.428,37.514],[139.457,37.518],[139.475,37.503],[139.521,37.514],[139.564,37.502],[139.585,37.513],[139.591,37.528],[139.566,37.546],[139.565,37.598],[139.549,37.611],[139.549,37.649],[139.627,37.689],[139.624,37.71],[139.65,37.73],[139.658,37.755],[139.742,37.818],[139.711,37.855],[139.681,37.847],[139.716,37.854],[139.742,37.821],[139.784,37.832],[139.81,37.803],[139.859,37.827],[139.88,37.81],[139.926,37.814],[139.933,37.83],[139.958,37.814],[139.96,37.797],[139.99,37.76],[140.02,37.763],[140.053,37.779],[140.069,37.758],[140.087,37.758],[140.1,37.741],[140.118,37.735],[140.167,37.757],[140.237,37.747],[140.299,37.809],[140.263,37.836],[140.27,37.867],[140.266,37.913],[140.281,37.942],[140.272,37.969],[140.28,37.977]]];
@@ -422,7 +425,7 @@ const TP={tsuruga:P_(37.4878,139.9297),iimori:P_(37.4990,139.9480),jurokkyo:P_(3
   /* v2（遺物・史跡の代表点＝事実の確かめ_v2_遺物.md。笹山原・摺上原は目安） */
   akaiyachi:P_(37.5107,140.0043),sasayama:P_(37.5100,140.0100),hojojiri:P_(37.5418,140.0460),ohtsuka:P_(37.5129,139.9442),kamegamori:P_(37.5929,139.8290),
   eniichi:P_(37.5685,139.9871),shojoji:P_(37.5631,139.8692),kozashi:P_(37.5120,139.8925),hanitsu:P_(37.5701,140.1006),sazae:P_(37.5046,139.9540),
-  ouchi:P_(37.3336,139.8607),nisshin:P_(37.5584,139.9446),tachiki:P_(37.5746,139.7996),takizawa2:P_(37.5062,139.9528),suriage2:P_(37.5850,140.0350)};
+  ouchi:P_(37.3336,139.8607),kame:P_(37.5620,140.1039),nisshin:P_(37.5584,139.9446),tachiki:P_(37.5746,139.7996),takizawa2:P_(37.5062,139.9528),suriage2:P_(37.5850,140.0350)};
 /* 岸は高さをなめらかにつなぐ */
 function elevRaw(x,z){ const sd=sdSea(x,z);
   if(sd<0) return 0.2*Math.max(sd,-0.6)-0.6*ss(1.4,8,-sd);
@@ -432,7 +435,7 @@ function elevRaw(x,z){ const sd=sdSea(x,z);
 const LAKES=[]; Object.entries(T_LAKE).forEach(([n,rs])=>rs.forEach(P=>LAKES.push({n,P})));
 const inLake=(x,z)=>LAKES.some(L=>inPoly(x,z,L.P));
 /* 模型を置く所は平らに（斜面に台が浮かないように） */
-const DIGS=[{p:TP.tsuruga,r:2.0},{p:TP.eniichi,r:1.2},{p:TP.shojoji,r:1.2},{p:TP.sazae,r:0.8},{p:TP.ouchi,r:2.6},{p:TP.hojojiri,r:7.5}].map(d=>Object.assign(d,{h:null}));
+const DIGS=[{p:TP.tsuruga,r:2.0},{p:TP.eniichi,r:1.2},{p:TP.shojoji,r:1.2},{p:TP.sazae,r:0.8},{p:TP.ouchi,r:2.6},{p:TP.hojojiri,r:7.5},{p:TP.kame,r:4.5}].map(d=>Object.assign(d,{h:null}));
 function elev(x,z){ let e=elevRaw(x,z); for(const D of DIGS){ const dd=Math.hypot(x-D.p[0],z-D.p[1]); if(dd<D.r*2){ if(D.h==null) D.h=elevRaw(D.p[0],D.p[1]); e=lerp(D.h,e,ss(D.r,D.r*2,dd)); } }
   return e; }
 function factors(x,z){ const e=elev(x,z); return {sd:-10,e,m:1,lakeB:1,nz:fbm(x*0.07+11,z*0.07-7),ch:[],x,z,top:e}; }
@@ -759,7 +762,7 @@ function grove(g,n,r0,r1,seed,o={}){ const R=rng(seed), L=[]; for(let i=0;i<n*40
 function crowd(g,L,col,s){ return L.map(([x,z],k)=>figure(g,x,z,Array.isArray(col)?col[k%col.length]:col,s||1)); }
 
 const S_SINK=SK('SINK'), S_VOLC=SK('VOLC'), S_KYU=SK('KYU'), S_JOMON=SK('JOMON'), S_YAYOI=SK('YAYOI'), S_NAME=SK('NAME'), S_KOFUN=SK('KOFUN'), S_TOKU=SK('TOKU'), S_ASHINA=SK('ASHINA'),
-  S_SURIAGE=SK('SURIAGE'), S_HIDE=SK('HIDE'), S_UESUGI=SK('UESUGI'), S_HOSHINA=SK('HOSHINA'), S_SAZAE=SK('SAZAE'), S_BOSHIN=SK('BOSHIN'), S_TONAMI=SK('TONAMI'), S_RED=SK('RED'), S_END=SK('END');
+  S_KAME=SK('KAME'), S_SURIAGE=SK('SURIAGE'), S_HIDE=SK('HIDE'), S_UESUGI=SK('UESUGI'), S_HOSHINA=SK('HOSHINA'), S_SAZAE=SK('SAZAE'), S_BOSHIN=SK('BOSHIN'), S_TONAMI=SK('TONAMI'), S_RED=SK('RED'), S_END=SK('END');
 const S_WIDE=-99;
 const DATE_C='#3a3f4c', SHIN_C='#2f5fb3', AIZU_C='#c0264f', RED_ROOF='#9e3a4a', AZLAKE_C='#4f7fae', RICE_C='#d9cf55', AZ_ROAD_C='#7a4fd0', AZ_FAULT_C='#6b5a4a', AZ_UESUGI_C='#2f6f8a', AZ_GOLD_C='#e2b84a', AZ_MOVE_C='#9a3a6a', AZ_KOFUN_C='#6f8a4a';
 /* 会津は道の線を使わない */ const LP={};
@@ -940,6 +943,47 @@ const HANITSU=(()=>{ const g=new THREE.Group(); const p=TP.hanitsu; g.position.s
 const ARMY=(()=>{ const g=new THREE.Group(); const p=TP.suriage2; g.position.set(p[0],GY(p),p[1]); const R=rng(81); const mk=(cx,col)=>{ const L=[]; for(let r=0;r<3;r++) for(let k=0;k<5;k++) L.push([cx+(r-1)*0.42+(R()-0.5)*0.1,(k-2)*0.42+(R()-0.5)*0.1]); return crowd(g,L,col,1.5); };
   const date=mk(0.75,DATE_C), ashina=mk(-0.95,'#8a6a3a'); g.visible=false; scene.add(g); return {g,date,ashina}; })();
 const F_ASHINA=flag('#8a6a3a');
+/* ---------- 亀ヶ城（猪苗代城）----------
+   南北に長い丘の上の城（町「亀ヶ城の歩き方」）: 空堀 → 丘 → 帯郭 → 土塁で囲んだ細長い本丸（東西27m×南北76m）と南の二の郭。倍率1で丘はほぼ実寸（南北270m）・建物は大きく強調。
+   1589 は土と木の城。石垣は 1590 の氏郷の改修から（東がわだけ＝町）。1868 に焼ける → いまは桜の公園 */
+const KAMEJO=(()=>{ const g=new THREE.Group(); const p=TP.kame; g.position.set(p[0],GY(p),p[1]); softPad(g,2.5,'#d3cda4');
+  const G1='#8fa262', G2c='#a2b06f', DO='#c9b78c', EDGE='#7d8a52';
+  const oval=(rx0,rz0,rx1,rz1,h,y,col)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(1,1,h,56,1),mt(col,{roughness:0.95})); const a=m.geometry.attributes.position; for(let i=0;i<a.count;i++){ const top=a.getY(i)>0; a.setX(i,a.getX(i)*(top?rx1:rx0)); a.setZ(i,a.getZ(i)*(top?rz1:rz0)); } m.geometry.computeVertexNormals(); m.position.y=y+h/2; m.castShadow=true; m.receiveShadow=true; g.add(m); return m; };
+  const ring=(rx,rz,w,h,y,col,cz,gap)=>{ const n=64, G3=new THREE.Group(); for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; if(gap&&gap(a)) continue; const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,Math.PI*2*Math.max(rx,rz)/n*1.15),mt(col,{roughness:0.95})); m.position.set(Math.cos(a)*rx,y+h/2,Math.sin(a)*rz+(cz||0)); m.rotation.y=-Math.atan2(Math.sin(a)*rx,Math.cos(a)*rz); m.castShadow=true; m.receiveShadow=true; G3.add(m); } g.add(G3); return G3; };
+  oval(1.62,2.12,1.62,2.12,0.03,0.0,'#8b7d58');            /* 空堀（低い土の帯） */
+  ring(1.72,2.22,0.16,0.12,0,EDGE,0);                      /* 外の土手 */
+  oval(1.42,1.92,1.12,1.6,0.34,0.02,G1);                   /* 丘のすそ */
+  oval(1.12,1.6,1.1,1.58,0.02,0.36,G2c);                   /* 帯郭 */
+  oval(0.86,1.28,0.66,1.06,0.3,0.37,G1);                   /* 本丸の丘 */
+  oval(0.66,1.06,0.64,1.04,0.02,0.67,DO);                  /* 本丸の地面 */
+  const Y=0.69; ring(0.62,1.02,0.07,0.09,Y-0.01,EDGE,0,a=>Math.abs(a-0.35)<0.12);   /* 土塁（東に口） */
+  /* 柵（木の杭）: 帯郭のふち */
+  const posts=new THREE.Group(); for(let i=0;i<72;i++){ const a=i/72*Math.PI*2; if(Math.abs(a-0.35)<0.1) continue; bx(posts,0.025,0.17,0.025,Math.cos(a)*1.07,0.37,Math.sin(a)*1.55,'#6a5138'); } g.add(posts);
+  /* 建物（木の屋形と門・やぐら） */
+  const build=new THREE.Group(); build.position.y=Y; g.add(build);
+  hut(build,0.05,-0.42,0.62,0.4,0.24,'#e9e1cf','#4a4038',0); hut(build,0.14,0.08,0.5,0.32,0.2,'#d9ccb0','#6a5a48',0); hut(build,0.2,0.56,0.36,0.26,0.18,'#d9ccb0','#6a5a48',Math.PI/2);
+  bx(build,0.07,0.26,0.05,0.63,-0.05,0.2,'#5a4a3a'); bx(build,0.07,0.26,0.05,0.6,-0.05,0.46,'#5a4a3a'); bx(build,0.18,0.06,0.4,0.62,0.2,0.33,'#4a4038');
+  /* 物見の櫓: 四本柱の上に台と屋根。西の端（摺上の方）。位置は模式 */
+  const yag=new THREE.Group(); yag.position.set(-0.36,0,0.3); const W='#6a5138';
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(yag,0.05,0.88,0.05,a*0.19,0,b*0.19,W));
+  [0.3,0.62].forEach(y=>{ bx(yag,0.42,0.03,0.03,0,y,-0.19,W); bx(yag,0.42,0.03,0.03,0,y,0.19,W); bx(yag,0.03,0.03,0.42,-0.19,y,0,W); bx(yag,0.03,0.03,0.42,0.19,y,0,W); });
+  bx(yag,0.56,0.05,0.56,0,0.86,0,'#8a6d4c'); [[0,-0.26,0.56,0.02],[0,0.26,0.56,0.02],[-0.26,0,0.02,0.56],[0.26,0,0.02,0.56]].forEach(([x,z,w,d])=>bx(yag,w,0.09,d,x,0.91,z,'#cbb48a'));
+  build.add(yag);   /* 屋根はかけない＝上から見た時に政宗がかくれる */
+  const masa=figure(yag,-0.04,0.02,DATE_C,2.1); masa.parent.position.y=0.9;
+  /* 三日月の前立て（金）＝政宗とわかる印 */
+  { const t=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.015,6,24,Math.PI*0.86),new THREE.MeshBasicMaterial({color:C(AZ_GOLD_C),toneMapped:false})); t.rotation.z=Math.PI*1.07; t.position.set(0,0.37,0.03); masa.add(t); }
+  const date=crowd(g,[[-0.75,-0.95],[-0.55,-1.2],[-0.3,-1.38],[-0.92,-0.62],[-1.0,-0.28],[0.0,-1.45]],DATE_C,1.15); date.forEach(f=>f.parent.position.y=0.38);
+  const fl=flag(DATE_C); scene.remove(fl); fl.visible=true; fl.position.set(0.38,Y,-0.72); fl.scale.setScalar(0.5); g.add(fl);
+  /* 石垣（1590〜・東がわの大手） */
+  const ishi=new THREE.Group(); [[0.7,-0.16],[0.72,0.0],[0.7,0.62],[0.66,0.78]].forEach(([x,z],k)=>{ const m=bx(ishi,0.12,0.26,0.18,x,0.4,z,k%2?'#a8a294':'#969083'); m.rotation.y=-0.05; }); bx(ishi,0.12,0.2,0.5,1.12,0.2,-0.12,'#a19b8d'); bx(ishi,0.12,0.2,0.36,1.08,0.2,0.62,'#938d80'); ishi.visible=false; g.add(ishi);
+  /* 桜（1905 町の人が植えた＝町） */
+  const sakura=new THREE.Group(); { const R=rng(93), cm=[mt('#f0b8c8',{roughness:0.95}),mt('#e8a2b8',{roughness:0.95}),mt('#f7d0da',{roughness:0.95})], G4=new THREE.SphereGeometry(0.17,10,8);
+    for(let i=0;i<46;i++){ const a=R()*Math.PI*2, on=i<16, k=on?0.35+R()*0.5:1, rx=on?0.6*k:0.98+R()*0.1, rz=on?0.98*k:1.42+R()*0.12, y=on?Y:0.38, s=0.75+R()*0.5; bx(sakura,0.03,0.14*s,0.03,Math.cos(a)*rx,y,Math.sin(a)*rz,'#5a4632'); const m=new THREE.Mesh(G4,cm[i%3]); m.scale.set(s,s*0.82,s); m.position.set(Math.cos(a)*rx,y+0.22*s,Math.sin(a)*rz); m.castShadow=true; sakura.add(m); } } sakura.visible=false; g.add(sakura);
+  const trees=grove(g,26,1.9,2.35,97,{s:0.7,skip:(x,z)=>x>0.9&&Math.abs(z)<0.9});
+  g.visible=false; scene.add(g); return {g,posts,build,yag,masa,date,fl,ishi,sakura,trees}; })();
+/* 櫓から摺上の方への目線（点線）・城から摺上原へ（伊達の軍） */
+const A_MIRU=arrow([[TP.kame[0]-9,TP.kame[1]-3.5],[TP.kame[0]-28,TP.kame[1]-13],[TP.suriage2[0]+9,TP.suriage2[1]+3]],0,AZ_GOLD_C,{dash:true,lift:1.6});
+const A_KAME=arrow([[TP.kame[0]-6,TP.kame[1]-2],[TP.kame[0]-24,TP.kame[1]-12],[TP.suriage2[0]+13,TP.suriage2[1]+2]],0,DATE_C);
 /* 戊辰: 東から来る新政府軍の駒（目安） */
 const SHINGUN=(()=>{ const g=new THREE.Group(); g.position.set(TS[0],GY(TS),TS[1]); const L=[]; [[2.75,-1.5],[3.45,-0.75],[3.5,-2.1]].forEach(([cx,cz])=>{ for(let k=0;k<5;k++) L.push([cx+(k%3-1)*0.3,cz+(k>2?0.32:0)]); }); const f=crowd(g,L,SHIN_C,1.5); g.visible=false; scene.add(g); return {g,f}; })();
 /* 高瀬の大ケヤキ（国の天然記念物・神指城の土塁の上＝県）: 丸い大木1本 */
@@ -1043,6 +1087,7 @@ let FIN=null; const MYT=new THREE.Vector3();
 const HOOK_A=[-50,0,-110,1450,0.12], HOOK_B=[-45,0,-110,820,0.46];
 
 function earlyOut(i,ms0,ms1){ if(T<i-0.02) return 1; if(tw&&tw.from>=i-0.001) return 0; if(!tw&&HC&&HC.i===i){ const H=STOPS[i].hold||HOLD; return 1-ss(H-ms0,H-ms1,_now-HC.t); } return T>i+0.02?0:1; }
+let FREE_T=-1, FREE_P=0;   /* 触ったら自由に見られる（2026-12-22）: 場面が動いた時刻より後に回す・寄る・動かすをしたら、次に場面が動くまでカメラを決めた位置へ戻さない。動画の書き出しでは使わない */
 let HKOFF=null, HC=null, FV=null;      /* 冒頭のカメラを離れた時刻（問いの字幕を消す合図） */
 const b0=i=>at(i)&&!tw;
 function pers(i,dur,delay){ if(T<i-0.02) return 0; if(at(i)) return bt(i,dur,delay); return 1; }
@@ -1054,14 +1099,15 @@ const win=(i0,i1)=>T>i0-0.02&&T<i1+0.02?1:0;
 function lineShow(S,i,last,dur,delay,a0){ const n=T<i-0.02?0:T<last+0.02?1:leave(last); const u=ap(i,easeIOv(bt(i,dur||1800,delay||300))); stripSet(S,(a0||0.95)*n,u); return n*(u>0.001?1:0); }
 function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.start?now-recS.start:now-LOAD0)/1000; arrive();
   bt(clamp(Math.round(T),0,NS-1),1); const tm=now/1000, vk=(typeof rec!=='undefined'&&rec&&rec.mode==='v')?1.15:1;
+  if(tw||(typeof rec!=='undefined'&&rec)||Math.abs(T-FREE_P)>1e-5) FREE_T=now; FREE_P=T; const free=orbit.lastUser>FREE_T;
   if(T<0.02&&!tw) HKOFF=null; else if(HKOFF==null) HKOFF=now;
-  if(T<0.02&&!tw){ const z=easeIOv(ss(1.8,3.3,HK)); orbit.tTarget.set(lerp(HOOK_A[0],HOOK_B[0],z),0.3,lerp(HOOK_A[2],HOOK_B[2],z)); orbit.target.copy(orbit.tTarget); orbit.dist=orbit.tDist=Math.exp(lerp(Math.log(HOOK_A[3]),Math.log(HOOK_B[3]),z))*vk; orbit.phi=orbit.tPhi=lerp(HOOK_A[4],HOOK_B[4],z); orbit.theta=orbit.tTheta=0; }
+  if(free){} else if(T<0.02&&!tw){ const z=easeIOv(ss(1.8,3.3,HK)); orbit.tTarget.set(lerp(HOOK_A[0],HOOK_B[0],z),0.3,lerp(HOOK_A[2],HOOK_B[2],z)); orbit.target.copy(orbit.tTarget); orbit.dist=orbit.tDist=Math.exp(lerp(Math.log(HOOK_A[3]),Math.log(HOOK_B[3]),z))*vk; orbit.phi=orbit.tPhi=lerp(HOOK_A[4],HOOK_B[4],z); orbit.theta=orbit.tTheta=0; }
   else if(T>=0.02){ if(!FIN||orbit.tTarget.distanceTo(MYT)>1e-6) FIN=orbit.tTarget.clone();
     if(orbit.tDist>orbit.dist*1.15){ const k=Math.pow(Math.min(1,orbit.dist/orbit.tDist),3); MYT.copy(orbit.target).lerp(FIN,k); orbit.tTarget.copy(MYT); } else { orbit.tTarget.copy(FIN); MYT.copy(FIN); } }
   
   if(!tw&&T>0.02){ const i=clamp(Math.round(T),0,NS-1); if(!HC||HC.i!==i) HC={i,t:now}; } else HC=null;
   const hbt=(dur,delay)=>HC?clamp((now-HC.t-(delay||0))/Math.max(1,dur),0,1):0;
-  { const i=clamp(Math.round(T),0,NS-1), b=BEATS[i]; if(b.drift&&at(i)&&!tw){ const u=(x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2)(hbt(b.hold-(b.dd||0)-1200,b.dd||0)), c=STOPS[i].cam; orbit.tTarget.set(c[0]+b.drift[0]*u,c[1],c[2]+b.drift[1]*u); orbit.tDist=c[3]*vk*(1+b.drift[2]*u); } }
+  { const i=clamp(Math.round(T),0,NS-1), b=BEATS[i]; if(b.drift&&at(i)&&!tw&&!free){ const DR=(siteShape()==='v'&&b.driftV)||b.drift, u=(x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2)(hbt(b.hold-(b.dd||0)-1200,b.dd||0)), c=STOPS[i].cam; orbit.tTarget.set(c[0]+DR[0]*u,c[1],c[2]+DR[1]*u); orbit.tDist=c[3]*vk*(1+DR[2]*u); } }
   /* 拍のあいだのカメラ: 追いかけ（毎コマ7%）だと脚の長さに関係なく約1秒で動き切ってしまう → 脚の進み u にそのまま乗せる（関ヶ原 12/11）
      距離は対数で・横に遠い時だけ中ほどで少し引く・注視点と角度は u で直線に */
   if(tw){ const i=Math.floor(T), j=Math.min(NS-1,i+1), u=clamp(T-i,0,1), B=STOPS[j].cam;
@@ -1070,10 +1116,10 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
       const D=Math.exp(lerp(Math.log(c.d),Math.log(D1),u))+hump;
       orbit.target.set(lerp(c.t.x,B[0],u),lerp(c.t.y,B[1],u),lerp(c.t.z,B[2],u)); orbit.tTarget.copy(orbit.target); FIN=orbit.tTarget.clone(); MYT.copy(FIN);
       orbit.dist=orbit.tDist=D; orbit.phi=orbit.tPhi=lerp(c.p,B[4],u); orbit.theta=orbit.tTheta=0; } }
-  else if(T>0.02&&!tw){ const i=clamp(Math.round(T),0,NS-1), c=STOPS[i].cam; if(at(i)&&c&&BEATS[i].w==='c'&&!BEATS[i].drift&&i!==S_END){ orbit.tDist=c[3]*vk*(1-0.09*easeIOv(hbt(STOPS[i].hold||HOLD,0))); orbit.tPhi=c[4]; } }
-  if(T>=S_END-0.02&&HC&&!tw){ const c=STOPS[S_END].cam; orbit.tDist=c[3]*vk*(1+0.14*ss(0,5000,now-HC.t)); }
+  else if(T>0.02&&!tw&&!free){ const i=clamp(Math.round(T),0,NS-1), c=STOPS[i].cam; if(at(i)&&c&&BEATS[i].w==='c'&&!BEATS[i].drift&&i!==S_END){ orbit.tDist=c[3]*vk*(1-0.09*easeIOv(hbt(STOPS[i].hold||HOLD,0))); orbit.tPhi=c[4]; } }
+  if(T>=S_END-0.02&&HC&&!tw&&!free){ const c=STOPS[S_END].cam; orbit.tDist=c[3]*vk*(1+0.14*ss(0,5000,now-HC.t)); }
   
-  if(!tw&&T>0.02){ orbit.dist=orbit.tDist; orbit.phi=orbit.tPhi; orbit.theta=orbit.tTheta; orbit.target.copy(orbit.tTarget); }
+  if(!tw&&T>0.02&&!free){ orbit.dist=orbit.tDist; orbit.phi=orbit.tPhi; orbit.theta=orbit.tTheta; orbit.target.copy(orbit.tTarget); }
   camera.near=clamp(orbit.dist*0.15,0.01,60); camera.far=Math.max(3000,orbit.dist*40); camera.updateProjectionMatrix();
   updateRiversN();
   GA=globeA();
@@ -1131,10 +1177,17 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
       /* 金の瓦のきらめき（1590 の拍だけ） */
       const ga=ap(S_HIDE,ss(0,1,bt(S_HIDE,700,3200)))*leave(S_HIDE), top=CASTLE.seven.userData.top||2.5;
       GOLD.forEach((m,k)=>{ const a=k/7*Math.PI*2+tm*0.3, r=0.55; const tt=(Math.sin(tm*4+k*1.7)+1)/2; putDisc(m,[TS[0]+Math.cos(a)*r*sc,TS[1]+Math.sin(a)*r*sc],ga*(0.35+0.55*tt),0.55+0.2*tt,CASTLE.g.position.y+(0.6+k/7*(top-0.6))*sc); }); } else GOLD.forEach(m=>m.visible=false); }
-  /* 1589 摺上原の旗（伊達）→ 1590 秀吉が来ると去る */
-  { const a=pers(S_SURIAGE,700,700)*near(S_SURIAGE,0.9)*leave(S_SURIAGE); F_SURIAGE.visible=a>0.01; F_ASHINA.visible=a>0.01; ARMY.g.visible=a>0.01; if(F_SURIAGE.visible){ const s=clamp(D/38,1.4,5), sA=s*0.95; ARMY.g.scale.set(sA,sA*Math.max(0.001,easeOut(a)),sA); { const mv=at(S_SURIAGE)?easeIOv(bt(S_SURIAGE,2600,1400)):1; ARMY.date.forEach(f=>f.parent.position.x=f.parent.userData.x0!=null?f.parent.userData.x0-0.28*mv:(f.parent.userData.x0=f.parent.position.x)); }
+  /* 亀ヶ城: 1589 政宗の櫓 → 1590 石垣（氏郷の改修）→ 1868 焼ける → いま 桜の公園。最後まで残す。土津神社と近いので、大きくなる時は南東へ少しずらす */
+  { const a=pers(S_KAME,1100,300); KAMEJO.g.visible=a>0.01&&GA<0.5; if(KAMEJO.g.visible){ const s=clamp(D/30,T<S_SURIAGE+0.5?1.9:1.2,4.6), of=Math.max(0,s-3.9)*1.0*(T>S_UESUGI?1:0), px=TP.kame[0]+of*7, pz=TP.kame[1]+of*9; KAMEJO.g.position.set(px,GY([px,pz]),pz); KAMEJO.g.scale.set(s,s*Math.max(0.001,easeOut(a)),s);
+      const burn=T<S_BOSHIN-0.02?0:at(S_BOSHIN)?ss(0,1,bt(S_BOSHIN,1600,1200)):1, hs=T<S_SURIAGE+0.5;
+      KAMEJO.build.visible=KAMEJO.posts.visible=burn<0.98; KAMEJO.build.scale.y=Math.max(0.02,1-burn); KAMEJO.ishi.visible=T>S_HIDE-0.02;
+      KAMEJO.masa.parent.visible=hs; KAMEJO.date.forEach(f=>f.parent.visible=hs); KAMEJO.fl.visible=hs; KAMEJO.fl.userData.c.rotation.y=0.25*Math.sin(tm*2+0.6); KAMEJO.masa.rotation.y=-0.55;
+      KAMEJO.sakura.visible=T>S_RED-0.02; } 
+    showArrow(A_MIRU,S_KAME,S_KAME,2600,4600,D); showArrow(A_KAME,S_SURIAGE,S_SURIAGE,1500,300,D); }
+  /* 1589 摺上原の旗（伊達）→ 1590 秀吉が来ると去る。前の拍（亀ヶ城）では、遠くに蘆名だけが見える */
+  { const pre=T<S_SURIAGE-0.02, a=pre?ap(S_KAME,ss(0,1,bt(S_KAME,900,6000)))*(T>S_KAME-0.02?1:0):leave(S_SURIAGE), dA=pre?0:at(S_SURIAGE)?bt(S_SURIAGE,900,1500):1; F_SURIAGE.visible=a*dA>0.01; F_ASHINA.visible=a>0.01; ARMY.g.visible=a>0.01; ARMY.date.forEach(f=>f.parent.visible=dA>0.3); if(ARMY.g.visible){ const s=clamp(D/38,1.4,5), sA=s*0.95; ARMY.g.scale.set(sA,sA*Math.max(0.001,easeOut(a)),sA); { const mv=pre?0:at(S_SURIAGE)?easeIOv(bt(S_SURIAGE,2600,1900)):1; ARMY.date.forEach(f=>f.parent.position.x=f.parent.userData.x0!=null?f.parent.userData.x0-0.28*mv:(f.parent.userData.x0=f.parent.position.x)); }
       { const q=[TP.suriage2[0]-0.95*sA,TP.suriage2[1]-1.25*sA]; F_ASHINA.position.set(q[0],GY(q),q[1]); F_ASHINA.scale.set(s*0.7,s*0.7*Math.max(0.001,easeOut(a)),s*0.7); F_ASHINA.userData.c.rotation.y=Math.PI+0.25*Math.sin(tm*2+1); }
-      F_SURIAGE.position.set(TP.suriage2[0]+0.75*sA,GY([TP.suriage2[0]+0.75*sA,TP.suriage2[1]-1.25*sA]),TP.suriage2[1]-1.25*sA); F_SURIAGE.scale.set(s,s*Math.max(0.001,easeOut(a)),s); F_SURIAGE.userData.c.rotation.y=0.25*Math.sin(tm*2); } }
+      F_SURIAGE.position.set(TP.suriage2[0]+0.75*sA,GY([TP.suriage2[0]+0.75*sA,TP.suriage2[1]-1.25*sA]),TP.suriage2[1]-1.25*sA); F_SURIAGE.scale.set(s,s*Math.max(0.001,easeOut(a*dA)),s); F_SURIAGE.userData.c.rotation.y=0.25*Math.sin(tm*2); } }
   showArrow(A_HIDE,S_HIDE,S_HIDE,1600,200,D);
   /* 1600 神指城の四角 → 関ヶ原の方角へ大きな矢印 */
   { lineShow(L_KOZASHI,S_UESUGI,S_UESUGI,1400,400); showArrow(A_SEKI,S_UESUGI,S_UESUGI,2400,2600,D);
@@ -1163,6 +1216,7 @@ function placeLabels(){ if(typeof MOMENTS==='undefined') return; if(!_MI){ _MI={
   set('ohtsuka',P.ohtsuka[0],P.ohtsuka[1],1.0*ms); set('kamegamori',P.kamegamori[0],P.kamegamori[1],1.2*ms);
   set('eniichi',P.eniichi[0],P.eniichi[1],1.3*ms); set('shojoji',P.shojoji[0],P.shojoji[1],1.2*ms);
   set('ashina',P.tsuruga[0],P.tsuruga[1],1.4*cs); set('tsuruga',P.tsuruga[0],P.tsuruga[1],3.6*cs); set('tsuruga2',P.tsuruga[0],P.tsuruga[1],3.0*cs); set('rinkaku',P.tsuruga[0]+2.3*cs,P.tsuruga[1]+2.5*cs,0.2*cs);
+  { const g=KAMEJO.g, s=g.scale.x||1; set('kame',g.position.x,g.position.z+2.5*s,0.3); set('e_kame',g.position.x,g.position.z+3.4*s,0.3); set('kame_s',P.suriage2[0]-0.95*clamp(D/38,1.4,5),P.suriage2[1]+1.7*clamp(D/38,1.4,5),0.3); }
   set('suriage',P.suriage2[0],P.suriage2[1]+1.7*clamp(D/38,1.4,5),0.3);
   set('kozashi',P.kozashi[0],P.kozashi[1],1.0); { const e=pathAt(A_SEKI.S,0.55); set('sekigahara',e[0],e[1],2.0); }
   set('hanitsu',P.hanitsu[0],P.hanitsu[1],1.3*ms); set('sazae',P.sazae[0],P.sazae[1],2.0*ms); set('ouchi',P.ouchi[0],P.ouchi[1],1.0*ms);
@@ -1176,7 +1230,7 @@ const RFLOOR={'阿賀川':0.9,'日橋川':0.7,'阿武隈川':0.8,'只見川':0.7
 function updateRiversN(){ const f=clamp(orbit.dist/150,0.12,1.6); RIVERS.forEach(r=>{ if(!r.rb) return; r.rb.set(Math.max(r.w*f/2,RFLOOR[r.n]||0.1)); }); }
 /* 凡例（下に色の丸・その拍に出ている色だけ）。画面の下2割には置かない */
 const LGI={ashina:['#8a6a3a','蘆名'],date:[DATE_C,'伊達'],shin:[SHIN_C,'新政府軍'],aizu:[AIZU_C,'会津藩'],rice:[RICE_C,'田（広がりは模式）'],road:[AZ_ROAD_C,'道（模式）'],fault:[AZ_FAULT_C,'断層（目安）']};
-const LG_BY={SINK:['fault'],YAYOI:['road','rice'],NAME:['road'],SURIAGE:['ashina','date'],BOSHIN:['shin','aizu']};
+const LG_BY={SINK:['fault'],YAYOI:['road','rice'],NAME:['road'],KAME:['ashina','date'],SURIAGE:['ashina','date'],BOSHIN:['shin','aizu']};
 const LG_Y=0.759;
 function drawLegendK(ctx,W,Hh,u,vert,t){ const i=clamp(Math.round(t),0,NS-1), items=(LG_BY[BEATS[i].k]||[]).map(k=>LGI[k]); const a=(1-ss(0.25,0.48,Math.abs(t-i)))*(1-ENDF); if(!items.length||a<0.01) return; ctx.save(); ctx.globalAlpha*=a;
   let fs=29; ctx.font=`700 ${fs*u}px "Zen Old Mincho", serif`; ctx.textBaseline='middle'; let tw=items.reduce((s2,[c,n])=>s2+ctx.measureText(n).width+62*u,0); if(tw>W-200*u){ fs=Math.max(18,fs*(W-200*u)/tw); ctx.font=`700 ${fs*u}px "Zen Old Mincho", serif`; tw=items.reduce((s2,[c,n])=>s2+ctx.measureText(n).width+62*u,0); } let x=Math.max(60*u,(W-tw)/2); const yy=vert?Hh*LG_Y:Hh-60*u;
@@ -1206,7 +1260,8 @@ const CAMS={
   kofun:()=>[-144,0.3,-60,520,0.5],
   toku:()=>[-104,0.3,-66,520,0.5],
   ashina:()=>[TS[0],GY(TS)+0.3,TS[1]-9,72,0.66],
-  suriage:()=>[-34,0.3,-86,190,0.58],
+  kame:()=>[TP.kame[0],GY(TP.kame)+0.3,TP.kame[1]-3.4,28,0.78],
+  suriage:()=>[4,0.3,-78,225,0.56],
   hide:()=>[TS[0],GY(TS)+0.3,TS[1]-7,62,0.68],
   uesugi:()=>[-150,0.3,-60,500,0.5],
   hoshina:()=>[-34,0.3,-52,600,0.48],
@@ -1217,13 +1272,16 @@ const CAMS={
   end:()=>[-88,0.3,62,680,0.45],
   park2:()=>[0,0.3,0,2600,0.3],
 };
-STOPS.forEach(st=>{ const b=st.beat, c=CAMS[b.w==='g'?'park2':b.cam](); st.cam=[c[0],c[1],c[2],c[3],c[4],c[5]!=null?c[5]:TH]; });
+/* サイトの画面の形に合わせた直し（2026-12-22）: スマホの縦＝亀ヶ城と摺上原・最後の名札が切れないように引く／横長＝右の解説の札に亀ヶ城がかくれないように少し右を見る。動画の書き出し（rec）では使わない。[右へずらす, 南へずらす, 距離の倍率] */
+const SITE_CAM={v:{KAME:[0,0,1.4],SURIAGE:[13,0,1.6],END:[46,-10,1.42]},h:{END:[66,0,1]}};
+const siteShape=()=>(typeof rec!=='undefined'&&rec)?null:camera.aspect<0.75?'v':camera.aspect>1.2?'h':null;
+STOPS.forEach(st=>{ const b=st.beat, c=CAMS[b.w==='g'?'park2':b.cam](), base=[c[0],c[1],c[2],c[3],c[4],c[5]!=null?c[5]:TH]; Object.defineProperty(st,'cam',{configurable:true,get(){ const k=siteShape(), q=k&&SITE_CAM[k][b.k]; return q?[base[0]+q[0],base[1],base[2]+q[1],base[3]*q[2],base[4],base[5]]:base; }}); });
 const SPOTS={};
 const SPOT_ON=false;
 const spotEra=new Era({born:-Infinity});
 /* ============ 森: 山の木（強調）。模型を置く所はあける。中世の拍は山の木を減らす（目安） ============ */
 const dummy=new THREE.Object3D();
-const forest=[]; { const R=rng(5); const NOT=[[TP.tsuruga,8],[TP.iimori,2],[TP.eniichi,3],[TP.shojoji,3],[TP.ohtsuka,4],[TP.kamegamori,5],[TP.hojojiri,5],[TP.sasayama,3],[TP.ouchi,7],[TP.sazae,2],[TP.hanitsu,3]]; for(let i=0;i<2400000&&forest.length<90000;i++){ const x=-700+R()*1400, z=-620+R()*1150; const m=hM(x,z); if(m<300||m>1750||sdSea(x,z)<1.5) continue; if(LKMAP(x,z)) continue; if(fineM(x,z)<-260) continue; if(NOT.some(([p,r])=>Math.hypot(x-p[0],z-p[1])<r)) continue; const h=heightAt(x,z); forest.push({x,z,g:h,s:0.7+R()*0.5,c:R(),cut:false,top:false}); } }
+const forest=[]; { const R=rng(5); const NOT=[[TP.tsuruga,8],[TP.iimori,2],[TP.eniichi,3],[TP.shojoji,3],[TP.ohtsuka,4],[TP.kamegamori,5],[TP.hojojiri,5],[TP.sasayama,3],[TP.ouchi,7],[TP.sazae,2],[TP.hanitsu,3],[TP.kame,9]]; for(let i=0;i<2400000&&forest.length<90000;i++){ const x=-700+R()*1400, z=-620+R()*1150; const m=hM(x,z); if(m<300||m>1750||sdSea(x,z)<1.5) continue; if(LKMAP(x,z)) continue; if(fineM(x,z)<-260) continue; if(NOT.some(([p,r])=>Math.hypot(x-p[0],z-p[1])<r)) continue; const h=heightAt(x,z); forest.push({x,z,g:h,s:0.7+R()*0.5,c:R(),cut:false,top:false}); } }
 const forestMesh=new THREE.InstancedMesh(new THREE.ConeGeometry(0.3,0.9,6).translate(0,0.45,0),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.95,transparent:true,opacity:1}),Math.max(1,forest.length));
 forest.forEach((t,i)=>{ dummy.position.set(t.x,t.g,t.z); dummy.scale.setScalar(t.s); dummy.updateMatrix(); forestMesh.setMatrixAt(i,dummy.matrix); forestMesh.setColorAt(i,C(t.c<0.5?'#2f5a3e':'#3a6a48')); });
 forestMesh.castShadow=true; forestMesh.receiveShadow=true; scene.add(forestMesh);
@@ -1297,6 +1355,8 @@ const POI=[
  {id:'eniichi',n:'慧日寺跡（復元の金堂）',p:TP.eniichi,h:0.5},
  {id:'shojoji',n:'勝常寺（国宝の薬師三尊）',p:TP.shojoji,h:0.5},
  {id:'ashina',n:'蘆名の館（いまの鶴ヶ城の所）',p:TP.tsuruga,h:0.5},
+ {id:'kame',n:'亀ヶ城（猪苗代城跡）',p:TP.kame,h:0.5},
+ {id:'kame_s',n:'蘆名の軍勢',p:TP.suriage2,h:0.5},
  {id:'suriage',n:'摺上原（目安）',p:TP.suriage2,h:0.5},
  {id:'tsuruga',n:'鶴ヶ城',p:TP.tsuruga,h:0.5},
  {id:'rinkaku',n:'麟閣（利休の子 少庵を かくまった 茶室）',p:TP.tsuruga,h:0.5},
@@ -1316,11 +1376,12 @@ const POI=[
  {id:'e_shojoji',n:'勝常寺',p:TP.shojoji,h:0.5},
  {id:'e_ohtsuka',n:'会津大塚山古墳',p:TP.ohtsuka,h:0.5},
  {id:'e_kamegamori',n:'亀ヶ森古墳',p:TP.kamegamori,h:0.5},
+ {id:'e_kame',n:'亀ヶ城（桜の公園）',p:TP.kame,h:0.5},
  {id:'e_hanitsu',n:'土津神社',p:TP.hanitsu,h:0.5},
 ].map(k=>Object.assign(k,{y0:-1e9}));
 const BI={}; POI.forEach(k=>BI[k.id]=[]); STOPS.forEach((st,i)=>{ (st.beat.feat||[]).forEach(id=>{ if(BI[id]) BI[id].push(i); }); });
 const LDELAY={bandai:[S_VOLC,1200],akaiyachi:[S_VOLC,5200],sasayama:[S_KYU,2400],hojojiri:[S_JOMON,1800],aizuname:[S_NAME,2400],ohtsuka:[S_KOFUN,1400],kamegamori:[S_KOFUN,3600],
-  eniichi:[S_TOKU,1600],shojoji:[S_TOKU,3200],ashina:[S_ASHINA,2600],suriage:[S_SURIAGE,1600],tsuruga:[S_HIDE,3600],rinkaku:[S_HIDE,5200],kozashi:[S_UESUGI,1600],sekigahara:[S_UESUGI,4600],
+  eniichi:[S_TOKU,1600],shojoji:[S_TOKU,3200],ashina:[S_ASHINA,2600],kame:[S_KAME,1300],kame_s:[S_KAME,7000],suriage:[S_SURIAGE,1600],tsuruga:[S_HIDE,3600],rinkaku:[S_HIDE,5200],kozashi:[S_UESUGI,1600],sekigahara:[S_UESUGI,4600],
   hanitsu:[S_HOSHINA,3400],sazae:[S_SAZAE,1400],ouchi:[S_SAZAE,6400],iimori:[S_BOSHIN,2400],tonami:[S_TONAMI,2400],america:[S_TONAMI,4600],tsuruga2:[S_RED,1600]};
 const MOMENTS=POI.map(k=>{ const y=Math.max(heightAt(k.p[0],k.p[1]),0)+k.h; return {id:k.id,text:k.n,ks:BI[k.id],fa:k.fa,p:new THREE.Vector3(k.p[0],y+0.02,k.p[1]),g:new THREE.Vector3(k.p[0],y,k.p[1]),
   show:yy=>{ if(T<0.02&&!allNames){ const q=HOOK_L.indexOf(k.id); return q>=0&&HK>2.5+q*0.25; } if(k.id.startsWith('h_')) return false; if(allNames) return BI[k.id].length>0; if(T<0.5) return false;
@@ -1332,7 +1393,7 @@ const MOMENTS=POI.map(k=>{ const y=Math.max(heightAt(k.p[0],k.p[1]),0)+k.h; retu
 const wide=()=>orbit.dist>95;
 const GEO=[
  {text:'猪苗代湖',ll:[37.465,140.10],water:true,b:['YAYOI']},
- {text:'磐梯山',ll:[37.6006,140.0722],b:['TOKU','SURIAGE','HOSHINA']},
+ {text:'磐梯山',ll:[37.6006,140.0722],b:['TOKU','KAME','SURIAGE','HOSHINA']},
  {text:'会津盆地',ll:[37.54,139.86],b:['SINK','KOFUN']},
 ].map(g=>{ const [x,z]=g.xz||LL(...g.ll); const el=document.createElement('div'); el.className='geo off'+(g.water?' water':''); el.textContent=g.text; document.body.appendChild(el);
   return Object.assign(g,{el,show:y=>wide()&&GA<0.5&&(T>0.5||(g.b.includes('HOOK')&&HK>3.9))&&g.b.some(k=>Math.abs(T-SK(k))<0.55),p:new THREE.Vector3(x,heightAt(x,z)+1.2,z)}); });
@@ -1361,7 +1422,7 @@ canvas.addEventListener('wheel',e=>{ e.preventDefault(); orbit.lastUser=performa
 canvas.addEventListener('touchstart',e=>{ if(e.touches.length===2){ drag=null; pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);} },{passive:true});
 canvas.addEventListener('touchmove',e=>{ if(e.touches.length===2&&pinch){ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); orbit.tDist=clamp(orbit.tDist*(pinch/d),1.2,900); pinch=d; orbit.lastUser=performance.now(); } },{passive:true});
 canvas.addEventListener('touchend',()=>{pinch=null;});
-const VIEWS={bird:[0,0.55,720,[-20,0.3,-40]],castle:[0,0.86,2.1,[C0.x,0.4,C0.z]],top:[0,0.1,290,[0,0,-4]],section:[0.05,1.36,250,[0,-3,0]]};
+const VIEWS={bird:[0,0.55,720,[-20,0.3,-40]],castle:[0,0.72,34,[C0.x,0.8,C0.z-3.5]],top:[0,0.1,290,[0,0,-4]],section:[0.05,1.36,250,[0,-3,0]]};
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{ const v=VIEWS[b.dataset.view]; orbit.tTheta=v[0]; orbit.tPhi=v[1]; orbit.tDist=v[2]; orbit.tTarget.set(...v[3]); orbit.lastUser=performance.now(); }));
 let rec=null;
 function stopCam(i){ const vert=rec&&rec.mode==='v'; const c=STOPS[i].cam||[3,1,-30,230,0.95];
@@ -1392,6 +1453,7 @@ function startPlay(){ playing=true; if(T>=NS-1-1e-3) T=0; if(T<0.01&&STOPS[0].be
 function stopPlay(){ playing=false; holdUntil=0; if(tw&&tw.done) tw.done=null; updPlay(); }
 $('play').onclick=()=>{ playing?stopPlay():startPlay(); };
 let scrub=false;
+$('bKame').onclick=()=>{ stopPlay(); jump(S_KAME,1.8); };   /* 亀ヶ城の場面へ（2026-12-22） */
 const tFromX=cx=>{ const r=track.getBoundingClientRect(); return clamp((cx-r.left)/r.width,0,1)*(NS-1); };
 track.addEventListener('pointerdown',e=>{ stopPlay(); tw=null; scrub=true; track.setPointerCapture(e.pointerId); T=tFromX(e.clientX); });
 track.addEventListener('pointermove',e=>{ if(scrub) T=tFromX(e.clientX); });
