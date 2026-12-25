@@ -7,7 +7,7 @@
 <meta name="description" content="Blenderで作った、1つのお店を37の世界観で表しました。どんな世界を見せるかで、作品の雰囲気はガラリと変わります。">
 <meta property="og:title" content="世界観のカタログ｜Atelier ひす鳥">
 <meta property="og:description" content="Blenderで作った、1つのお店を37の世界観で表しました。">
-<meta property="og:image" content="https://his-tori.com/sekai/video/og.jpg">
+<meta property="og:image" content="https://his-tori.com/sekai/video/og_omise.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.png">
@@ -34,12 +34,9 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 
 /* いちばん上の動画 */
 .hero{position:relative;background:#14121e}
-.hero video{width:100%;aspect-ratio:16/9;max-height:78vh;object-fit:cover;background:#14121e}
+/* 世界の名札が下に出るので、上下を切らない（画面が横長の時は 左右に暗い余白） */
+.hero video{width:min(100%,calc(78vh * 16 / 9));aspect-ratio:16/9;margin:0 auto;object-fit:contain;background:#14121e}
 .hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,18,40,.35) 0%,rgba(20,18,40,0) 22%)}
-.sw{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px 16px 0}
-.sw .w{font-family:var(--mincho);letter-spacing:.14em;font-size:.9rem;padding:8px 22px;border-radius:32px;border:1px solid rgba(59,52,80,.25);background:#fff;transition:background .2s,color .2s}
-.sw .w.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.swcap{text-align:center;font-size:.75rem;color:var(--ink-soft);letter-spacing:.08em;margin-top:8px}
 
 main{max-width:1120px;margin:0 auto;padding:0 24px 72px}
 .head{text-align:center;max-width:640px;margin:52px auto 0}
@@ -99,8 +96,6 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
   .lead br,.onaji p br,.owari p br{display:none}
   .tana .ts{margin-left:0}
   .nlinks{display:none}
-  .sw{gap:8px}
-  .sw .w{padding:7px 15px;font-size:.82rem;letter-spacing:.08em}
   .lb .p,.lb .n{top:auto;bottom:18px;transform:none}
 }
 </style>
@@ -117,11 +112,9 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
 </nav>
 
 <div class="hero">
-  <video id="v" src="video/okashi.mp4" poster="video/okashi.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <video id="v" src="video/omise12.mp4" poster="video/omise12.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="shade"></div>
 </div>
-<div class="sw" id="sw"><button class="w on" data-k="okashi">お菓子の家</button><button class="w" data-k="yoru">リアルの夜</button><button class="w" data-k="kagee">影絵</button></div>
-<p class="swcap">押すと、同じ場面のまま世界観だけが切りかわります</p>
 
 <main>
   <div class="head">
@@ -165,16 +158,6 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
 </div>
 
 <script>
-// 世界を切りかえる（同じ時刻のまま）
-const v = document.getElementById('v');
-document.getElementById('sw').addEventListener('click', e => {
-  const b = e.target.closest('.w'); if (!b || b.classList.contains('on')) return;
-  document.querySelectorAll('.sw .w').forEach(x => x.classList.toggle('on', x === b));
-  const t = v.currentTime, k = b.dataset.k;
-  v.poster = `video/${k}.jpg`; v.src = `video/${k}.mp4`;
-  v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(t, v.duration - .1); v.play().catch(() => {}); }, { once: true });
-});
-
 // 大きく見る
 const L = [{"k": "clay", "n": "クレイ風"}, {"k": "kami", "n": "白い紙の模型風"}, {"k": "mokume", "n": "木のおもちゃ風"}, {"k": "felt", "n": "フェルト風"}, {"k": "nuigurumi", "n": "ぬいぐるみ風"}, {"k": "okashi", "n": "お菓子の家風"}, {"k": "garasu", "n": "ガラス細工風"}, {"k": "kin", "n": "ブロンズ像風"}, {"k": "plastic", "n": "つやつやプラスチック風"}, {"k": "skeleton", "n": "スケルトン（プラスチック）風"}, {"k": "stainless", "n": "ステンレス風"}, {"k": "sazo", "n": "砂の彫刻風"}, {"k": "mini", "n": "ミニチュア風"}, {"k": "block", "n": "ブロック風"}, {"k": "tsubu", "n": "つぶつきブロック風"}, {"k": "real", "n": "リアル風"}, {"k": "yuugata", "n": "夕方"}, {"k": "yoru", "n": "夜"}, {"k": "yuki", "n": "雪の日"}, {"k": "kiri", "n": "霧の朝"}, {"k": "ame", "n": "雨の日"}, {"k": "furui", "n": "古い写真風"}, {"k": "ehon", "n": "絵本風"}, {"k": "toon", "n": "アニメ塗り風"}, {"k": "hanga", "n": "版画風"}, {"k": "sen", "n": "えんぴつスケッチ風"}, {"k": "sumie", "n": "すみ絵風"}, {"k": "kokuban", "n": "黒板アート風"}, {"k": "wire", "n": "設計図風"}, {"k": "neon", "n": "ネオン風"}, {"k": "dotto", "n": "ドット絵風"}, {"k": "tenbyo", "n": "点描画風"}, {"k": "shishu", "n": "刺しゅう風"}, {"k": "sunae", "n": "サンドアート風"}, {"k": "kagee", "n": "影絵風"}, {"k": "rittai", "n": "立体影絵風"}, {"k": "stained", "n": "ステンドグラス風"}], N = L.length;
 const lb = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbn = document.getElementById('lbn');
