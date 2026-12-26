@@ -42,7 +42,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .nav-links{display:flex;gap:24px;align-items:center;font-size:0.8rem;letter-spacing:0.12em;color:var(--ink-soft);}
 .nav-links a{white-space:nowrap;}
 .nav-cta{border:1px solid var(--swallow);color:var(--swallow);padding:7px 20px;border-radius:24px;}
-@media(max-width:820px){nav{padding:12px 14px;}.nav-brand{font-size:0.9rem;}.nav-links{gap:12px;font-size:0.7rem;}.nav-links a:not(.nav-cta):nth-child(n+3):nth-child(-n+6){display:none;}.nav-cta{padding:6px 13px;}}
+@media(max-width:820px){nav{padding:12px 14px;}.nav-brand{font-size:0.9rem;}.nav-links{gap:12px;font-size:0.7rem;}.nav-links a:not(.nav-cta):nth-child(n+4):nth-child(-n+6){display:none;}.nav-cta{padding:6px 13px;}}
+@media(max-width:370px){nav{padding:12px 10px;}.nav-links{gap:8px;letter-spacing:0.04em;}.nav-cta{padding:6px 10px;}}
 
 /* ---------- hero ---------- */
 .hero{min-height:94svh;position:relative;display:flex;align-items:center;overflow:hidden;background:url('assets/dawn_hero.jpg') center/cover no-repeat;}
@@ -54,6 +55,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .hero-who{margin-top:10px;font-size:0.78rem;letter-spacing:0.14em;color:#7A7490;text-shadow:0 1px 10px rgba(251,245,238,0.8);}
 .hero-map{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;background:rgba(251,245,238,0.88);border:1px solid rgba(59,52,80,0.18);border-radius:999px;text-decoration:none;color:var(--ink);font-family:var(--mincho);font-weight:600;letter-spacing:0.08em;font-size:0.92rem;box-shadow:0 6px 18px -10px rgba(60,40,80,0.4);transition:transform .2s}
 .hero-map:hover{transform:translateY(-2px)}
+.hero-map{min-width:268px;box-sizing:border-box}
+.hero-letter{margin-top:12px}
 .hero-sns{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
 .hero-sns a{font-family:var(--en);font-size:0.74rem;letter-spacing:0.14em;border:0.5px solid rgba(59,52,80,0.3);border-radius:20px;padding:6px 15px;color:var(--ink);background:rgba(251,245,238,0.75);text-decoration:none;transition:border-color .25s,color .25s;}
 .hero-sns a:hover{border-color:var(--swallow);color:var(--swallow);}
@@ -265,6 +268,7 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
   <div class="nav-links">
     <a href="map/">歴史地図</a>
     <a href="video/">映像</a>
+    <a href="letter/?from=top-nav">メルマガ</a>
     <a href="#works">作品</a>
     <a href="#record">実績</a>
     <a href="#price">料金</a>
@@ -283,6 +287,7 @@ footer{background:var(--peri-deep);color:#D8D5EC;text-align:center;padding:44px 
       <a class="btn btn-line" href="#contact">ご相談はこちら</a>
     </div>
     <a class="hero-map" href="map/"><img src="assets/map/edo.jpg" alt="" loading="lazy"><span><small>3D模型・41本</small>動く歴史地図で遊ぶ →</span></a>
+    <a class="hero-map hero-letter" href="letter/?from=top-hero"><img src="letter/img/maru.jpg" alt=""><span><small>無料・登録のお礼に世界観見本</small>メルマガを受けとる →</span></a>
     <div class="hero-sns">
       <a href="https://x.com/kurumirekishi" target="_blank" rel="noopener">X</a>
       <a href="https://www.instagram.com/kurumi_rekishi/" target="_blank" rel="noopener">Instagram</a>

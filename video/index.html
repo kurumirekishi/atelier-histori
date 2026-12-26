@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>映像の棚｜Atelier ひす鳥</title>
-<meta name="description" content="Atelier ひす鳥の映像の見本棚。3DCG（Blender）の歴史映像（姫路城・名古屋城・飛び出す絵本・音楽シリーズ）、動く歴史地図、ミュージックビデオ。頼んだら、こういうものが届きます。">
+<meta name="description" content="Atelier ひす鳥の映像の見本棚。3DCG（Blender）の歴史映像（姫路城・名古屋城・飛び出す絵本・音楽シリーズ）、動く歴史地図、ミュージックビデオ。">
 <meta property="og:title" content="映像の棚｜Atelier ひす鳥">
-<meta property="og:description" content="3DCGの歴史映像、動く歴史地図、ミュージックビデオ。頼んだら、こういうものが届きます。">
+<meta property="og:description" content="3DCGの歴史映像、動く歴史地図、ミュージックビデオ。">
 <meta property="og:image" content="https://his-tori.com/video/media/nagoya-tenshu.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,12 +34,18 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .nlinks{display:flex;gap:18px;font-size:.8rem;letter-spacing:.12em;color:var(--ink-soft)}
 .nlinks a:hover{color:var(--ink)}
 
-header{padding:40px 0 56px;text-align:center;background:linear-gradient(180deg,var(--blush),var(--cream))}
+header{padding:40px 16px 56px;text-align:center;background:linear-gradient(180deg,var(--blush),var(--cream))}
 .h-en{font-family:var(--en);font-size:2.2rem;font-weight:600;letter-spacing:.16em;color:var(--peri-deep)}
 h1{font-family:var(--mincho);font-weight:600;font-size:1rem;letter-spacing:.3em;color:var(--ink-soft);margin-top:4px}
 .line{width:88px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,var(--vermilion),var(--peri));border-radius:2px}
 .lead{font-family:var(--mincho);font-size:clamp(1.15rem,2.6vw,1.45rem);letter-spacing:.08em;line-height:1.9;margin-top:28px}
+.sp{display:none}
 .sub{color:var(--ink-soft);font-size:.9rem;margin-top:10px}
+.to-letter{margin-top:26px;display:inline-flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;background:#fff;border:1px solid rgba(59,52,80,.18);border-radius:999px;font-family:var(--mincho);font-weight:600;letter-spacing:.08em;font-size:.92rem;text-align:left;transition:transform .2s}
+.to-letter:hover{transform:translateY(-2px)}
+.to-letter img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none}
+.to-letter span{display:flex;flex-direction:column;line-height:1.5}
+.to-letter small{font-family:var(--gothic);font-weight:400;font-size:.68rem;letter-spacing:.1em;color:var(--vermilion)}
 
 section{padding:48px 0 32px}
 .sh{display:flex;align-items:baseline;gap:14px;border-bottom:.5px solid rgba(59,52,80,.18);padding-bottom:10px;margin-bottom:22px;flex-wrap:wrap}
@@ -85,8 +91,11 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
   .g-mv{grid-template-columns:1fr}
   .nlinks{gap:12px;font-size:.72rem}
   nav{padding:12px 14px}
+  .brand{white-space:nowrap}
+  .sp{display:inline}
   .sh .note{margin-left:0;width:100%}
 }
+@media (max-width:370px){.nlinks{gap:8px;letter-spacing:.04em}}
 </style>
 </head>
 <body>
@@ -94,6 +103,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
   <a class="brand" href="../"><span>Atelier</span>ひす鳥</a>
   <div class="nlinks">
     <a href="../map/">歴史地図</a>
+    <a href="../letter/?from=video-nav">メルマガ</a>
     <a href="../#price">料金</a>
     <a href="../#contact">ご相談</a>
   </div>
@@ -103,8 +113,9 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
   <div class="h-en">Showreel</div>
   <h1>映像の棚</h1>
   <div class="line"></div>
-  <p class="lead">頼んだら、こういうものが届きます。</p>
+  <p class="lead">最近つくったものと、<br class="sp">これまでの作品。</p>
   <p class="sub">3DCG（Blender）の歴史映像、動く歴史地図、ミュージックビデオ。</p>
+  <a class="to-letter" href="../letter/?from=video"><img src="../letter/img/maru.jpg" alt=""><span><small>無料・登録のお礼に世界観見本</small>作り方の裏側を、メルマガで →</span></a>
 </header>
 
 <main class="wrap">

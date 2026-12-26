@@ -55,6 +55,8 @@ img{max-width:100%;display:block}
 .lead .note{font-size:13px;color:var(--ink-3)}
 .pill{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:8px 16px;border:1px solid var(--ink);background:var(--washi-a);text-decoration:none;font-size:13px;letter-spacing:.06em}
 .pill:hover{background:#fff}
+.pill+.pill{margin-left:6px}
+@media(max-width:640px){.pill{padding:8px 12px;font-size:12.5px}.pill+.pill{margin-left:0}}
 
 /* section heads */
 .sec{padding:24px 0 40px}
@@ -125,6 +127,7 @@ footer a{text-decoration:none}
   <div style="display:flex;gap:18px;flex-wrap:wrap">
     <a href="#models">模型</a>
     <a href="#fixes">直しました帳</a>
+    <a href="../letter/?from=map-nav">メルマガ</a>
     <a href="https://x.com/kurumirekishi" target="_blank" rel="noopener">X</a>
     <a href="https://www.instagram.com/kurumi_rekishi/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.youtube.com/@His-tori-K" target="_blank" rel="noopener">YouTube</a>
@@ -140,6 +143,7 @@ footer a{text-decoration:none}
     <p>城や都や古墳のまわりの移り変わりを、時代をたどって動かせる3D模型にしています。インスタで公開している「動く歴史地図」を、ここではさわって遊べます。回したり、寄ったり、地面の下を透かしたり。</p>
     <p class="note">地形と建物の配置は模式図です。建物や古墳の大きさは見やすいように強調しています。年代や数字には、模型の中で出典を添えています。</p>
     <a class="pill" href="#fixes">いただいた指摘と、直した記録 →</a>
+    <a class="pill" href="../letter/?from=map">作品作りの裏側を、メルマガで →</a>
   </div>
 </header>
 
