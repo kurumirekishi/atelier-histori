@@ -192,13 +192,13 @@ footer a{display:inline-block;background:#F3EBDA;color:#34291E;padding:7px 22px;
 
   <section class="tsuku" id="tsukuru">
     <div class="era">
-      <figure><img id="tkImg" src="img/clay.webp" alt="クレイ風" loading="lazy" width="1500" height="1000"></figure>
+      <figure><img id="tkImg" src="img/clay_s.webp" alt="クレイ風" width="1500" height="1000"></figure>
       <div>
         <label for="tkSekai">世界をえらぶ</label>
         <select id="tkSekai"></select>
         <label for="tkMono">作りたいもの</label>
         <input id="tkMono" type="text" placeholder="例：お城、土偶、うちの猫" maxlength="40" autocomplete="off">
-        <a class="hozon" id="tkSave" href="img/clay.webp" download>見本の画像を保存する</a>
+        <a class="hozon" id="tkSave" href="jpg/clay.jpg" download>見本の画像を保存する</a>
         <p class="chu">スマホは、画像の長押しでも保存できます。</p>
       </div>
     </div>
@@ -254,10 +254,14 @@ document.addEventListener('keydown', e => {
 const $ = id => document.getElementById(id);
 const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 $('tkSekai').innerHTML = L.map((w, i) => `<option value="${i}">${w.n}</option>`).join('');
+let ima = '';
 function bun(){
   const w = L[+$('tkSekai').value], m = esc($('tkMono').value.trim() || '〇〇');
-  $('tkImg').src = `img/${w.k}.webp`; $('tkImg').alt = w.n;
-  $('tkSave').href = `img/${w.k}.webp`; $('tkSave').download = `見本_${w.n}.webp`;
+  if (w.k !== ima) {   // 小さい絵にすぐ替えて、大きい絵が届いたら入れ替える（前の世界の絵を残さない）
+    ima = w.k; const im = $('tkImg'); im.src = `img/${w.k}_s.webp`; im.alt = w.n;
+    const big = new Image(); big.onload = () => { if (ima === w.k) im.src = big.src; }; big.src = `jpg/${w.k}.jpg`;
+  }
+  $('tkSave').href = `jpg/${w.k}.jpg`; $('tkSave').download = `見本_${w.n}.jpg`;
   const mane = `この画像の色と質感をまねして、「<b>${w.n}</b>」の<b>${m}</b>`;
   $('tkA').innerHTML = `${mane}の画像を作ってください。`;
   $('tkB').innerHTML = `${mane}をBlenderで作ってください。Blenderが入っていなければ、入れるところから手伝ってください。できたら、画像に書き出して見せてください。`;
