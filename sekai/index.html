@@ -116,8 +116,32 @@ h1 small{display:block;font-size:1.05rem;letter-spacing:.2em;color:var(--ink-sof
 footer{padding-bottom:48px}
 footer a{display:inline-block;background:#F3EBDA;color:#34291E;padding:7px 22px;box-shadow:0 10px 22px rgba(20,12,6,.5)}
 .lb .na{text-align:center}
+.lb .kono{margin-top:14px;padding:9px 28px;border-radius:32px;background:#F3EBDA;color:#34291E;font-family:var(--mincho);letter-spacing:.12em;font-size:.9rem;opacity:1}
+.kazu p a{color:var(--vermilion);border-bottom:1px solid}
+/* 作り方 */
+.owari{margin-bottom:0}
+.tsuku{max-width:960px;margin:36px auto 0;background:#F3EBDA;box-shadow:0 14px 34px rgba(20,12,6,.5),inset 0 0 60px rgba(150,112,58,.22);padding:40px 44px}
+.era{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.era img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.era label{display:block;font-family:var(--mincho);font-weight:600;letter-spacing:.12em;font-size:.95rem;margin-bottom:4px}
+.era select,.era input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FFFBF1;border:1px solid #B9A27C;padding:9px 12px;margin-bottom:16px;border-radius:0}
+.era select{appearance:none;-webkit-appearance:none;background:#FFFBF1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2375654F' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.hozon,.kopi{display:inline-block;font-family:var(--mincho);letter-spacing:.12em;font-size:.9rem;padding:9px 26px;border-radius:32px}
+.hozon{border:1px solid #75654F}
+.kopi{background:var(--vermilion);color:#FFF8EA}
+.hozon:hover,.kopi:hover{opacity:.82}
+.chu{font-size:.78rem;color:var(--ink-soft);margin-top:6px}
+.futatsu{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px;border-top:1px solid #CDB992;padding-top:32px}
+.michi{display:flex;flex-direction:column;align-items:flex-start}
+.michi h3{font-family:var(--mincho);font-weight:600;font-size:1.2rem;letter-spacing:.12em}
+.michi h3 small{font-family:var(--gothic);font-weight:400;font-size:.78rem;color:var(--vermilion);letter-spacing:.06em;margin-left:12px}
+.tsukau{font-size:.85rem;color:var(--ink-soft);line-height:1.8;margin:4px 0 10px}
+.michi ol{padding-left:1.4em;font-size:.92rem}
+.bun{align-self:stretch;background:#FFFBF1;border-left:3px solid var(--peri);padding:12px 16px;margin:12px 0 16px;font-size:.92rem;line-height:1.95}
+.bun b{font-weight:500;color:var(--vermilion)}
+.ato{margin-top:30px;font-size:.88rem;text-align:center;color:var(--ink-soft)}
 .lb .na small{display:inline-block;white-space:nowrap}
-@media (max-width:640px){body{background-size:520px}.head,.onaji,.kazu,.owari{padding:28px 22px}.t{padding:6px 6px 4px}.owari h2{font-size:1.2rem;letter-spacing:.08em}}
+@media (max-width:640px){body{background-size:520px}.head,.onaji,.kazu,.owari{padding:28px 22px}.t{padding:6px 6px 4px}.owari h2{font-size:1.2rem;letter-spacing:.08em}.tsuku{padding:28px 22px}.era,.futatsu{grid-template-columns:1fr;gap:22px}.futatsu{gap:40px;margin-top:28px;padding-top:28px}.ato{text-align:left}}
 </style>
 </head>
 <body>
@@ -156,14 +180,45 @@ footer a{display:inline-block;background:#F3EBDA;color:#34291E;padding:7px 22px;
 
   <div class="kazu">
     <h2><b>37</b>の世界</h2>
-    <p>押すと大きく見られます</p>
+    <p>押すと大きく見られます<br><a href="#tsukuru">作り方は、いちばん下にあります ↓</a></p>
   </div>
 
   <section class="tana"><h3>素材を変える<small>15</small></h3><p class="ts">同じ形のまま、素材を変えた世界</p><div class="grid"><button class="t" data-i="0" aria-label="クレイ風を大きく見る"><img src="img/clay_s.webp" alt="クレイ風" loading="lazy" width="640" height="427"><span>クレイ風</span></button><button class="t" data-i="1" aria-label="白い紙の模型風を大きく見る"><img src="img/kami_s.webp" alt="白い紙の模型風" loading="lazy" width="640" height="427"><span>白い紙の模型風</span></button><button class="t" data-i="2" aria-label="木のおもちゃ風を大きく見る"><img src="img/mokume_s.webp" alt="木のおもちゃ風" loading="lazy" width="640" height="427"><span>木のおもちゃ風</span></button><button class="t" data-i="3" aria-label="フェルト風を大きく見る"><img src="img/felt_s.webp" alt="フェルト風" loading="lazy" width="640" height="427"><span>フェルト風</span></button><button class="t" data-i="4" aria-label="ぬいぐるみ風を大きく見る"><img src="img/nuigurumi_s.webp" alt="ぬいぐるみ風" loading="lazy" width="640" height="427"><span>ぬいぐるみ風</span></button><button class="t" data-i="5" aria-label="お菓子の家風を大きく見る"><img src="img/okashi_s.webp" alt="お菓子の家風" loading="lazy" width="640" height="427"><span>お菓子の家風</span></button><button class="t" data-i="6" aria-label="ガラス細工風を大きく見る"><img src="img/garasu_s.webp" alt="ガラス細工風" loading="lazy" width="640" height="427"><span>ガラス細工風</span></button><button class="t" data-i="7" aria-label="ブロンズ像風を大きく見る"><img src="img/kin_s.webp" alt="ブロンズ像風" loading="lazy" width="640" height="427"><span>ブロンズ像風</span></button><button class="t" data-i="8" aria-label="つやつやプラスチック風を大きく見る"><img src="img/plastic_s.webp" alt="つやつやプラスチック風" loading="lazy" width="640" height="427"><span>つやつやプラスチック風</span></button><button class="t" data-i="9" aria-label="スケルトン（プラスチック）風を大きく見る"><img src="img/skeleton_s.webp" alt="スケルトン（プラスチック）風" loading="lazy" width="640" height="427"><span>スケルトン（プラスチック）風</span></button><button class="t" data-i="10" aria-label="ステンレス風を大きく見る"><img src="img/stainless_s.webp" alt="ステンレス風" loading="lazy" width="640" height="427"><span>ステンレス風</span></button><button class="t" data-i="11" aria-label="砂の彫刻風を大きく見る"><img src="img/sazo_s.webp" alt="砂の彫刻風" loading="lazy" width="640" height="427"><span>砂の彫刻風</span></button><button class="t" data-i="12" aria-label="ミニチュア風を大きく見る"><img src="img/mini_s.webp" alt="ミニチュア風" loading="lazy" width="640" height="427"><span>ミニチュア風</span></button><button class="t" data-i="13" aria-label="ブロック風を大きく見る"><img src="img/block_s.webp" alt="ブロック風" loading="lazy" width="640" height="427"><span>ブロック風</span></button><button class="t" data-i="14" aria-label="つぶつきブロック風を大きく見る"><img src="img/tsubu_s.webp" alt="つぶつきブロック風" loading="lazy" width="640" height="427"><span>つぶつきブロック風</span></button></div></section><section class="tana"><h3>本物に寄せる<small>7</small></h3><p class="ts">同じ形のまま、光と天気を変えた世界</p><div class="grid"><button class="t" data-i="15" aria-label="リアル風を大きく見る"><img src="img/real_s.webp" alt="リアル風" loading="lazy" width="640" height="427"><span>リアル風</span></button><button class="t" data-i="16" aria-label="夕方を大きく見る"><img src="img/yuugata_s.webp" alt="夕方" loading="lazy" width="640" height="427"><span>夕方</span></button><button class="t" data-i="17" aria-label="夜を大きく見る"><img src="img/yoru_s.webp" alt="夜" loading="lazy" width="640" height="427"><span>夜</span></button><button class="t" data-i="18" aria-label="雪の日を大きく見る"><img src="img/yuki_s.webp" alt="雪の日" loading="lazy" width="640" height="427"><span>雪の日</span></button><button class="t" data-i="19" aria-label="霧の朝を大きく見る"><img src="img/kiri_s.webp" alt="霧の朝" loading="lazy" width="640" height="427"><span>霧の朝</span></button><button class="t" data-i="20" aria-label="雨の日を大きく見る"><img src="img/ame_s.webp" alt="雨の日" loading="lazy" width="640" height="427"><span>雨の日</span></button><button class="t" data-i="21" aria-label="古い写真風を大きく見る"><img src="img/furui_s.webp" alt="古い写真風" loading="lazy" width="640" height="427"><span>古い写真風</span></button></div></section><section class="tana"><h3>絵に寄せる<small>15</small></h3><p class="ts">同じ形のまま、絵の描き方で仕上げた世界</p><div class="grid"><button class="t" data-i="22" aria-label="絵本風を大きく見る"><img src="img/ehon_s.webp" alt="絵本風" loading="lazy" width="640" height="427"><span>絵本風</span></button><button class="t" data-i="23" aria-label="アニメ塗り風を大きく見る"><img src="img/toon_s.webp" alt="アニメ塗り風" loading="lazy" width="640" height="427"><span>アニメ塗り風</span></button><button class="t" data-i="24" aria-label="版画風を大きく見る"><img src="img/hanga_s.webp" alt="版画風" loading="lazy" width="640" height="427"><span>版画風</span></button><button class="t" data-i="25" aria-label="えんぴつスケッチ風を大きく見る"><img src="img/sen_s.webp" alt="えんぴつスケッチ風" loading="lazy" width="640" height="427"><span>えんぴつスケッチ風</span></button><button class="t" data-i="26" aria-label="すみ絵風を大きく見る"><img src="img/sumie_s.webp" alt="すみ絵風" loading="lazy" width="640" height="427"><span>すみ絵風</span></button><button class="t" data-i="27" aria-label="黒板アート風を大きく見る"><img src="img/kokuban_s.webp" alt="黒板アート風" loading="lazy" width="640" height="427"><span>黒板アート風</span></button><button class="t" data-i="28" aria-label="設計図風を大きく見る"><img src="img/wire_s.webp" alt="設計図風" loading="lazy" width="640" height="427"><span>設計図風</span></button><button class="t" data-i="29" aria-label="ネオン風を大きく見る"><img src="img/neon_s.webp" alt="ネオン風" loading="lazy" width="640" height="427"><span>ネオン風</span></button><button class="t" data-i="30" aria-label="ドット絵風を大きく見る"><img src="img/dotto_s.webp" alt="ドット絵風" loading="lazy" width="640" height="427"><span>ドット絵風</span></button><button class="t" data-i="31" aria-label="点描画風を大きく見る"><img src="img/tenbyo_s.webp" alt="点描画風" loading="lazy" width="640" height="427"><span>点描画風</span></button><button class="t" data-i="32" aria-label="刺しゅう風を大きく見る"><img src="img/shishu_s.webp" alt="刺しゅう風" loading="lazy" width="640" height="427"><span>刺しゅう風</span></button><button class="t" data-i="33" aria-label="サンドアート風を大きく見る"><img src="img/sunae_s.webp" alt="サンドアート風" loading="lazy" width="640" height="427"><span>サンドアート風</span></button><button class="t" data-i="34" aria-label="影絵風を大きく見る"><img src="img/kagee_s.webp" alt="影絵風" loading="lazy" width="640" height="427"><span>影絵風</span></button><button class="t" data-i="35" aria-label="立体影絵風を大きく見る"><img src="img/rittai_s.webp" alt="立体影絵風" loading="lazy" width="640" height="427"><span>立体影絵風</span></button><button class="t" data-i="36" aria-label="ステンドグラス風を大きく見る"><img src="img/stained_s.webp" alt="ステンドグラス風" loading="lazy" width="640" height="427"><span>ステンドグラス風</span></button></div></section>
 
   <section class="owari">
     <h2>どの世界で作りますか？</h2>
-    <p>あなたの好きな世界で、ぜひ、作品を作ってみてくださいね！</p>
+    <p>気に入った世界の見本をAIに見せて、作りたいものを伝えてみてください。<br>Blenderを使わなくても、画像で作れます。</p>
+  </section>
+
+  <section class="tsuku" id="tsukuru">
+    <div class="era">
+      <figure><img id="tkImg" src="img/clay.webp" alt="クレイ風" loading="lazy" width="1500" height="1000"></figure>
+      <div>
+        <label for="tkSekai">世界をえらぶ</label>
+        <select id="tkSekai"></select>
+        <label for="tkMono">作りたいもの</label>
+        <input id="tkMono" type="text" placeholder="例：お城、土偶、うちの猫" maxlength="40" autocomplete="off">
+        <a class="hozon" id="tkSave" href="img/clay.webp" download>見本の画像を保存する</a>
+        <p class="chu">スマホは、画像の長押しでも保存できます。</p>
+      </div>
+    </div>
+    <div class="futatsu">
+      <div class="michi">
+        <h3>画像で作る<small>スマホでもできます</small></h3>
+        <p class="tsukau">使うもの：ChatGPTなど、画像を作れるAI</p>
+        <ol><li>上の見本の画像を保存する</li><li>AIに画像を見せて、この文を送る</li></ol>
+        <p class="bun" id="tkA"></p>
+        <button class="kopi" data-t="tkA">文をコピーする</button>
+      </div>
+      <div class="michi">
+        <h3>3Dで作る<small>パソコンで</small></h3>
+        <p class="tsukau">使うもの：Claude CodeやCodex<br>無料の3DソフトBlenderで作ります。入っていなくても、AIが入れるところから手伝ってくれます。</p>
+        <ol><li>上の見本の画像を保存する</li><li>AIに画像を見せて、この文を送る</li></ol>
+        <p class="bun" id="tkB"></p>
+        <button class="kopi" data-t="tkB">文をコピーする</button>
+      </div>
+    </div>
+    <p class="ato">できたものを見て、「もう少し明るく」「もっと丸く」のように伝えると、だんだん近づいていきます。</p>
   </section>
 </main>
 
@@ -174,6 +229,7 @@ footer a{display:inline-block;background:#F3EBDA;color:#34291E;padding:7px 22px;
   <button class="p" id="lbp" aria-label="前の世界">‹</button>
   <img id="lbi" alt="">
   <p class="na" id="lbn"></p>
+  <button class="kono" id="lbk">この世界で作ってみる</button>
   <button class="n" id="lbnx" aria-label="次の世界">›</button>
 </div>
 
@@ -194,6 +250,26 @@ document.addEventListener('keydown', e => {
   if (!lb.classList.contains('on')) return;
   if (e.key === 'Escape') close_(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
 });
+// 作り方：えらんだ世界と作りたいものを、AIに送る文に入れる
+const $ = id => document.getElementById(id);
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+$('tkSekai').innerHTML = L.map((w, i) => `<option value="${i}">${w.n}</option>`).join('');
+function bun(){
+  const w = L[+$('tkSekai').value], m = esc($('tkMono').value.trim() || '〇〇');
+  $('tkImg').src = `img/${w.k}.webp`; $('tkImg').alt = w.n;
+  $('tkSave').href = `img/${w.k}.webp`; $('tkSave').download = `見本_${w.n}.webp`;
+  const mane = `この画像の色と質感をまねして、「<b>${w.n}</b>」の<b>${m}</b>`;
+  $('tkA').innerHTML = `${mane}の画像を作ってください。`;
+  $('tkB').innerHTML = `${mane}をBlenderで作ってください。Blenderが入っていなければ、入れるところから手伝ってください。できたら、画像に書き出して見せてください。`;
+}
+$('tkSekai').onchange = bun; $('tkMono').oninput = bun; bun();
+$('lbk').onclick = () => { $('tkSekai').value = cur; bun(); back = null; close_(); $('tsukuru').scrollIntoView({ block: 'start' }); };
+document.querySelectorAll('.kopi').forEach(b => b.addEventListener('click', async () => {
+  const el = $(b.dataset.t);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'コピーしました'; }
+  catch (e) { getSelection().selectAllChildren(el); b.textContent = document.execCommand('copy') ? 'コピーしました' : '文を選びました。コピーしてください'; }
+  setTimeout(() => { b.textContent = '文をコピーする'; }, 2500);
+}));
 let sx = null;
 lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); sx = null; });
