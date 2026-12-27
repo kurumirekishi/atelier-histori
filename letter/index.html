@@ -53,7 +53,10 @@ h1{font-family:var(--mincho);font-weight:600;font-size:1.9rem;letter-spacing:.12
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .small{font-size:.75rem;color:var(--ink-soft);margin-top:12px;line-height:1.9}
 .msg{display:none;font-size:.9rem;line-height:2;padding:6px 0}
-.msg.ok{color:var(--peri-deep)}
+.msg.ok{color:var(--ink);font-size:.95rem}
+.msg.ok b{display:block;font-family:var(--mincho);font-weight:600;font-size:1.3rem;letter-spacing:.1em;margin-bottom:10px}
+.msg.ok .sagasu{display:block;background:var(--lav-soft);padding:12px 16px;margin:14px 0;line-height:1.9}
+.msg.ok i{font-style:normal;display:inline-block}
 .msg.ng{color:var(--vermilion)}
 .form.done .row,.form.done .small{display:none}
 
@@ -107,7 +110,9 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
     </div>
     <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
     <p class="small">いつでも1クリックで解除できます。<br>アドレスは、このメールを送るためだけに使います。</p>
-    <p class="msg ok" id="ok">ありがとうございます。<br>「中世のマーケット（37の世界観見本）」のメールを送りました。中のボタンからひらけます。<br>届かない時は、迷惑メールのフォルダも見てみてください。</p>
+    <p class="msg ok" id="ok" role="status"><b>メールを送りました</b><i>「Atelier ひす鳥（くるみ）」から</i><i>届きます。</i>
+      <span class="sagasu"><i>見つからない時は、</i><i>迷惑メールのフォルダを</i><i>見てみてください。</i></span>
+      <i>メールの中のボタンを押すと、</i><i>中世のマーケットがひらきます。</i><br><i>次の贈り物も、</i><i>同じアドレスに届きます。</i></p>
     <p class="msg ng" id="ng"></p>
   </form>
 
@@ -141,6 +146,7 @@ f.addEventListener('submit', async e => {
       body: JSON.stringify({ email, website: f.website.value, from: from.slice(0, 60) }) });
     if (!r.ok) throw new Error(r.status);
     f.classList.add('done'); ok.style.display = 'block';
+    f.scrollIntoView({ block: 'center' });   // スマホで案内の下が切れないように
   } catch (err) {
     ng.textContent = 'うまく送れませんでした。少しおいて、もう一度ためしてください。'; ng.style.display = 'block';
   } finally { go.disabled = false; }
