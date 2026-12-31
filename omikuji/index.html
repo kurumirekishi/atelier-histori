@@ -275,7 +275,7 @@ async function makeFuda({o,u,k}){
   T(u[2],446,1218,fit(u[2],580,46,900,SERIF),'#fff');
   T('開運のすごし方',446,1292,`700 32px ${SANS}`,'#f0b9a6');
   T(k,446,1342,fit(k,580,38,700,SANS),'#fff');
-  T('#初登城　デジタル城下町',446,1402,`700 28px ${SANS}`,'#b9c6d0');
+  T('#デジタル城下町',446,1402,`700 28px ${SANS}`,'#b9c6d0');
   if(im){if(go){const s=330,x=62,yy=1078;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=24;c.drawImage(im,x,yy,s,s);c.restore();
       c.fillStyle=SHU;c.beginPath();c.roundRect(x-24,yy-30,378,58,29);c.fill();T('ご当地城マカミが出た！',x+165,yy+11,`700 30px ${SANS}`,'#fff','center');}
     else{const h=390,w=im.width*h/im.height;c.drawImage(im,Math.max(34,226-w/2),1036,w,h);}}
@@ -297,7 +297,7 @@ async function knock(){
   const [f,p]=job;const [src]=await Promise.all([p,wait(2700)]);
   const {o,u}=f;cur=f;$('fuda').src=src;$('fuda').alt=`${u[0]}。${o[1]}（${o[2]}）${o[3]}。${o[4]}${o[5]}`;
   for(const e of document.querySelectorAll('.men,.ori .o'))e.style.backgroundImage=`url(${src})`;
-  $('share').href='https://x.com/intent/post?text='+encodeURIComponent(`マカミの初登城みくじ 2027🎍\n${u[0]}・${o[1]}「${o[3]}」が出ました！\n\n#初登城 #デジタル城下町\n\nあなたもひいてみてね👇\nhttps://his-tori.com/omikuji/`);
+  $('share').href='https://x.com/intent/post?text='+encodeURIComponent(`マカミの初登城みくじ 2027🎍\n${u[0]}・${o[1]}「${o[3]}」が出ました！\n\n#デジタル城下町\n\nあなたもひいてみてね👇\nhttps://his-tori.com/omikuji/`);
   o[0]===1?$('kentei').href='https://kentei.castle.or.jp/':$('kentei').removeAttribute('href');
   try{await $('fuda').decode();}catch(e){}
   $('msg').textContent='おみくじが とどきました';
