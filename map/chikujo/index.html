@@ -183,6 +183,7 @@
     <div class="grp">
       <button data-view="bird">鳥瞰</button>
       <button data-view="castle">畿内へ寄る</button>
+      <button id="bTsu">津山城を見る</button>
       <button data-view="top">真上</button>
       <button data-view="section">断面</button>
     </div>
@@ -260,6 +261,7 @@ const CASTLES=[
  {n:'松山城',lord:'加藤嘉明',ll:[33.846,132.766],beat:1602.2},
  {n:'今治城',lord:'藤堂高虎',tag:'五重天守は伝承',ll:[34.064,133.008],beat:1602.45,ghost:1608.2},
  {n:'小倉城',lord:'細川忠興',ll:[33.884,130.874],beat:1602.7},
+ {n:'津山城',lord:'森忠政',tag:'1616年完成',ll:[35.0628,134.005],beat:1604.0,near:true,add:true}, /* 2026-12-31 コメントの声から。サイトの模型だけ（投稿ずみの動画には無い） */
  {n:'彦根城',lord:'井伊直継・直孝',ll:[35.276,136.252],beat:1604.3,tenka:true,keepBeat:1607.2},
  {n:'萩城',lord:'毛利輝元',ll:[34.419,131.384],beat:1604.6,keepBeat:1608.3,keepTiers:5},
  {n:'駿府城',lord:'家康',ll:[34.978,138.383],beat:1606.0,exist:true,tenka:true,keepBeat:1610.2},
@@ -278,6 +280,8 @@ const BEATS=[
  {y:1600.0,ev:'seki',title:'関ヶ原のあと',note:'「慶長の築城ラッシュ」とも呼ばれる',hold:2800,
   desc:'1600年、関ヶ原の戦い。その後、各地の大名は領国で城を築き・直し、徳川も大名に命じて城を築かせた。こうした空前の築城の時期を「慶長の築城ラッシュ」と呼ぶ研究者もいる（岡山県古代吉備文化財センター）。'},
  {y:1600.25,c:'熊本城',note:'1599年に着手か。大天守は1600年ごろ',desc:'加藤清正の熊本城。1599年に着手したともいわれ、大天守は1600年ごろ、城の完成は1607年（熊本城公式）。'},
+ {y:1604.0,c:'津山城',title:'津山城　森忠政',note:'1604年ごろ着工。完成は1616年',desc:'森蘭丸の弟・森忠政の津山城。1604年ごろに着工し、完成は1616年（岡山観光WEBほか。着工を1603年とする資料もある）。天守もあったが、建った年を確かめられていないので、石垣と櫓で表した。',
+  under:'この地図が終わる1615年には、まだ工事中。'},
  {y:1607.0,c:'江戸城',note:'1607年、慶長の天守',desc:'将軍の城、江戸城は天下普請。1607年、慶長の天守が上がる（千代田区）。'},
  {y:1607.2,c:'彦根城',keep:true,title:'彦根城の天守',note:'1606〜07年ごろ、天守が上がる',desc:'彦根城の天守は1606〜07年ごろに上がった（彦根市）。'},
  {y:1608.3,c:'萩城',keep:true,title:'萩城の五層天守',note:'1608年、五層の天守',desc:'1608年、萩城に五層の天守が上がる（山口県）。'},
@@ -617,7 +621,8 @@ const seki=new Era({born:1599.6,died:1600.4,death:'fade'});
 /* 各地の支城（模式）: 1615 に消える */
 const SUBS=[]; { const R=rng(77); let guard=0;
   while(SUBS.length<90 && guard++<6000){ const x=-85+R()*170, z=-80+R()*150; const h=heightAt(x,z); if(h<0.25||h>2.4) continue;
-    if(CASTLES.some(c=>Math.hypot(c.x-x,c.z-z)<6)||Math.hypot(OSAKA.x-x,OSAKA.z-z)<6) continue; if(SUBS.some(p=>Math.hypot(p.x-x,p.z-z)<4)) continue; SUBS.push({x,z,y:h}); } }
+    if(CASTLES.some(c=>!c.add&&Math.hypot(c.x-x,c.z-z)<6)||Math.hypot(OSAKA.x-x,OSAKA.z-z)<6) continue; if(SUBS.some(p=>Math.hypot(p.x-x,p.z-z)<4)) continue; SUBS.push({x,z,y:h}); }
+  for(let i=SUBS.length-1;i>=0;i--) if(CASTLES.some(c=>c.add&&Math.hypot(c.x-SUBS[i].x,c.z-SUBS[i].z)<6)) SUBS.splice(i,1); }
 /* 一国一城令: 江戸から遠くへ、支城がひとつずつ沈んで消える（時間で進む余韻） */
 let ENDK=0, endT0=null, ash=null;
 const SUBM=[C('#8d8a82'),C('#e8e3d6'),C('#3d4550')].map(c=>{ const im=new THREE.InstancedMesh(UNIT_BOX,new THREE.MeshStandardMaterial({color:c,roughness:0.85}),SUBS.length); im.castShadow=true; im.receiveShadow=true; scene.add(im); return im; });
@@ -650,7 +655,8 @@ const spotEra=new Era({born:-Infinity}); spotEra.tick=(time)=>{ const i=Math.rou
   const c=st.spotAt, b=0.5+0.5*Math.sin(time*2.2); spot.visible=true; spot.position.set(c.x,Math.max(0.3,heightAt(c.x,c.z))+0.2,c.z); spot.scale.setScalar(3.3+0.3*b); spot.material.opacity=(0.5+0.25*b)*(1-Math.abs(T-i)*2); };
 /* ============ instanced forest ============ */
 const dummy=new THREE.Object3D();
-const forest=[]; { const R=rng(5); for(let i=0;i<9000&&forest.length<1800;i++){ const x=-89+R()*178, z=-89+R()*178, f=factors(x,z); const h=heightFrom(f); if(f.sd>-0.8||h<0.9||h>3.2) continue; forest.push({x,z,g:h,s:0.35+R()*0.3,c:R()}); } }
+const forest=[]; { const R=rng(5); for(let i=0;i<9000&&forest.length<1800;i++){ const x=-89+R()*178, z=-89+R()*178, f=factors(x,z); const h=heightFrom(f); if(f.sd>-0.8||h<0.9||h>3.2) continue; forest.push({x,z,g:h,s:0.35+R()*0.3,c:R()}); }
+  for(let i=forest.length-1;i>=0;i--) if(CASTLES.some(c=>c.add&&Math.hypot(c.x-forest[i].x,c.z-forest[i].z)<2.9)) forest.splice(i,1); }
 const forestMesh=new THREE.InstancedMesh(new THREE.ConeGeometry(0.8,2.2,6).translate(0,1.1,0),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.95}),forest.length);
 forest.forEach((t,i)=>{ dummy.position.set(t.x,t.g,t.z); dummy.scale.setScalar(t.s); dummy.updateMatrix(); forestMesh.setMatrixAt(i,dummy.matrix); forestMesh.setColorAt(i,C(t.c<0.5?'#2f5a3e':'#3a6a48')); });
 forestMesh.castShadow=true; forestMesh.receiveShadow=true; scene.add(forestMesh);
@@ -707,7 +713,7 @@ function updateEra(E,t,time){
 const labels=ERAS.filter(E=>E.label).map(E=>{ const el=document.createElement('div'); el.className='lbl off'+(E.xray==='buried'?' buried':''); el.innerHTML='<s></s>'+E.label; document.body.appendChild(el); return {E,el,text:E.label}; });
 /* 城の名前は海の上に2列で並べ、細い線で城を指す（札の重なり防止） */
 const AX=[0.803,-0.595], NRM=[0.595,0.803];
-const SIDE={'熊本城':'W','福岡城':'W','小倉城':'W','佐賀城':'W','萩城':'W','松江城':'W','松山城':'W','今治城':'W','姫路城':'W','篠山城':'W','丹波亀山城':'W','二条城':'W','彦根城':'W','高田城':'W','仙台城':'W',
+const SIDE={'熊本城':'W','福岡城':'W','小倉城':'W','佐賀城':'W','萩城':'W','松江城':'W','松山城':'W','今治城':'W','姫路城':'W','津山城':'W','篠山城':'W','丹波亀山城':'W','二条城':'W','彦根城':'W','高田城':'W','仙台城':'W',
   '鹿児島城':'E','高知城':'E','和歌山城':'E','大坂城（豊臣）':'E','膳所城':'E','伊賀上野城':'E','津城':'E','名古屋城':'E','駿府城':'E','江戸城':'E'};
 const CALL=[...CASTLES.map(c=>({key:c.n,x:c.x,z:c.z,y:(c.keep||c.ghost)?(c.star?4.2:3.4):1.8,c})),{key:'大坂城（豊臣）',x:OSAKA.x,z:OSAKA.z,y:3.6}];
 CALL.forEach(o=>{ o.s=o.x*AX[0]+o.z*AX[1]; o.side=SIDE[o.key]||'E'; const dir=o.side==='W'?-1:1; let k; for(k=2;k<70;k++){ if(factors(o.x+NRM[0]*dir*k,o.z+NRM[1]*dir*k).sd>1.2) break; } o.off=(k+4)*dir; });
@@ -719,9 +725,9 @@ const BI={}; CASTLES.forEach(c=>BI[c.n]=[]); STOPS.forEach((st,i)=>{ const b=st.
 const MOMENTS=[
  {text:'関ヶ原（1600）',p:new THREE.Vector3(SEKI.x,7.8,SEKI.z),show:y=>y<1600.4},
  (()=>{ const o=callOf('大坂城（豊臣）'); return {text:'大坂城（豊臣）',ks:[NS-2],p:new THREE.Vector3(o.px,1.2,o.pz),g:new THREE.Vector3(o.x,o.y,o.z),show:y=>{ const t=tOf(y); return y<1615.35&&(allNames||Math.abs(t-(NS-2))<0.55); } }; })(),
- ...CASTLES.map(c=>{ const ts=tOf(c.beat), o=callOf(c.n); return {text:c.n+(c.tag?'（'+c.tag+'）':''),ks:BI[c.n],p:new THREE.Vector3(o.px,1.2,o.pz),g:new THREE.Vector3(c.x,o.y,c.z),
+ ...CASTLES.map(c=>{ const ts=tOf(c.beat), o=callOf(c.n); return {text:c.n+(c.tag?'（'+c.tag+'）':''),ks:BI[c.n],near:c.near?new THREE.Vector3(c.x,o.y+3,c.z):null,p:c.near?new THREE.Vector3(c.x-9.6,1.2,c.z+7.2):new THREE.Vector3(o.px,1.2,o.pz),g:new THREE.Vector3(c.x,o.y,c.z),
    show:y=>{ const t=tOf(y); if(allNames) return t>=ts-0.02; return BI[c.n].some(k=>Math.abs(t-k)<0.55); } }; }),
-].map(m=>{ const el=document.createElement('div'); el.className='lbl off'; el.innerHTML='<s></s>'+m.text; document.body.appendChild(el); let ln=null; if(m.g){ ln=document.createElementNS('http://www.w3.org/2000/svg','line'); ln.setAttribute('stroke','rgba(31,26,20,.55)'); ln.setAttribute('stroke-width','1'); ln.style.display='none'; LSVG.appendChild(ln); } return Object.assign(m,{el,ln}); });
+].map(m=>{ const el=document.createElement('div'); el.className='lbl off'; el.innerHTML='<s></s>'+(m.near?m.text.replace('（','<span style="margin-left:-6px">（')+'</span>':m.text); document.body.appendChild(el); let ln=null; if(m.g){ ln=document.createElementNS('http://www.w3.org/2000/svg','line'); ln.setAttribute('stroke','rgba(31,26,20,.55)'); ln.setAttribute('stroke-width','1'); ln.style.display='none'; LSVG.appendChild(ln); } return Object.assign(m,{el,ln}); });
 const GEO=[
  {text:'日本海',p:[-10,1,-45],show:()=>true,water:true},{text:'太平洋',p:[40,1,40],show:()=>true,water:true},{text:'瀬戸内海',p:[-30,1,12],show:()=>true,water:true},
  {text:'九州',p:[-62,2,42],show:()=>true},{text:'四国',p:[-26,2,22],show:()=>true},{text:'畿内',p:[4,2,8],show:()=>true},{text:'東海',p:[30,2,-2],show:()=>true},{text:'関東',p:[56,2,-18],show:()=>true},{text:'東北',p:[70,2,-58],show:()=>true},
@@ -732,7 +738,7 @@ function labelOn(E,t){ return E.xray==='buried'? (state.xray&&t>E.td) : E.alive;
 function updateLabels(t,y){
   const put=(el,on,p)=>{ let q=null; if(on) q=projectTo(p,innerWidth,innerHeight); if(q){ el.style.left=q[0]+'px'; el.style.top=q[1]+'px'; } el.classList.toggle('off',!q); };
   labels.forEach(({E,el})=>put(el,labelOn(E,t),E.center));
-  MOMENTS.forEach(m=>{ put(m.el,m.show(y),m.p); if(m.ln){ const on=!m.el.classList.contains('off'); const q=on?projectTo(m.p,innerWidth,innerHeight):null, gq=on?projectTo(m.g,innerWidth,innerHeight):null; if(q&&gq&&isFinite(q[0])&&isFinite(gq[0])){ m.ln.setAttribute('x1',q[0]); m.ln.setAttribute('y1',q[1]); m.ln.setAttribute('x2',gq[0]); m.ln.setAttribute('y2',gq[1]); m.ln.style.display=''; } else m.ln.style.display='none'; } });
+  MOMENTS.forEach(m=>{ const nr=m.near&&(!allNames||orbit.dist<120); put(m.el,m.show(y),nr?m.near:m.p); if(m.near) m.el.lastChild.style.display=nr?'':'none'; if(m.ln&&nr) m.ln.style.display='none'; else if(m.ln){ const on=!m.el.classList.contains('off'); const q=on?projectTo(m.p,innerWidth,innerHeight):null, gq=on?projectTo(m.g,innerWidth,innerHeight):null; if(q&&gq&&isFinite(q[0])&&isFinite(gq[0])){ m.ln.setAttribute('x1',q[0]); m.ln.setAttribute('y1',q[1]); m.ln.setAttribute('x2',gq[0]); m.ln.setAttribute('y2',gq[1]); m.ln.style.display=''; } else m.ln.style.display='none'; } });
   GEO.forEach(g=>put(g.el,g.show(y),g.p));
 }
 
@@ -762,6 +768,8 @@ canvas.addEventListener('touchstart',e=>{ if(e.touches.length===2){ drag=null; p
 canvas.addEventListener('touchmove',e=>{ if(e.touches.length===2&&pinch){ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); orbit.tDist=clamp(orbit.tDist*(pinch/d),22,420); pinch=d; orbit.lastUser=performance.now(); } },{passive:true});
 canvas.addEventListener('touchend',()=>{pinch=null;});
 const VIEWS={bird:[-0.93,0.95,250,[2,1,4]],castle:[-0.93,1.0,95,[C0.x,G+1,C0.z+2]],top:[0,0.1,290,[0,0,-4]],section:[0.05,1.36,250,[0,-3,0]]};
+/* 津山城の場面へ移って寄る（2026-12-31） */
+$('bTsu').onclick=()=>{ const i=STOPS.findIndex(st=>st.beat.c==='津山城'), c=CB('津山城'), tall=innerWidth<innerHeight; stopPlay(); jump(i,1.8); orbit.tTheta=TH; orbit.tPhi=0.98; orbit.tDist=tall?84:62; orbit.tTarget.set(c.x,1.5,c.z); orbit.lastUser=performance.now(); };
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{ const v=VIEWS[b.dataset.view]; orbit.tTheta=v[0]; orbit.tPhi=v[1]; orbit.tDist=v[2]; orbit.tTarget.set(...v[3]); orbit.lastUser=performance.now(); }));
 let rec=null;
 function stopCam(i){ const vert=rec&&rec.mode==='v'; const c=STOPS[i].cam||[2,1,4,250,0.95];
