@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マカミの初登城みくじ 2027</title>
+<meta name="description" content="門を3回たたくと、お城の札が1枚。今年の運勢をうらなう、お城のおみくじです。無料で何回でもひけます。">
+<meta property="og:title" content="マカミの初登城みくじ 2027">
+<meta property="og:description" content="門を3回たたくと、お城の札が1枚。今年の運勢をうらなう、お城のおみくじです。無料で何回でもひけます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://his-tori.com/omikuji/">
+<meta property="og:image" content="https://his-tori.com/omikuji/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://his-tori.com/omikuji/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ki:#F6F3EB;--kon:#172B40;--sumi:#24282C;--shu:#C4513E;--ao:#DCE5E9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0f1e2e;color:var(--sumi);font:500 16px/1.6 "Noto Sans JP",sans-serif;overflow:hidden}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#stage{position:relative;height:100dvh;max-width:560px;margin:auto;overflow:hidden;background:var(--kon)}
+#scene{position:absolute;top:0;left:50%;width:50dvh;height:100dvh;margin-left:-25dvh;display:block;overflow:visible}
+h1{position:absolute;z-index:2;top:max(4.4dvh,30px);left:0;right:0;margin:0;text-align:center;color:var(--ki);font:900 clamp(20px,min(8.2vw,5dvh),44px)/1.2 "Noto Serif JP",serif;pointer-events:none;transition:opacity .4s}
+h1 span{display:block;font-size:.5em;font-weight:700;margin-bottom:.15em}
+#mk{position:absolute;z-index:12;left:0;bottom:14dvh;height:33dvh;transform-origin:50% 98%;transition:opacity .3s,height .5s,bottom .5s;pointer-events:none;animation:iki 2.2s ease-in-out infinite}
+@keyframes iki{50%{transform:scale(.994,1.014)}}
+#say{position:absolute;z-index:3;left:5%;bottom:44.5dvh;background:#fff;border:2.5px solid var(--kon);border-radius:22px;padding:6px 14px;font-weight:700;font-size:15px;color:var(--kon);pointer-events:none}
+#say::after{content:"";position:absolute;left:34px;bottom:-9px;width:14px;height:14px;background:#fff;border:solid var(--kon);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#knock{position:absolute;z-index:4;left:50%;bottom:max(4dvh,18px);transform:translateX(-50%);min-width:260px;min-height:60px;border:0;border-radius:32px;background:var(--shu);color:#fff;font:900 22px/1 "Noto Serif JP",serif;cursor:pointer;box-shadow:0 5px 0 #8f3527;transition:opacity .3s}
+#knock:active{transform:translate(-50%,4px);box-shadow:0 1px 0 #8f3527}
+.don{position:absolute;z-index:5;font:900 clamp(44px,14vw,74px)/1 "Noto Serif JP",serif;color:var(--shu);-webkit-text-stroke:10px #fff;paint-order:stroke fill;pointer-events:none;animation:don .7s ease-out forwards}
+@keyframes don{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.1);opacity:1}100%{transform:translate(-50%,-70%) rotate(var(--r)) scale(1);opacity:0}}
+#gate.hit{animation:hit .28s}
+@keyframes hit{0%,100%{transform:none}25%{transform:translate(-4px,2px)}60%{transform:translate(4px,-1px)}}
+.door,#asahi,#zoom{transition:transform .4s ease-out}
+.open .door{transition:transform 1.5s cubic-bezier(.5,.05,.25,1)}
+#dl{transform-origin:120px 0}#dr{transform-origin:270px 0}
+.open #dl{transform:scaleX(.1)}.open #dr{transform:scaleX(.1)}
+#asahi{transform:translateY(95px)}
+.open #asahi{transform:none;transition:transform 2s cubic-bezier(.2,.6,.2,1) .35s}
+.open #say,.open #knock,.open h1{opacity:0;pointer-events:none}
+#zoom{transform-origin:195px 520px}
+.open #zoom{transform:scale(2.9);transition:transform 2.3s cubic-bezier(.6,0,.4,1) .7s}
+.in #mk{height:min(25dvh,62vw);bottom:var(--ashi,200px)}.hira #mk{translate:-125% 0;transition:translate .4s cubic-bezier(.5,-.25,.8,.6)}.done #mk{opacity:0}
+#res{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 14px 14px;background:radial-gradient(circle at 50% 40%,#d9705a 0 30%,transparent 30.4%),linear-gradient(#f3c9a4,#F6F3EB 78%);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;overflow:hidden auto;scrollbar-width:none}
+.in #res{opacity:1;visibility:visible}
+#tegami{position:relative;flex:none;aspect-ratio:3/4;width:min(100%,calc((100dvh - 190px)*.75));margin-block-start:auto;perspective:1500px;cursor:pointer}
+.in #tegami{animation:deru 1s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes deru{0%{transform:translateY(60%) scale(.35);opacity:0}100%{transform:none;opacity:1}}
+#kami{position:absolute;inset:0;transform-style:preserve-3d;animation:yura 2.6s ease-in-out infinite}
+@keyframes yura{50%{transform:translateY(-7px) rotate(.8deg)}}
+.hira #kami{animation:none}
+.men,.ori,.ori i{position:absolute;top:0;bottom:0;background-size:400% 100%}
+.men{left:25%;width:50%;background-size:200% 100%;background-position:50% 0;box-shadow:0 12px 30px rgba(23,43,64,.34)}
+.ori{width:25%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.45,.05,.3,1) .5s}
+.ori i{inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#ol{left:0;transform-origin:100% 0;transform:rotateY(179.6deg)}#or{right:0;transform-origin:0 0;transform:rotateY(-179.6deg)}
+#ol .o{background-position:0 0}#or .o{background-position:100% 0}
+.ori .u{transform:rotateY(180deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cg fill='%23FBF6E8' stroke='%23E9DBB9' stroke-width='1.4'%3E%3Cg id='a'%3E%3Ccircle cx='0' cy='18' r='17'/%3E%3Ccircle cx='0' cy='18' r='11'/%3E%3Ccircle cx='0' cy='18' r='5'/%3E%3Ccircle cx='36' cy='18' r='17'/%3E%3Ccircle cx='36' cy='18' r='11'/%3E%3Ccircle cx='36' cy='18' r='5'/%3E%3C/g%3E%3Ccircle cx='18' cy='27' r='17'/%3E%3Ccircle cx='18' cy='27' r='11'/%3E%3Ccircle cx='18' cy='27' r='5'/%3E%3C/g%3E%3C/svg%3E") #FBF6E8;background-size:36px 18px}
+#ol .u{box-shadow:inset 9px 0 12px -8px rgba(80,60,20,.5)}#or .u{box-shadow:inset -9px 0 12px -8px rgba(80,60,20,.5)}
+.hira .ori{transform:none!important}
+#musubi{position:absolute;left:24%;width:52%;top:0;height:100%;transform:translateZ(4px);transition:transform .55s ease-in,opacity .45s .12s;overflow:visible;filter:drop-shadow(0 2px 3px rgba(60,40,10,.3))}
+.hira #musubi{transform:translateZ(4px) translateY(46%);opacity:0}
+#fuda{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;box-shadow:0 10px 30px rgba(23,43,64,.32);opacity:0;pointer-events:none;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.done #fuda{opacity:1;pointer-events:auto}.done #kami{display:none}.done #tegami{cursor:default}
+#hiraku{min-height:56px;min-width:240px;border:0;border-radius:32px;background:var(--shu);color:#fff;font:900 21px/1 "Noto Serif JP",serif;box-shadow:0 5px 0 #8f3527;cursor:pointer;margin-block:4px auto}
+.done #hiraku{display:none}#stage:not(.done) :is(.btns,#kentei){display:none}
+.hira:not(.done) :is(#hiraku,#res p){opacity:0;pointer-events:none}
+.fubuki{position:absolute;z-index:11;top:-20px;width:9px;height:14px;pointer-events:none;animation:mau var(--t) linear var(--d) forwards}
+@keyframes mau{100%{transform:translate(var(--x),105dvh) rotate3d(1,.6,.3,900deg)}}
+#res p{margin:0;font-size:14px;font-weight:700;color:var(--kon)}
+.btns{display:flex;gap:10px;width:100%;max-width:440px}
+.btns>*{flex:1;min-height:52px;display:grid;place-items:center;border-radius:28px;border:2px solid var(--kon);background:var(--kon);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btns>button{background:#fff;color:var(--kon)}
+#oto2{flex:0 0 52px;padding:0;font-size:22px;line-height:1}#oto2[aria-pressed=false]{background:linear-gradient(to top right,#fff 47%,var(--kon) 47% 52%,#fff 52%);color:#9aa5ad}
+#kentei{min-height:44px;display:grid;place-items:center;color:#9c3a2a;font-weight:700;font-size:15px;margin-block-end:auto}
+#kentei:not([href]){display:none}
+.btns{margin-block-end:auto}#kentei[href]{margin-top:-4px}
+#oto{position:absolute;z-index:6;right:10px;top:10px;min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(15,30,46,.55);color:#fff;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}
+.in #oto{z-index:13}.done #oto{display:none}
+@media(prefers-reduced-motion:reduce){*,.door,#asahi,#zoom,.open .door,.open #asahi,.open #zoom{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <h1><span>マカミの</span>初登城みくじ 2027</h1>
+  <button id="oto" aria-pressed="true">音 あり</button>
+  <svg id="scene" viewBox="0 0 390 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="yo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172B40"/><stop offset=".5" stop-color="#3f5a75"/><stop offset=".78" stop-color="#e2a182"/><stop offset="1" stop-color="#f6d9b4"/></linearGradient>
+      <linearGradient id="as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a57c"/><stop offset="1" stop-color="#fdeccb"/></linearGradient>
+      <clipPath id="mon"><rect x="120" y="432" width="150" height="190"/></clipPath>
+      <pattern id="ishi" width="62" height="46" patternUnits="userSpaceOnUse">
+        <rect width="62" height="46" fill="#5d6a73"/>
+        <path d="M2 2h26l3 17-6 3H2zM33 2h27v15l-24 4zM2 26l20-1 5 18H2zM27 25l33-4v23H31z" fill="#8b979d"/>
+        <path d="M2 2h26l1 5H2zM33 2h27v4H34zM2 26l20-1 1 4H2zM27 25l33-4v4l-32 4z" fill="#a5afb3"/>
+      </pattern>
+      <pattern id="kawara" width="13" height="40" patternUnits="userSpaceOnUse"><rect width="13" height="40" fill="#2b3e50"/><rect width="4.5" height="40" fill="#4a5f71"/></pattern>
+    </defs>
+    <g id="zoom">
+      <rect x="-900" y="-900" width="2190" height="901" fill="#172B40"/>
+      <rect x="-900" width="2190" height="560" fill="url(#yo)"/>
+      <g id="hoshi" fill="#fff"></g>
+      <path d="M-900 420q120-60 260-30t240-10 200 20 180 20q80-70 170-36t260-40q120-40 240 10t240-20 400 40v196H-900z" fill="#27415a" opacity=".55"/>
+      <!-- 門のむこう -->
+      <g clip-path="url(#mon)">
+        <rect x="120" y="432" width="150" height="190" fill="url(#as)"/>
+        <g id="asahi"><circle cx="195" cy="520" r="46" fill="#C4513E"/></g>
+        <!-- 遠くの天守（どこの城でもない影） -->
+        <g fill="#172B40" transform="translate(0 6)">
+          <path d="M120 598q40-24 75-24t75 24v30H120z"/>
+          <path d="M168 580l4-16h46l4 16z"/>
+          <path d="M164 566q6-2 9-9h44q3 7 9 9zM175 557v-9h40v9zM170 549q6-2 9-8h32q3 6 9 8zM182 541v-8h26v8zM177 534q7-2 11-10h14q4 8 11 10z"/>
+          <path d="M187 525q-1-5 2-6zM203 525q1-5-2-6z"/>
+        </g>
+        <rect x="120" y="612" width="150" height="12" fill="#d9b98c"/>
+      </g>
+      <g id="gate">
+        <!-- 石垣 -->
+        <path d="M-900 640V420H-10q46-3 96-3l20 223z" fill="url(#ishi)"/>
+        <path d="M1290 640V420H400q-46-3-96-3l-20 223z" fill="url(#ishi)"/>
+        <!-- 櫓 -->
+        <rect x="40" y="318" width="310" height="80" fill="#F6F3EB"/>
+        <rect x="40" y="372" width="310" height="26" fill="#3a2f2a"/>
+        <g id="mado"></g>
+        <path d="M8 322q24-5 40-22l22-46h250l22 46q16 17 40 22l-4 9H12z" fill="url(#kawara)"/>
+        <path d="M66 246h258l5 12H61z" fill="#1f3041"/>
+        <path d="M8 322q24-5 40-22l2-3q-16 22-42 31zM382 322q-24-5-40-22l-2-3q16 22 42 31z" fill="#1f3041"/>
+        <path d="M10 326h370v7H10z" fill="#e9e3d4"/>
+        <!-- しゃちほこ -->
+        <g fill="#1f3041"><path d="M66 247q-7-13 3-21 1-7-5-11 12 0 13 11 2 11 7 21z"/><path d="M324 247q7-13-3-21-1-7 5-11-12 0-13 11-2 11-7 21z"/></g>
+        <!-- まぐさ・柱 -->
+        <path d="M84 398h222v34H84z" fill="#4b372c"/><path d="M84 398h222v7H84z" fill="#6a5142"/>
+        <path d="M92 432h28v196H92zM270 432h28v196h-28z" fill="#5a4335"/><path d="M92 432h6v196h-6zM270 432h6v196h-6z" fill="#745a49"/>
+        <path d="M92 452h28v9H92zM92 600h28v9H92zM270 452h28v9h-28zM270 600h28v9h-28z" fill="#26313a"/>
+        <!-- とびら -->
+        <g class="door" id="dl"><rect x="120" y="432" width="75" height="190" fill="#6b4d3a"/><g class="ita"></g></g>
+        <g class="door" id="dr"><rect x="195" y="432" width="75" height="190" fill="#6b4d3a"/><g class="ita"></g></g>
+        <!-- 正月の松と、しめ縄 -->
+        <path d="M88 438q53 26 107 8 54 18 107-8" fill="none" stroke="#d9c08a" stroke-width="8" stroke-linecap="round"/>
+        <path d="M88 438q53 26 107 8 54 18 107-8" fill="none" stroke="#b89a5c" stroke-width="8" stroke-dasharray="2 7"/>
+        <g fill="#fff"><path id="shide" d="M0 0h9v9h7v9h7v11H12v-9H6V10H0z" transform="translate(134 454)"/><use href="#shide" x="51" y="-1"/><use href="#shide" x="103" y="0"/></g>
+        <g id="kadomatsu"><g transform="translate(300 560)">
+          <path d="M6 6l12-9v70H6zM34 10l12-9v66H34z" fill="#7f9a5b"/><path d="M19-20l14-10v97H19z" fill="#96b06d"/>
+          <path d="M6 6l12-9v7L6 13zM34 10l12-9v7l-12 9zM19-20l14-10v8l-14 10z" fill="#e8edc9"/>
+          <g stroke="#2f5b45" stroke-width="3" stroke-linecap="round"><path d="M10 50L-12 30M12 48L-6 20M18 48L6 18M34 48l14-30M40 48l19-26M43 50l24-18"/></g>
+          <path d="M-2 46h56l-4 34H2z" fill="#cbb07a"/><path d="M-1 54h54M1 68h50" stroke="#C4513E" stroke-width="4"/>
+          <g fill="#C4513E"><circle cx="8" cy="42" r="5"/><circle cx="46" cy="42" r="5"/></g></g></g>
+      </g>
+      <!-- 雪の地面と、濃紺の曲線 -->
+      <path d="M-900 622H-10q90-12 205-6t205-4h890v180H-900z" fill="#F6F3EB"/>
+      <path d="M120 620h150l46 172H74z" fill="#dfe5e4"/>
+      <path d="M-900 690q150 34 300 0t300 0 290 0q130-34 250 0t160-22c22-31 70-30 130-14s160 20 260 2 300-10 500 6v440H-900z" fill="#172B40"/>
+    </g>
+  </svg>
+  <canvas id="mk" width="420" height="600" role="img" aria-label="門の前で手をふるマカミ"></canvas>
+  <div id="say" role="status">門をトントン たたいてね！</div>
+  <button id="knock">門をたたく</button>
+  <section id="res" aria-live="polite">
+    <div id="tegami">
+      <div id="kami"><div class="men"></div><div class="ori" id="ol"><i class="o"></i><i class="u"></i></div><div class="ori" id="or"><i class="o"></i><i class="u"></i></div>
+        <svg id="musubi" viewBox="0 0 188 480" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M62 30h64v246H62z" fill="#fff"/><path d="M62 30h64v8H62z" fill="#C4513E"/>
+          <g fill="#172B40" font-family="'Noto Serif JP',serif" font-weight="900" font-size="33" text-anchor="middle"><text x="94" y="77">初</text><text x="94" y="113">登</text><text x="94" y="149">城</text><text x="94" y="185">み</text><text x="94" y="221">く</text><text x="94" y="257">じ</text></g>
+          <path d="M2 322h184v48H2z" fill="#172B40"/><path d="M2 326h184M2 366h184" stroke="#C9A24B" stroke-width="1.6"/><g stroke-linecap="round"><path d="M94 346C54 292 14 306 20 334 26 362 66 360 94 346" stroke="#B8402F" stroke-width="11" fill="none"/><path d="M94 346C54 292 14 306 20 334 26 362 66 360 94 346" stroke="#fff" stroke-width="5.4" fill="none"/><path d="M94 346C54 292 14 306 20 334 26 362 66 360 94 346" stroke="#C9A24B" stroke-width="1.6" fill="none"/><path d="M94 346C134 292 174 306 168 334 162 362 122 360 94 346" stroke="#B8402F" stroke-width="11" fill="none"/><path d="M94 346C134 292 174 306 168 334 162 362 122 360 94 346" stroke="#fff" stroke-width="5.4" fill="none"/><path d="M94 346C134 292 174 306 168 334 162 362 122 360 94 346" stroke="#C9A24B" stroke-width="1.6" fill="none"/><path d="M92 348C78 372 66 388 46 404" stroke="#B8402F" stroke-width="11" fill="none"/><path d="M92 348C78 372 66 388 46 404" stroke="#fff" stroke-width="5.4" fill="none"/><path d="M92 348C78 372 66 388 46 404" stroke="#C9A24B" stroke-width="1.6" fill="none"/><path d="M96 348C110 372 122 388 142 404" stroke="#B8402F" stroke-width="11" fill="none"/><path d="M96 348C110 372 122 388 142 404" stroke="#fff" stroke-width="5.4" fill="none"/><path d="M96 348C110 372 122 388 142 404" stroke="#C9A24B" stroke-width="1.6" fill="none"/><ellipse cx="94" cy="346" rx="11" ry="13" fill="#B8402F"/><path d="M87 341q7-4 14 0M87 351q7 4 14 0" stroke="#fff" stroke-width="2.4" fill="none"/></g>
+        </svg></div>
+      <img id="fuda" alt="">
+    </div>
+    <p id="msg">おみくじが とどきました</p>
+    <button id="hiraku">ひらく</button>
+    <div class="btns"><button id="again">もう一回引く</button><a id="share" target="_blank" rel="noopener">Xで見せる</a><button id="oto2" aria-pressed="true" aria-label="音">♪</button></div>
+    <a id="kentei" target="_blank" rel="noopener">犬山城が出た！ 城旅検定の無料3問に挑戦</a>
+  </section>
+</main>
+<script src="fortunes.js"></script>
+<script src="images.js"></script>
+<script src="sounds.js"></script>
+<script src="ugoki.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), stage=$('stage'), NS='http://www.w3.org/2000/svg';
+// 運のつよさ [名前, 出やすさ, ひとこと, マカミの絵]
+const UN=[
+  ['大吉',20,'いざ、出陣の年！','yorokobu'],
+  ['中吉',24,'いい風が吹いています','guts'],
+  ['小吉',20,'小さなうれしいが続く年','aruku'],
+  ['吉',20,'足もとから、いい年に','yubi'],
+  ['末吉',11,'あとから、じわじわ来る年','kangaeru'],
+  ['籠城',5,'今年は、力をためる年','heto']
+];
+const KAIUN=['お城の石垣を、下から見上げる','天守のいちばん上で、深呼吸する','城下町で、甘いものを食べる','お堀のまわりを、ゆっくり一周する','好きな武将の話を、だれかにする','まだ行ったことのない県のお城へ','朝いちばんに登城する','お城の写真を、1枚かざる','門をくぐるとき、上を見る','歩きやすい靴を、新しくする','お城の本を、1冊読む','夕焼けのお城をながめる'];
+
+// 絵の細かいところ
+let s=''; for(let i=0;i<34;i++) s+=`<circle cx="${(i*83)%390}" cy="${(i*47)%250}" r="${.7+(i%3)*.5}" opacity="${.45+(i%4)*.15}"/>`; for(let i=0;i<60;i++){const x=(i*i*37+i*61)%500;s+=`<circle cx="${i%2?-6-x:396+x}" cy="${(i*i*13+i*29)%245}" r="${.7+(i%3)*.5}" opacity="${.45+(i%4)*.15}"/>`} $('hoshi').innerHTML=s;
+s=''; for(const x of [70,150,230]) {s+=`<rect x="${x}" y="338" width="50" height="26" fill="#2b231f"/>`; for(let k=0;k<6;k++) s+=`<rect x="${x+3+k*8.6}" y="338" width="4.6" height="26" fill="#6a5142"/>`;} 
+s=s.replace(/x="(\d+\.?\d*)"/g,(m,v)=>`x="${+v+20}"`); $('mado').innerHTML=s;
+[...document.querySelectorAll('.ita')].forEach((g,j)=>{const x0=j?195:120; let t='';
+  for(let k=1;k<4;k++) t+=`<path d="M${x0+k*18.75} 432v190" stroke="#543a2b" stroke-width="2"/>`;
+  for(const y of [458,522,586]) {t+=`<rect x="${x0}" y="${y}" width="75" height="11" fill="#2b3640"/>`; for(let k=0;k<4;k++) t+=`<circle cx="${x0+9.4+k*18.75}" cy="${y+5.5}" r="3.4" fill="#8b979d"/>`;}
+  t+=`<path d="M${j?195:195} 432v190" stroke="#3a281d" stroke-width="3"/><circle cx="${j?207:183}" cy="548" r="8" fill="none" stroke="#c9b27a" stroke-width="3.4"/>`; g.innerHTML=t;});
+
+const load=src=>new Promise(r=>{const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src;});
+
+// 動くマカミ：1秒12コマ。[コマ番号, 何コマぶん止めるか]
+const seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>[a+i,1]);
+const UGOKU={
+  matsu:{p:'annai',k:[[0,14],...seq(10,32),[34,3],[36,10]],loop:0},
+  odoroku:{p:'odoroku',k:[...seq(17,22),[24,3],[28,3],...seq(31,34)],next:'matsu'},
+  miageru:{p:'miageru',k:seq(6,30),loop:8}
+};
+const mc=$('mk').getContext('2d'), SH={}; let act,ki=0,rest=0,tm;
+Promise.all(Object.entries(UGOKI).map(async([p,u])=>{SH[p]=await load(u.src);})).then(()=>ugoke('matsu'));
+function koma(){const A=UGOKU[act],u=UGOKI[A.p],[f]=A.k[ki],n=u.f.indexOf(f);if(!SH[A.p]||n<0)return;
+  mc.clearRect(0,0,420,600);mc.drawImage(SH[A.p],n%u.c*u.w,Math.floor(n/u.c)*u.h,u.w,u.h,208-u.x,590-u.y,u.w,u.h);}
+function ugoke(a){if(!SH[UGOKU[a].p])return;clearInterval(tm);act=a;ki=0;rest=UGOKU[a].k[0][1];koma();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  tm=setInterval(()=>{if(--rest>0)return;const A=UGOKU[act];if(++ki>=A.k.length){if(A.next)return ugoke(A.next);ki=A.loop;}rest=A.k[ki][1];koma();},83);}
+
+// 音（和太鼓・琴・小鼓・きらきら）。しのびのしのぴの効果音から
+let ac, oto=true; const OB={};
+try{ac=new (window.AudioContext||window.webkitAudioContext)();for(const k in OTO){const b=Uint8Array.from(atob(OTO[k]),c=>c.charCodeAt(0)).buffer;ac.decodeAudioData(b,d=>{OB[k]=d;},()=>{});}}catch(e){}
+$('oto').onclick=$('oto2').onclick=()=>{oto=!oto; $('oto').textContent=oto?'音 あり':'音 なし'; for(const i of ['oto','oto2'])$(i).setAttribute('aria-pressed',oto); if(bg){bg.gain.cancelScheduledValues(0);bg.gain.setTargetAtTime(oto?BV:0,ac.currentTime,.08);}};
+// BGM「初登城 ― いざ、開門 ―」。最初から鳴らして、くり返す（スマホやブラウザは、画面に1回さわるまで音を出せない）。bgm.js はあとから読む
+const BV=.42, SV=.5, OV={koto:.5,don:.75,dodon:.75}; let bg,bb; // BV=曲の大きさ SV=効果音ぜんぶの大きさ OV=音ごとの加減
+function kyoku(){if(!ac||!bb||bg)return;try{ac.resume();const s=ac.createBufferSource();bg=ac.createGain();bg.gain.value=oto?BV:0;s.buffer=bb;s.loop=true;s.connect(bg).connect(ac.destination);s.start();}catch(e){}}
+function sageru(t,len){if(!bg||!oto)return;const n=ac.currentTime+t;bg.gain.setTargetAtTime(BV*.4,n,.08);bg.gain.setTargetAtTime(oto?BV:0,n+len,.5);}
+addEventListener('load',()=>{if(!ac)return;const e=document.createElement('script');e.src='bgm.js';e.onload=()=>{try{ac.decodeAudioData(Uint8Array.from(atob(BGM),c=>c.charCodeAt(0)).buffer,d=>{bb=d;kyoku();},()=>{});}catch(e){}};document.body.append(e);});
+for(const t of ['pointerdown','touchend','click','keydown'])addEventListener(t,()=>{if(ac&&ac.state!=='running')ac.resume();},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(ac&&bg)document.hidden?ac.suspend():ac.resume();});
+function sound(k,t=0,v=1){if(!ac||!oto)return;try{ac.resume();if(!OB[k])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=OB[k];g.gain.value=v*SV*(OV[k]||1);s.connect(g).connect(ac.destination);s.start(ac.currentTime+t);}catch(e){}}
+
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const pickUn=()=>{let r=Math.random()*100;return UN.find(u=>(r-=u[1])<0)||UN[0];};
+let last=0;
+function draw(){let o;do{o=rnd(OSHIRO);}while(o[0]===last);last=o[0];return {o,u:pickUn(),k:rnd(KAIUN)};}
+
+// 札の絵（1080×1440）
+const SERIF='"Noto Serif JP","Hiragino Mincho ProN",serif', SANS='"Noto Sans JP","Hiragino Sans",sans-serif';
+function wrap(c,t,w){const L=[];let l='';for(const ch of t){if(c.measureText(l+ch).width>w&&!'、。！？」）'.includes(ch)){L.push(l);l=ch;}else l+=ch;}L.push(l);
+  if(L.length>1&&L.at(-1).length<4){const p=L.at(-2),i=p.lastIndexOf('、');if(i>3){L[L.length-2]=p.slice(0,i+1);L[L.length-1]=p.slice(i+1)+L.at(-1);}}return L;}
+async function makeFuda({o,u,k}){
+  const [no,name,pref,luck,fact,word]=o, go=GOTOCHI.includes(no), all='マカミの初登城みくじ年運開すごし方ご当地城が出たデジタル城下町0123456789'+name+pref+luck+fact+word+u[0]+u[2]+k;
+  await Promise.race([Promise.all([document.fonts.load(`900 90px "Noto Serif JP"`,all),document.fonts.load(`700 40px "Noto Serif JP"`,all),document.fonts.load(`700 40px "Noto Sans JP"`,all)]),new Promise(r=>setTimeout(r,3500))]).catch(()=>{});
+  const im=await load(IMG[go?'g'+no:u[3]]);
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1440;const c=cv.getContext('2d');
+  const KON='#172B40',SHU='#C4513E',KI='#F6F3EB',SUMI='#24282C';
+  const T=(t,x,y,f,col,al='left')=>{c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(t,x,y);};
+  const fit=(t,w,px,wt,fam)=>{do{c.font=`${wt} ${px}px ${fam}`;if(c.measureText(t).width<=w)break;px-=2;}while(px>30);return `${wt} ${px}px ${fam}`;};
+  c.fillStyle=KI;c.fillRect(0,0,1080,1440);
+  // 上の濃紺の曲線
+  c.fillStyle=KON;c.beginPath();c.moveTo(0,0);c.lineTo(1080,0);c.lineTo(1080,96);c.bezierCurveTo(760,190,420,60,0,150);c.fill();
+  T('マカミの初登城みくじ 2027',72,84,`700 42px ${SERIF}`,KI);
+  // 朱の円に運のつよさ
+  const cx=846,cy=330,R=186;c.fillStyle=SHU;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+  T(u[0],cx,cy+(u[0].length>1?52:66),`900 ${u[0].length>1?148:190}px ${SERIF}`,'#fff','center');
+  // お城
+  T(pref,74,250,`700 40px ${SANS}`,'#5a6670');
+  let y;
+  if(name.length>6){const p=name.includes('・')?[name.split('・')[0]+'・',name.split('・')[1]]:name.startsWith('根室')?['根室半島','チャシ跡群']:[name.slice(0,-3),name.slice(-3)];
+    const px=Math.min(...p.map(t=>+fit(t,540,96,900,SERIF).match(/ (\d+)px/)[1]));T(p[0],68,362,`900 ${px}px ${SERIF}`,KON);T(p[1],68,362+px*1.2,`900 ${px}px ${SERIF}`,KON);}
+  else T(name,68,414,fit(name,560,150,900,SERIF),KON);
+  c.fillStyle=KON;c.fillRect(72,556,936,3);
+  // 運勢
+  T(luck,540,706,fit(luck,936,122,900,SERIF),SHU,'center');
+  c.font=`700 42px ${SANS}`;let L=wrap(c,fact,900);y=800;for(const l of L){T(l,540,y,`700 42px ${SANS}`,SUMI,'center');y+=60;}
+  y=Math.max(y+44,L.length>1?956:930);
+  c.font=`900 52px ${SERIF}`;L=wrap(c,word,936);for(const l of L){T(l,540,y,`900 52px ${SERIF}`,KON,'center');y+=74;}
+  // 下の濃紺の曲線
+  c.fillStyle=KON;c.beginPath();c.moveTo(0,1440);c.lineTo(0,1130);c.bezierCurveTo(300,1050,560,1190,1080,1075);c.lineTo(1080,1440);c.fill();
+  T(u[2],446,1218,fit(u[2],580,46,900,SERIF),'#fff');
+  T('開運のすごし方',446,1292,`700 32px ${SANS}`,'#f0b9a6');
+  T(k,446,1342,fit(k,580,38,700,SANS),'#fff');
+  T('#初登城　デジタル城下町',446,1402,`700 28px ${SANS}`,'#b9c6d0');
+  if(im){if(go){const s=330,x=62,yy=1078;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=24;c.drawImage(im,x,yy,s,s);c.restore();
+      c.fillStyle=SHU;c.beginPath();c.roundRect(x-24,yy-30,378,58,29);c.fill();T('ご当地城マカミが出た！',x+165,yy+11,`700 30px ${SANS}`,'#fff','center');}
+    else{const h=390,w=im.width*h/im.height;c.drawImage(im,Math.max(34,226-w/2),1036,w,h);}}
+  return cv.toDataURL('image/jpeg',.92);
+}
+
+let n=0,busy=false,job;
+const WORDS=['門をトントン たたいてね！','もう一回！','あと一回！'];
+const nomo=matchMedia('(prefers-reduced-motion:reduce)');
+const wait=ms=>new Promise(r=>setTimeout(r,nomo.matches?Math.min(ms,60):ms));
+let cur;
+async function knock(){
+  if(busy)return; n++; sound(n<3?'don':'dodon'); navigator.vibrate&&navigator.vibrate(n<3?30:[40,60,80]);
+  const g=$('gate');g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit');
+  const d=document.createElement('div');d.className='don';d.textContent=n<3?'ドン！':'ドドン！';d.style.cssText=`left:${[40,64,52][n-1]}%;top:${[62,59,54][n-1]}%;--r:${[-10,8,-4][n-1]}deg`;stage.append(d);setTimeout(()=>d.remove(),750);
+  if(n===1){const f=draw();job=[f,makeFuda(f)];}
+  if(n<3){$('say').textContent=WORDS[n];ugoke('odoroku');return;}
+  busy=true;await wait(480);ugoke('miageru');stage.classList.add('open');
+  const [f,p]=job;const [src]=await Promise.all([p,wait(2700)]);
+  const {o,u}=f;cur=f;$('fuda').src=src;$('fuda').alt=`${u[0]}。${o[1]}（${o[2]}）${o[3]}。${o[4]}${o[5]}`;
+  for(const e of document.querySelectorAll('.men,.ori .o'))e.style.backgroundImage=`url(${src})`;
+  $('share').href='https://x.com/intent/post?text='+encodeURIComponent(`マカミの初登城みくじ 2027🎍\n${u[0]}・${o[1]}「${o[3]}」が出ました！\n\n#初登城 #デジタル城下町\n\nあなたもひいてみてね👇\nhttps://his-tori.com/omikuji/`);
+  o[0]===1?$('kentei').href='https://kentei.castle.or.jp/':$('kentei').removeAttribute('href');
+  try{await $('fuda').decode();}catch(e){}
+  $('msg').textContent='おみくじが とどきました';
+  const r=$('tegami').getBoundingClientRect(),q=stage.getBoundingClientRect();stage.style.setProperty('--ashi',(q.bottom-r.bottom-4)+'px');
+  stage.classList.add('in');ugoke('matsu');sound('pon',.5);$('hiraku').focus({preventScroll:true});
+}
+// 結びをほどいて、左右にひらく
+async function hiraku(){
+  if(!stage.classList.contains('in')||stage.classList.contains('hira'))return;
+  stage.classList.add('hira');ugoke('odoroku');sound('koto',.28);
+  const lucky=cur.u[0]==='大吉'||GOTOCHI.includes(cur.o[0]);if(lucky)sound('kira',1.43);sageru(.1,lucky?3.6:1.5);
+  await wait(1720);stage.classList.add('done');$('msg').textContent='札を長押しすると、画像を保存できます';$('again').focus({preventScroll:true});
+  if(lucky&&!nomo.matches)for(let i=0;i<34;i++){const e=document.createElement('i');e.className='fubuki';e.style.cssText=`left:${Math.random()*100}%;background:${['#C4513E','#fff','#C9A24B'][i%3]};--x:${Math.random()*120-60}px;--t:${2.6+Math.random()*2}s;--d:${Math.random()*.9}s`;stage.append(e);setTimeout(()=>e.remove(),5800);}
+}
+$('knock').onclick=knock;$('scene').onclick=knock;$('hiraku').onclick=hiraku;$('tegami').onclick=hiraku;
+$('again').onclick=()=>{stage.classList.remove('open','in','hira','done');document.querySelectorAll('.fubuki').forEach(e=>e.remove());n=0;busy=false;$('say').textContent=WORDS[0];ugoke('matsu');};
+window.__kyoku=()=>({state:ac&&ac.state,loaded:!!bb,len:bb&&bb.duration,gain:bg&&bg.gain.value});
+window.__miru=(no,ui,ki=0)=>makeFuda({o:OSHIRO.find(x=>x[0]===no),u:UN[ui],k:KAIUN[ki]}); // 検品用
+}
+</script>
+</body>
+</html>
