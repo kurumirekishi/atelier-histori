@@ -95,7 +95,12 @@ header{padding:26px 16px 30px}
 .toc span{line-height:1.5}.toc b{display:block;font-family:var(--mincho);font-weight:600;font-size:.95rem;letter-spacing:.04em}.toc small{font-size:.72rem;color:var(--ink-soft)}
 .ask{margin-top:22px;font-size:.88rem;background:var(--lav-soft);padding:10px 18px}
 .ask a{color:var(--swallow);white-space:nowrap}
+.hoka{margin-top:18px}.hoka summary{list-style:none;cursor:pointer;width:max-content;margin:0 auto;font-family:var(--mincho);letter-spacing:.1em;font-size:.92rem;padding:10px 30px;border:1px solid rgba(59,52,80,.3);border-radius:30px;background:#fff}
+.hoka summary::-webkit-details-marker{display:none}.hoka summary::after{content:" ＋"}.hoka[open] summary::after{content:" −"}.hoka[open] summary{margin-bottom:22px}
+.cap p:not(.how),.intro,.cap h3{word-break:auto-phrase;text-wrap:pretty}.cap .how{overflow-wrap:anywhere}.row3{align-items:stretch}
 @media (max-width:760px){
+  .row3{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 10px;scroll-padding:16px;-webkit-overflow-scrolling:touch}
+  .row3 .item{flex:0 0 60%;min-width:0;scroll-snap-align:start}.row3.g-mv .item{flex-basis:80%}
   .toc{grid-template-columns:1fr 1fr;gap:8px}.toc a:last-child{grid-column:1/-1}.toc a{gap:8px;padding:6px}.toc img{width:40px;height:40px}.toc b{font-size:.82rem;letter-spacing:0}.toc small{font-size:.66rem;display:block}
   .g-cg{grid-template-columns:1fr}
   .g-tate{grid-template-columns:repeat(2,1fr)}
@@ -115,7 +120,7 @@ header{padding:26px 16px 30px}
   <div class="nlinks">
     <a href="../map/">歴史地図</a>
     <a href="../letter/?from=video-nav">メルマガ</a>
-    <a href="../#price">料金</a>
+    <a href="../eizo/#price">料金</a>
     <a href="../#contact">ご相談</a>
   </div>
 </nav>
@@ -143,14 +148,23 @@ header{padding:26px 16px 30px}
 <section id="ashimoto">
   <div class="sh"><span class="en">History Underfoot</span><h2>足もとの歴史</h2><span class="note">地面の下の町を3Dで（縦動画）</span></div>
   <p class="intro">いまの地面を透かして、土の下へ潜る。田んぼや町の下に眠っている、むかしの暮らしを見に行きます。</p>
-  <div class="grid g-tate">
+  <div class="grid row3 g-tate">
     <div class="item">
-      <div class="media v"><video src="media/dejima_xmas.mp4" poster="media/dejima_xmas.jpg" controls playsinline preload="none"></video></div>
+      <div class="media v"><video src="media/jurakudai.mp4" poster="media/jurakudai.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
-        <span class="badge">足もとの歴史｜番外編・50秒</span>
-        <h3>出島のクリスマス</h3>
-        <p>キリスト教が禁じられていた時代、出島のオランダ人は「冬至のお祝い」に見せて、ひそかにクリスマスを祝ったと伝わる。その名も「阿蘭陀冬至」。食卓には、牛肉の大鉢と、果物をくわえた豚の頭。</p>
-        <p class="how">行列・食卓・部屋・町並みは想像をふくむ模型／参考＝国立国会図書館月報704号　建物の位置＝© OpenStreetMap contributors　曲＝His-tori「The Longest Night」</p>
+        <span class="badge">足もとの歴史｜約2分20秒</span>
+        <h3>聚楽第</h3>
+        <p>京都の住宅街の下に、秀吉の城があった。金の瓦の本丸は、完成から8年で壊される。2012年、地下約3mから石垣が出てきた。</p>
+        <p class="how">地形と配置は模式図・天守や門の形は想像と推定をふくむ／空中写真・標高＝国土地理院　地図＝© OpenStreetMap contributors</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media v"><video src="media/ichijodani.mp4" poster="media/ichijodani.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">足もとの歴史｜約1分半</span>
+        <h3>一乗谷</h3>
+        <p>田んぼの下に、戦国の町がまるごと眠っていた。ガラス玉の工房、染物屋、花壇をながめる朝倉氏の館。1573年に焼けて、1967年に掘り出された。</p>
+        <p class="how">地形と配置は模式図／地形＝国土地理院　地図＝© OpenStreetMap contributors</p>
       </div>
     </div>
     <div class="item">
@@ -162,13 +176,16 @@ header{padding:26px 16px 30px}
         <p class="how">島の形と西側の建物の位置は資料をもとに、東側の家・花畑・船・町並みと家の色は目安／参考＝長崎市の発掘調査報告書・出島公式サイト　空中写真＝国土地理院　地図＝© OpenStreetMap contributors</p>
       </div>
     </div>
+  </div>
+  <details class="hoka"><summary>ほかの8本を見る</summary>
+  <div class="grid g-tate">
     <div class="item">
-      <div class="media v"><video src="media/jurakudai.mp4" poster="media/jurakudai.jpg" controls playsinline preload="none"></video></div>
+      <div class="media v"><video src="media/dejima_xmas.mp4" poster="media/dejima_xmas.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
-        <span class="badge">足もとの歴史｜約2分20秒</span>
-        <h3>聚楽第</h3>
-        <p>京都の住宅街の下に、秀吉の城があった。金の瓦の本丸は、完成から8年で壊される。2012年、地下約3mから石垣が出てきた。</p>
-        <p class="how">地形と配置は模式図・天守や門の形は想像と推定をふくむ／空中写真・標高＝国土地理院　地図＝© OpenStreetMap contributors</p>
+        <span class="badge">足もとの歴史｜番外編・50秒</span>
+        <h3>出島のクリスマス</h3>
+        <p>キリスト教が禁じられていた時代、出島のオランダ人は「冬至のお祝い」に見せて、ひそかにクリスマスを祝ったと伝わる。その名も「阿蘭陀冬至」。食卓には、牛肉の大鉢と、果物をくわえた豚の頭。</p>
+        <p class="how">行列・食卓・部屋・町並みは想像をふくむ模型／参考＝国立国会図書館月報704号　建物の位置＝© OpenStreetMap contributors　曲＝His-tori「The Longest Night」</p>
       </div>
     </div>
     <div class="item">
@@ -187,15 +204,6 @@ header{padding:26px 16px 30px}
         <h3>群馬・黒井峯</h3>
         <p>軽石を掘ったら、約1500年前のムラがそのまま出てきた。榛名山の噴火で、垣根も家も立ったままの形で埋まっていた。</p>
         <p class="how">地形と配置は模式図／標高・空中写真＝国土地理院　地図＝© OpenStreetMap contributors</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media v"><video src="media/ichijodani.mp4" poster="media/ichijodani.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">足もとの歴史｜約1分半</span>
-        <h3>一乗谷</h3>
-        <p>田んぼの下に、戦国の町がまるごと眠っていた。ガラス玉の工房、染物屋、花壇をながめる朝倉氏の館。1573年に焼けて、1967年に掘り出された。</p>
-        <p class="how">地形と配置は模式図／地形＝国土地理院　地図＝© OpenStreetMap contributors</p>
       </div>
     </div>
     <div class="item">
@@ -244,13 +252,14 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
+  </details>
   <p class="ask">あなたの町の足もとも、映像にできます。　<a href="../#contact">相談する →</a></p>
 </section>
 
 <section id="ezu">
   <div class="sh"><span class="en">Into the Picture</span><h2>絵の中に入る</h2><span class="note">屏風・城の絵図（縦動画）</span></div>
   <p class="intro">屏風や絵図に描かれた町へ、絵の色のまま入っていきます。お城の絵図は、いまの町に重ねて、どこまでが城だったかも見られます。</p>
-  <div class="grid g-tate">
+  <div class="grid row3 g-tate">
     <div class="item">
       <div class="media v"><video src="media/byobu.mp4" poster="media/byobu.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -258,24 +267,6 @@ header{padding:26px 16px 30px}
         <h3>洛中洛外図屏風</h3>
         <p>扇屋の店先から飛ばされた扇を追いかけて、1615年ごろの京都を歩く。二条城、祇園祭、四条河原の芝居小屋、雪の祇園社、花見帰りの五条大橋。</p>
         <p class="how">扇の動きと、季節の花や雪、町の並びは映像のための創作／洛中洛外図屏風（舟木本）岩佐又兵衛筆・東京国立博物館蔵（ColBaseを加工して作成）　地図＝© OpenStreetMap contributors　曲＝His-tori「Under the Golden Clouds ― 洛中洛外 ―」</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media v"><video src="media/ezu_inuyama.mp4" poster="media/ezu_inuyama.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">絵図を歩く｜約1分</span>
-        <h3>犬山城</h3>
-        <p>木曽川の崖の上に立つ、国宝の天守。柱の年輪から、1590年ごろに建ったとみられる。2004年まで、全国でただ一つの個人が持つお城だった。城下の町割りは、いまもほぼ江戸時代のまま。</p>
-        <p class="how">天守は絵図の色のまま／絵図＝国立国会図書館デジタルコレクション「尾張国犬山」　空中写真＝国土地理院</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media v"><video src="media/ezu_hirosaki.mp4" poster="media/ezu_hirosaki.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">絵図を歩く｜約1分10秒</span>
-        <h3>弘前城</h3>
-        <p>400年前に築いた形のまま、いまも残る城。絵図の堀を空中写真に重ねると、そのまま重なった。じつはこの絵図、天守が描かれていない。</p>
-        <p class="how">天守は絵図の色のまま／絵図＝国立国会図書館デジタルコレクション「陸奥国弘前城図」　空中写真＝国土地理院</p>
       </div>
     </div>
     <div class="item">
@@ -297,6 +288,28 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
+  <details class="hoka"><summary>ほかの2本を見る</summary>
+  <div class="grid g-tate">
+    <div class="item">
+      <div class="media v"><video src="media/ezu_inuyama.mp4" poster="media/ezu_inuyama.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">絵図を歩く｜約1分</span>
+        <h3>犬山城</h3>
+        <p>木曽川の崖の上に立つ、国宝の天守。柱の年輪から、1590年ごろに建ったとみられる。2004年まで、全国でただ一つの個人が持つお城だった。城下の町割りは、いまもほぼ江戸時代のまま。</p>
+        <p class="how">天守は絵図の色のまま／絵図＝国立国会図書館デジタルコレクション「尾張国犬山」　空中写真＝国土地理院</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media v"><video src="media/ezu_hirosaki.mp4" poster="media/ezu_hirosaki.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">絵図を歩く｜約1分10秒</span>
+        <h3>弘前城</h3>
+        <p>400年前に築いた形のまま、いまも残る城。絵図の堀を空中写真に重ねると、そのまま重なった。じつはこの絵図、天守が描かれていない。</p>
+        <p class="how">天守は絵図の色のまま／絵図＝国立国会図書館デジタルコレクション「陸奥国弘前城図」　空中写真＝国土地理院</p>
+      </div>
+    </div>
+  </div>
+  </details>
   <a class="more" href="https://www.instagram.com/kurumi_rekishi/" target="_blank" rel="noopener">インスタで見る →</a>
   <p class="ask">収蔵品の絵や、町に残る絵図の中を歩く映像も。　<a href="../#contact">相談する →</a></p>
 </section>
@@ -304,7 +317,7 @@ header{padding:26px 16px 30px}
 <section id="map">
   <div class="sh"><span class="en">Moving History Maps</span><h2>動く歴史地図</h2><span class="note">インスタで公開中のシリーズ（縦動画）</span></div>
   <p class="intro">その土地で、何が建ち、燃え、埋められてきたか。時代をたどって動く3D模型を、動画にしています。</p>
-  <div class="grid g-tate">
+  <div class="grid row3 g-tate">
     <div class="item">
       <div class="media v"><video src="media/sankin.mp4" poster="media/sankin.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -330,6 +343,9 @@ header{padding:26px 16px 30px}
         <p>海の底だった三角の平地に、八幡宮から海まで一直線の道。</p>
       </div>
     </div>
+  </div>
+  <details class="hoka"><summary>ほかの1本を見る</summary>
+  <div class="grid g-tate">
     <div class="item">
       <div class="media v"><video src="media/hokkaido.mp4" poster="media/hokkaido.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -339,15 +355,16 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
-  <a class="more" href="../map/">模型を自分で動かしてみる（43本）→</a>
+  </details>
+  <a class="more" href="../map/">さわれる模型43本を、動かしてみる →</a>
   <p class="ask">地域の地図を、さわれる形でサイトに置くこともできます。　<a href="../#contact">相談する →</a></p>
 </section>
 
 <section id="cg">
   <div class="sh"><span class="en">History, in Motion</span><h2>動きだす歴史</h2><span class="note">3DCG（Blender）でつくる、歴史のもの</span></div>
   <p class="intro">天守が組み上がり、絵本がひらき、カバがもう一度歩く。かたちのある歴史を、動かします。</p>
-  <div class="grid g-cg">
-    <div class="item" style="grid-column:1/-1">
+  <div class="grid row3 g-mv">
+    <div class="item">
       <div class="media h"><video src="media/himeji.mp4" poster="media/himeji.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
         <span class="badge">3DCG｜約2分</span>
@@ -356,7 +373,7 @@ header{padding:26px 16px 30px}
         <p class="how">Blenderでつくり、音もコードで合成</p>
       </div>
     </div>
-    <div class="item" style="grid-column:1/-1">
+    <div class="item">
       <div class="media h"><video src="media/nagoya-tenshu.mp4" poster="media/nagoya-tenshu.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
         <span class="badge">3DCG｜91秒</span>
@@ -366,20 +383,23 @@ header{padding:26px 16px 30px}
       </div>
     </div>
     <div class="item">
-      <div class="media h"><video src="media/ehon.mp4" poster="media/ehon.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜30秒</span>
-        <h3>飛び出す絵本　千年前と同じ紅葉</h3>
-        <p>百人一首の秋の歌3首が、光る切り絵になってひらく。竜田川、奥山の鹿、手向山の夕焼け。</p>
-        <p class="how">Blenderでつくる。曲はオリジナル</p>
-      </div>
-    </div>
-    <div class="item">
       <div class="media h"><video src="media/kaba.mp4" poster="media/kaba.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
         <span class="badge">3DCG｜35秒</span>
         <h3>もう一度、歩く</h3>
         <p>夜の展示室。脚を折られて眠る青いカバのファイアンスが、3000年ぶりに歩き出す。</p>
+        <p class="how">Blenderでつくる。曲はオリジナル</p>
+      </div>
+    </div>
+  </div>
+  <details class="hoka"><summary>ほかの3本を見る</summary>
+  <div class="grid g-mv">
+    <div class="item">
+      <div class="media h"><video src="media/ehon.mp4" poster="media/ehon.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜30秒</span>
+        <h3>飛び出す絵本　千年前と同じ紅葉</h3>
+        <p>百人一首の秋の歌3首が、光る切り絵になってひらく。竜田川、奥山の鹿、手向山の夕焼け。</p>
         <p class="how">Blenderでつくる。曲はオリジナル</p>
       </div>
     </div>
@@ -402,12 +422,13 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
+  </details>
   <p class="ask">展示や発信に使う、建物や道具の3DCGも。　<a href="../#contact">相談する →</a></p>
 </section>
 
 <section id="mv">
   <div class="sh"><span class="en">Music Video</span><h2>ミュージックビデオ</h2><span class="note">企画・作詞作曲・映像まで一貫制作</span></div>
-  <div class="grid g-mv">
+  <div class="grid row3 g-mv">
     <div class="item">
       <div class="media h yt" data-id="QVup5JX2Nww"><img src="https://i.ytimg.com/vi/QVup5JX2Nww/maxresdefault.jpg" alt="咲耶『お伽の樵の入神の一撃』MV" loading="lazy"><div class="pl"><span></span></div></div>
       <div class="cap">
@@ -416,6 +437,25 @@ header{padding:26px 16px 30px}
         <p>リチャード・ダッドが病院の中で9年かけて描き、描きかけのまま残した絵。その絵の中を、紙の妖精たちが動く3Dの世界にしたMV。</p>
       </div>
     </div>
+    <div class="item">
+      <div class="media h yt" data-id="OrOWpefSEmY"><img src="https://i.ytimg.com/vi/OrOWpefSEmY/maxresdefault.jpg" alt="Under the Golden Clouds ― 洛中洛外 ―" loading="lazy"><div class="pl"><span></span></div></div>
+      <div class="cap">
+        <span class="badge">解説つきMV｜7分21秒</span>
+        <h3>Under the Golden Clouds ― 洛中洛外 ―</h3>
+        <p>国宝の屏風（洛中洛外図屏風 舟木本）の中を、歌に合わせて歩く。祇園祭や五条大橋に、ひとことの解説つき。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h yt" data-id="rqw45fghx-0"><img src="https://i.ytimg.com/vi/rqw45fghx-0/maxresdefault.jpg" alt="ROTON IN THE SUMMER - 夏が逝く -" loading="lazy"><div class="pl"><span></span></div></div>
+      <div class="cap">
+        <span class="badge prize">CryptoNinja×AI動画コンテスト2026夏 2位</span>
+        <h3>ROTON IN THE SUMMER ― 夏が逝く ―</h3>
+        <p>CryptoNinjaのロトンと過ごす、夏の終わりの物語。</p>
+      </div>
+    </div>
+  </div>
+  <details class="hoka"><summary>ほかの7本を見る</summary>
+  <div class="grid g-mv">
     <div class="item">
       <div class="media h"><video src="media/otogi_making.mp4" poster="media/otogi_making.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -452,27 +492,11 @@ header{padding:26px 16px 30px}
       </div>
     </div>
     <div class="item">
-      <div class="media h yt" data-id="OrOWpefSEmY"><img src="https://i.ytimg.com/vi/OrOWpefSEmY/maxresdefault.jpg" alt="Under the Golden Clouds ― 洛中洛外 ―" loading="lazy"><div class="pl"><span></span></div></div>
-      <div class="cap">
-        <span class="badge">解説つきMV｜7分21秒</span>
-        <h3>Under the Golden Clouds ― 洛中洛外 ―</h3>
-        <p>国宝の屏風（洛中洛外図屏風 舟木本）の中を、歌に合わせて歩く。祇園祭や五条大橋に、ひとことの解説つき。</p>
-      </div>
-    </div>
-    <div class="item">
       <div class="media h yt" data-id="Bcm9aflx22I"><img src="https://i.ytimg.com/vi/Bcm9aflx22I/maxresdefault.jpg" alt="Parade of Lost Things ― 百鬼夜行 ―" loading="lazy"><div class="pl"><span></span></div></div>
       <div class="cap">
         <span class="badge">解説つきMV｜6分10秒</span>
         <h3>Parade of Lost Things ― 百鬼夜行 ―</h3>
         <p>百鬼夜行絵巻を右から順に、となりの妖怪とつなげて歩く。道具が化けた妖怪たちを、解説つきで一緒に見る。</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h yt" data-id="rqw45fghx-0"><img src="https://i.ytimg.com/vi/rqw45fghx-0/maxresdefault.jpg" alt="ROTON IN THE SUMMER - 夏が逝く -" loading="lazy"><div class="pl"><span></span></div></div>
-      <div class="cap">
-        <span class="badge prize">CryptoNinja×AI動画コンテスト2026夏 2位</span>
-        <h3>ROTON IN THE SUMMER ― 夏が逝く ―</h3>
-        <p>CryptoNinjaのロトンと過ごす、夏の終わりの物語。</p>
       </div>
     </div>
     <div class="item">
@@ -492,13 +516,14 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
+  </details>
   <p class="ask">MVは、企画から曲・映像まで。　<a href="../#contact">相談する →</a></p>
 </section>
 
 <section id="oto">
   <div class="sh"><span class="en">History, Played</span><h2>鳴りだす歴史</h2><span class="note">3DCG（Blender）× 音楽シリーズ</span></div>
   <p class="intro">古い楽器や、楽譜だけが残った曲を、3DCGの中でもう一度鳴らします。</p>
-  <div class="grid g-cg">
+  <div class="grid row3 g-mv">
     <div class="item">
       <div class="media h"><video src="media/genkan.mp4" poster="media/genkan.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -526,6 +551,9 @@ header{padding:26px 16px 30px}
         <p class="how">Blenderでつくり、音もコードで合成</p>
       </div>
     </div>
+  </div>
+  <details class="hoka"><summary>ほかの3本を見る</summary>
+  <div class="grid g-mv">
     <div class="item">
       <div class="media h"><video src="media/dotaku.mp4" poster="media/dotaku.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -554,12 +582,13 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
+  </details>
 </section>
 
 <section id="ippai">
   <div class="sh"><span class="en">A Glass of Human History</span><h2>一杯の人類史</h2><span class="note">YouTubeチャンネル｜ナレーションつきの長尺の解説と、ショート</span></div>
   <p class="intro">いまあたりまえにある暮らしや文化は、どこから来て、どう変わってきたのか。そのはじまりを、いちばん最初までさかのぼります。</p>
-  <div class="grid g-mv" style="margin-bottom:28px">
+  <div class="grid row3 g-mv">
     <div class="item">
       <div class="media h yt" data-id="1BLX0x2WD_o"><img src="https://i.ytimg.com/vi/1BLX0x2WD_o/maxresdefault.jpg" alt="秀吉が聴いた音「ラウデ」" loading="lazy"><div class="pl"><span></span></div></div>
       <div class="cap">
@@ -585,6 +614,7 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
+  <details class="hoka"><summary>ほかの3本を見る</summary>
   <div class="grid g-tate">
     <div class="item">
       <div class="media v"><video src="media/ippai_choco.mp4" poster="media/ippai_choco.jpg" controls playsinline preload="none"></video></div>
@@ -611,15 +641,16 @@ header{padding:26px 16px 30px}
       </div>
     </div>
   </div>
+  </details>
   <a class="more" href="https://www.youtube.com/@histori_rekishi" target="_blank" rel="noopener">YouTubeで見る →</a>
 </section>
 
 <div class="cta">
-  <h2>こういう映像、つくれます</h2>
+  <h2>展示・観光・授業の映像をつくります</h2>
   <p>展示や観光、授業や発信のための映像を、史料を確かめながら制作します。<br>MVやショート動画、古い絵の世界に入りこむような作品も。<br>単発の動画から、まるっとサポートまで。</p>
   <div class="btns">
     <a class="btn btn-blue" href="../#contact">制作のご相談</a>
-    <a class="btn btn-line" href="../#price">料金の目安</a>
+    <a class="btn btn-line" href="../eizo/#price">料金の目安</a>
   </div>
   <a class="to-letter" href="../letter/?from=video"><img src="../letter/img/maru.jpg" alt=""><span><small>無料・登録のお礼に中世のマーケット</small>メルマガを受けとる →</span></a>
 </div>
