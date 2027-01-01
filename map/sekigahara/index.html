@@ -903,7 +903,7 @@ function updateIse(now){ _now=now; HK=(typeof recS!=='undefined'&&recS&&recS.sta
   { const i=clamp(Math.round(T),0,NS-1), b=BEATS[i]; if(b.drift&&at(i)&&!tw){ const u=(x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2)(hbt(b.hold-(b.dd||0)-1200,b.dd||0)), c=STOPS[i].cam; orbit.tTarget.set(c[0]+b.drift[0]*u,c[1],c[2]+b.drift[1]*u); orbit.tDist=c[3]*vk*(1+b.drift[2]*u); } }
   /* 拍のあいだのカメラ: 追いかけ（毎コマ7%）だと脚の長さに関係なく約1秒で動き切ってしまう → 脚の進み u にそのまま乗せる（関ヶ原 12/11）
      距離は対数で・横に遠い時だけ中ほどで少し引く・注視点と角度は u で直線に */
-  if(tw){ const i=Math.floor(T), j=Math.min(NS-1,i+1), u=clamp(T-i,0,1), B=STOPS[j].cam;
+  if(tw){ const j=clamp(Math.round(tw.to),0,NS-1), u=Math.abs(tw.to-tw.from)<1e-6?1:clamp((T-tw.from)/(tw.to-tw.from),0,1), B=STOPS[j].cam;
     if(B&&BEATS[j].w==='c'){ if(!tw.c0||tw.c0.j!==j) tw.c0={j,t:orbit.target.clone(),d:orbit.dist,p:orbit.phi};
       const c=tw.c0, D1=B[3]*vk, dd=Math.hypot(c.t.x-B[0],c.t.z-B[2])*vk, hump=Math.sin(Math.PI*u)*Math.max(0,dd*1.1-Math.sqrt(c.d*D1));
       const D=Math.exp(lerp(Math.log(c.d),Math.log(D1),u))+hump;

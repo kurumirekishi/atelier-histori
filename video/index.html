@@ -85,7 +85,18 @@ section{padding:48px 0 32px}
 .btn:hover{opacity:.82}
 footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14em;color:var(--ink-soft)}
 
+html{scroll-behavior:smooth}
+section{scroll-margin-top:8px}
+header{padding:26px 16px 30px}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px 0 10px}
+.toc a{display:flex;align-items:center;gap:12px;background:#fff;border:.5px solid rgba(59,52,80,.16);padding:8px 10px 8px 8px;transition:transform .2s}
+.toc a:hover{transform:translateY(-2px)}
+.toc img{width:52px;height:52px;object-fit:cover;flex:none}
+.toc span{line-height:1.5}.toc b{display:block;font-family:var(--mincho);font-weight:600;font-size:.95rem;letter-spacing:.04em}.toc small{font-size:.72rem;color:var(--ink-soft)}
+.ask{margin-top:22px;font-size:.88rem;background:var(--lav-soft);padding:10px 18px}
+.ask a{color:var(--swallow);white-space:nowrap}
 @media (max-width:760px){
+  .toc{grid-template-columns:1fr 1fr;gap:8px}.toc a:last-child{grid-column:1/-1}.toc a{gap:8px;padding:6px}.toc img{width:40px;height:40px}.toc b{font-size:.82rem;letter-spacing:0}.toc small{font-size:.66rem;display:block}
   .g-cg{grid-template-columns:1fr}
   .g-tate{grid-template-columns:repeat(2,1fr)}
   .g-mv{grid-template-columns:1fr}
@@ -113,171 +124,44 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
   <div class="h-en">Showreel</div>
   <h1>映像の棚</h1>
   <div class="line"></div>
-  <p class="lead">最近つくったものと、<br class="sp">これまでの作品。</p>
-  <p class="sub">3DCG（Blender）の歴史映像、動く歴史地図、ミュージックビデオ。</p>
-  <a class="to-letter" href="../letter/?from=video"><img src="../letter/img/maru.jpg" alt=""><span><small>無料・登録のお礼に世界観見本</small>メルマガを受けとる →</span></a>
+  <p class="lead">歴史の映像を、<br class="sp">種類からえらべます。</p>
+  <p class="sub">見えない遺跡、絵の中の町、土地の移り変わり、建物の3DCG、ミュージックビデオ。</p>
 </header>
+
+<div class="toc wrap">
+  <a href="#ashimoto"><img src="media/ichijodani.jpg" alt=""><span><b>足もとの歴史</b><small>見えない遺跡</small></span></a>
+  <a href="#ezu"><img src="media/byobu.jpg" alt=""><span><b>絵の中に入る</b><small>屏風・城の絵図</small></span></a>
+  <a href="#map"><img src="media/kamakura.jpg" alt=""><span><b>動く歴史地図</b><small>土地の移り変わり</small></span></a>
+  <a href="#cg"><img src="media/himeji.jpg" alt=""><span><b>動きだす歴史</b><small>建物・道具の3DCG</small></span></a>
+  <a href="#mv"><img src="media/otogi_world.jpg" alt=""><span><b>MV</b><small>ご依頼・自主制作</small></span></a>
+  <a href="#oto"><img src="media/orgel.jpg" alt=""><span><b>鳴りだす歴史</b><small>古い楽器と音</small></span></a>
+  <a href="#ippai"><img src="media/ippai_choco.jpg" alt=""><span><b>一杯の人類史</b><small>解説の動画</small></span></a>
+</div>
 
 <main class="wrap">
 
-<section id="cg">
-  <div class="sh"><span class="en">History, in Motion</span><h2>動きだす歴史</h2><span class="note">3DCG（Blender）でつくる、歴史のもの</span></div>
-  <p class="intro">天守が組み上がり、絵本がひらき、カバがもう一度歩く。かたちのある歴史を、動かします。</p>
-  <div class="grid g-cg">
-    <div class="item" style="grid-column:1/-1">
-      <div class="media h"><video src="media/himeji.mp4" poster="media/himeji.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜約2分</span>
-        <h3>姫路城 大天守　外は五重、中は七階</h3>
-        <p>石垣が据わり、4つのブロックが積み木のように重なって、2本の大柱が貫く。中に入って地下1階から6階まで一段ずつ上がり、最上階の神さまへ。最後に白漆喰で塗りこめる。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-    <div class="item" style="grid-column:1/-1">
-      <div class="media h"><video src="media/nagoya-tenshu.mp4" poster="media/nagoya-tenshu.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜91秒</span>
-        <h3>名古屋城 大天守</h3>
-        <p>石垣から骨組み、壁と屋根。断面で地階の井戸から上へのぼり、金鯱が乗る。1周するあいだに銅瓦が緑青に変わる。「この姿は1945年まで」。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/ehon.mp4" poster="media/ehon.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜30秒</span>
-        <h3>飛び出す絵本　千年前と同じ紅葉</h3>
-        <p>百人一首の秋の歌3首が、光る切り絵になってひらく。竜田川、奥山の鹿、手向山の夕焼け。</p>
-        <p class="how">Blenderでつくる。曲はオリジナル</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/kaba.mp4" poster="media/kaba.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜35秒</span>
-        <h3>もう一度、歩く</h3>
-        <p>夜の展示室。脚を折られて眠る青いカバのファイアンスが、3000年ぶりに歩き出す。</p>
-        <p class="how">Blenderでつくる。曲はオリジナル</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/akazonae.mp4" poster="media/akazonae.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG＋AI動画｜35秒</span>
-        <h3>赤備え</h3>
-        <p>朱漆の具足が一枚ずつ組み上がり、空っぽの鎧が走り出す。霧の向こうに、赤備えの軍団。「赤は、受け継がれる。」</p>
-        <p class="how">Blenderで鎧をつくり、AI動画（Seedance）で動かす</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/haniwa.mp4" poster="media/haniwa.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜16秒</span>
-        <h3>机の上の古墳</h3>
-        <p>前方後円墳に円筒埴輪がならび、踊る埴輪と馬がコマ撮りのように跳ねる。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="oto">
-  <div class="sh"><span class="en">History, Played</span><h2>鳴りだす歴史</h2><span class="note">3DCG（Blender）× 音楽シリーズ</span></div>
-  <p class="intro">古い楽器や、楽譜だけが残った曲を、3DCGの中でもう一度鳴らします。</p>
-  <div class="grid g-cg">
-    <div class="item">
-      <div class="media h"><video src="media/genkan.mp4" poster="media/genkan.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜68秒</span>
-        <h3>正倉院の阮咸と尺八 × 茉莉花</h3>
-        <p>月夜の正倉院で、螺鈿の阮咸と尺八が「茉莉花」（1804年の楽譜）を奏でる。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/orgel.mp4" poster="media/orgel.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜65秒</span>
-        <h3>オルゴール × モーツァルト K.616</h3>
-        <p>1791年、失われた機械オルガンの円筒のために書かれた曲を、19世紀スイス式の円筒オルゴールで。ピンの並びは楽譜から。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/hydraulis.mp4" poster="media/hydraulis.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜49秒</span>
-        <h3>水オルガン × セイキロスの墓碑銘</h3>
-        <p>紀元前3世紀に生まれた世界最古のパイプオルガンで、曲として丸ごと残る世界最古の歌を。夕焼けの円形闘技場に「生きているあいだは、輝いていなさい」。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/dotaku.mp4" poster="media/dotaku.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜79秒</span>
-        <h3>銅鐸と勾玉 × 木星</h3>
-        <p>星空にらせんを描いて浮かぶ銅鐸。打たれるたびに緑青から金へ、勾玉が音に合わせて跳ねる。曲はホルストの「木星」。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/jazz.mp4" poster="media/jazz.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜73秒</span>
-        <h3>ジャズ喫茶 × 円盤オルゴール</h3>
-        <p>19世紀の終わりに広まった円盤オルゴール。ゼンマイと星車が動いて、ジョプリンの「ソレース」が鳴る。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h"><video src="media/fossil.mp4" poster="media/fossil.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">3DCG｜86秒</span>
-        <h3>夜の博物館 × 化石</h3>
-        <p>サン＝サーンス《動物の謝肉祭》の「化石」を、イグアノドンの骨格の前でハープ・クラリネット・マリンバが合奏する。</p>
-        <p class="how">Blenderでつくり、音もコードで合成</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="map">
-  <div class="sh"><span class="en">Moving History Maps</span><h2>動く歴史地図</h2><span class="note">インスタで公開中のシリーズ（縦動画）</span></div>
-  <p class="intro">その土地で、何が建ち、燃え、埋められてきたか。時代をたどって動く3D模型を、動画にしています。</p>
-  <div class="grid g-tate">
-    <div class="item">
-      <div class="media v"><video src="media/kyoto.mp4" poster="media/kyoto.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">動く歴史地図｜約2分</span>
-        <h3>京都の地層（ゆっくり版）</h3>
-        <p>碁盤の目の上で、町が動く。左京と右京、都の西の外まで。</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media v"><video src="media/kamakura.mp4" poster="media/kamakura.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">動く歴史地図｜約2分</span>
-        <h3>鎌倉</h3>
-        <p>海の底だった三角の平地に、八幡宮から海まで一直線の道。</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media v"><video src="media/hokkaido.mp4" poster="media/hokkaido.jpg" controls playsinline preload="none"></video></div>
-      <div class="cap">
-        <span class="badge">動く歴史地図｜約2分</span>
-        <h3>北海道</h3>
-        <p>地図の上の名前は、ずっと前からここにあった。地名の多くは、アイヌ語から。</p>
-      </div>
-    </div>
-  </div>
-  <a class="more" href="../map/">模型を自分で動かしてみる（41本）→</a>
-</section>
-
 <section id="ashimoto">
-  <div class="sh"><span class="en">History Underfoot</span><h2>足もとの歴史</h2><span class="note">インスタで始まった新シリーズ（縦動画）</span></div>
+  <div class="sh"><span class="en">History Underfoot</span><h2>足もとの歴史</h2><span class="note">地面の下の町を3Dで（縦動画）</span></div>
   <p class="intro">いまの地面を透かして、土の下へ潜る。田んぼや町の下に眠っている、むかしの暮らしを見に行きます。</p>
   <div class="grid g-tate">
+    <div class="item">
+      <div class="media v"><video src="media/dejima_xmas.mp4" poster="media/dejima_xmas.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">足もとの歴史｜番外編・50秒</span>
+        <h3>出島のクリスマス</h3>
+        <p>キリスト教が禁じられていた時代、出島のオランダ人は「冬至のお祝い」に見せて、ひそかにクリスマスを祝ったと伝わる。その名も「阿蘭陀冬至」。食卓には、牛肉の大鉢と、果物をくわえた豚の頭。</p>
+        <p class="how">行列・食卓・部屋・町並みは想像をふくむ模型／参考＝国立国会図書館月報704号　建物の位置＝© OpenStreetMap contributors　曲＝His-tori「The Longest Night」</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media v"><video src="media/dejima.mp4" poster="media/dejima.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">足もとの歴史｜約2分20秒</span>
+        <h3>出島</h3>
+        <p>1641年からオランダ人が住んだ、小さな島。蔵には花の名前がつき、二番蔵の床下からは、砕いた南の海のサンゴが見つかっている。1996年から発掘が進み、いま建物がもどってきている。</p>
+        <p class="how">島の形と西側の建物の位置は資料をもとに、東側の家・花畑・船・町並みと家の色は目安／参考＝長崎市の発掘調査報告書・出島公式サイト　空中写真＝国土地理院　地図＝© OpenStreetMap contributors</p>
+      </div>
+    </div>
     <div class="item">
       <div class="media v"><video src="media/jurakudai.mp4" poster="media/jurakudai.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -360,12 +244,31 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
       </div>
     </div>
   </div>
+  <p class="ask">あなたの町の足もとも、映像にできます。　<a href="../#contact">相談する →</a></p>
 </section>
 
 <section id="ezu">
-  <div class="sh"><span class="en">Walking the Old Castle Maps</span><h2>絵図を歩く</h2><span class="note">インスタで始まった新シリーズ（縦動画）</span></div>
-  <p class="intro">江戸時代の絵図から、お城を立ててみる。いまの町に重ねると、どこまでが城だったかが見えてきます。</p>
+  <div class="sh"><span class="en">Into the Picture</span><h2>絵の中に入る</h2><span class="note">屏風・城の絵図（縦動画）</span></div>
+  <p class="intro">屏風や絵図に描かれた町へ、絵の色のまま入っていきます。お城の絵図は、いまの町に重ねて、どこまでが城だったかも見られます。</p>
   <div class="grid g-tate">
+    <div class="item">
+      <div class="media v"><video src="media/byobu.mp4" poster="media/byobu.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">屏風の町を歩く｜約1分15秒</span>
+        <h3>洛中洛外図屏風</h3>
+        <p>扇屋の店先から飛ばされた扇を追いかけて、1615年ごろの京都を歩く。二条城、祇園祭、四条河原の芝居小屋、雪の祇園社、花見帰りの五条大橋。</p>
+        <p class="how">扇の動きと、季節の花や雪、町の並びは映像のための創作／洛中洛外図屏風（舟木本）岩佐又兵衛筆・東京国立博物館蔵（ColBaseを加工して作成）　地図＝© OpenStreetMap contributors　曲＝His-tori「Under the Golden Clouds ― 洛中洛外 ―」</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media v"><video src="media/ezu_inuyama.mp4" poster="media/ezu_inuyama.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">絵図を歩く｜約1分</span>
+        <h3>犬山城</h3>
+        <p>木曽川の崖の上に立つ、国宝の天守。柱の年輪から、1590年ごろに建ったとみられる。2004年まで、全国でただ一つの個人が持つお城だった。城下の町割りは、いまもほぼ江戸時代のまま。</p>
+        <p class="how">天守は絵図の色のまま／絵図＝国立国会図書館デジタルコレクション「尾張国犬山」　空中写真＝国土地理院</p>
+      </div>
+    </div>
     <div class="item">
       <div class="media v"><video src="media/ezu_hirosaki.mp4" poster="media/ezu_hirosaki.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
@@ -395,64 +298,111 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
     </div>
   </div>
   <a class="more" href="https://www.instagram.com/kurumi_rekishi/" target="_blank" rel="noopener">インスタで見る →</a>
+  <p class="ask">収蔵品の絵や、町に残る絵図の中を歩く映像も。　<a href="../#contact">相談する →</a></p>
 </section>
 
-<section id="ippai">
-  <div class="sh"><span class="en">A Glass of Human History</span><h2>一杯の人類史</h2><span class="note">YouTubeチャンネル｜ナレーションつきの長尺の解説と、ショート</span></div>
-  <p class="intro">いまあたりまえにある暮らしや文化は、どこから来て、どう変わってきたのか。そのはじまりを、いちばん最初までさかのぼります。</p>
-  <div class="grid g-mv" style="margin-bottom:28px">
-    <div class="item">
-      <div class="media h yt" data-id="1BLX0x2WD_o"><img src="https://i.ytimg.com/vi/1BLX0x2WD_o/maxresdefault.jpg" alt="秀吉が聴いた音「ラウデ」" loading="lazy"><div class="pl"><span></span></div></div>
-      <div class="cap">
-        <span class="badge">長尺の解説｜10分</span>
-        <h3>秀吉が聴いた音「ラウデ」</h3>
-        <p>1591年、京都の聚楽第。ローマから帰ってきた4人の若者が、秀吉の前でヨーロッパの楽器を弾いた。その名前「ラウデ」をたどるとスペインへ、バグダッドへ。もうひとつの手がかりは、正倉院の琵琶に描かれた小さな絵にあった。</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h yt" data-id="APMSmQNhxK4"><img src="https://i.ytimg.com/vi/APMSmQNhxK4/maxresdefault.jpg" alt="大航海時代の「驚異の部屋」" loading="lazy"><div class="pl"><span></span></div></div>
-      <div class="cap">
-        <span class="badge">長尺の解説｜26分</span>
-        <h3>大航海時代の「驚異の部屋」</h3>
-        <p>1735年、ハンブルクで、頭が7つある竜が売りに出されていた。ユニコーンの角、足のない鳥、海の向こうの羽根のかざり。めずらしい物を集めた部屋から、人はなぜ集めるのか、集めた物はどこへ行ったのかをたどる。</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="media h yt" data-id="TGTcEA_782A"><img src="https://i.ytimg.com/vi/TGTcEA_782A/maxresdefault.jpg" alt="奈良の僧が植えた謎の実" loading="lazy"><div class="pl"><span></span></div></div>
-      <div class="cap">
-        <span class="badge">長尺の解説｜15分</span>
-        <h3>奈良の僧が植えた謎の実</h3>
-        <p>1593年、奈良の僧の日記に「辛いこと、類がない」実が出てくる。胡椒と呼ばれたのに、胡椒の味がしない。その実が、海を渡って奈良まで来た道をたどる。</p>
-      </div>
-    </div>
-  </div>
+<section id="map">
+  <div class="sh"><span class="en">Moving History Maps</span><h2>動く歴史地図</h2><span class="note">インスタで公開中のシリーズ（縦動画）</span></div>
+  <p class="intro">その土地で、何が建ち、燃え、埋められてきたか。時代をたどって動く3D模型を、動画にしています。</p>
   <div class="grid g-tate">
     <div class="item">
-      <div class="media v"><video src="media/ippai_choco.mp4" poster="media/ippai_choco.jpg" controls playsinline preload="none"></video></div>
+      <div class="media v"><video src="media/sankin.mp4" poster="media/sankin.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
-        <span class="badge">ショート｜約1分</span>
-        <h3>チョコレート</h3>
-        <p>人は何千年ものあいだ、カカオを食べずに飲んでいた。マヤの泡立て、アステカの豆のお金、そして板チョコへ。</p>
+        <span class="badge">動く歴史地図｜約1分50秒</span>
+        <h3>参勤交代</h3>
+        <p>下妻藩は3日、薩摩藩は48日。1635年に徳川家光が決まりにした旅で、旅費が切れた藩も、大井川で2週間待った藩もあった。東大の赤門は、1827年に加賀藩の屋敷に建った門。</p>
+        <p class="how">日数や人数は資料に残る例・道すじと模型は模式図／地形＝国土地理院 標高タイルを加工　絵＝楊洲周延「旧諸侯参勤御入府之図」（国立国会図書館デジタルコレクション）・歌川広重「日本橋 朝之景」（ColBaseを加工して作成）</p>
       </div>
     </div>
     <div class="item">
-      <div class="media v"><video src="media/ippai_ice.mp4" poster="media/ippai_ice.jpg" controls playsinline preload="none"></video></div>
+      <div class="media v"><video src="media/kyoto.mp4" poster="media/kyoto.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
-        <span class="badge">ショート｜約1分</span>
-        <h3>氷</h3>
-        <p>ほんの150年ほど前まで、夏の氷は宝物だった。砂漠の氷室から、ボストンの氷の船、五稜郭のお堀まで。</p>
+        <span class="badge">動く歴史地図｜約2分</span>
+        <h3>京都の地層（ゆっくり版）</h3>
+        <p>碁盤の目の上で、町が動く。左京と右京、都の西の外まで。</p>
       </div>
     </div>
     <div class="item">
-      <div class="media v"><video src="media/ippai_glass.mp4" poster="media/ippai_glass.jpg" controls playsinline preload="none"></video></div>
+      <div class="media v"><video src="media/kamakura.mp4" poster="media/kamakura.jpg" controls playsinline preload="none"></video></div>
       <div class="cap">
-        <span class="badge">ショート｜約1分</span>
-        <h3>ガラス</h3>
-        <p>きらきら光るガラスは、はじめ宝石のまねをして作られた。黒曜石からローマ、正倉院の切子、江戸切子へ。</p>
+        <span class="badge">動く歴史地図｜約2分</span>
+        <h3>鎌倉</h3>
+        <p>海の底だった三角の平地に、八幡宮から海まで一直線の道。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media v"><video src="media/hokkaido.mp4" poster="media/hokkaido.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">動く歴史地図｜約2分</span>
+        <h3>北海道</h3>
+        <p>地図の上の名前は、ずっと前からここにあった。地名の多くは、アイヌ語から。</p>
       </div>
     </div>
   </div>
-  <a class="more" href="https://www.youtube.com/@histori_rekishi" target="_blank" rel="noopener">YouTubeで見る →</a>
+  <a class="more" href="../map/">模型を自分で動かしてみる（43本）→</a>
+  <p class="ask">地域の地図を、さわれる形でサイトに置くこともできます。　<a href="../#contact">相談する →</a></p>
+</section>
+
+<section id="cg">
+  <div class="sh"><span class="en">History, in Motion</span><h2>動きだす歴史</h2><span class="note">3DCG（Blender）でつくる、歴史のもの</span></div>
+  <p class="intro">天守が組み上がり、絵本がひらき、カバがもう一度歩く。かたちのある歴史を、動かします。</p>
+  <div class="grid g-cg">
+    <div class="item" style="grid-column:1/-1">
+      <div class="media h"><video src="media/himeji.mp4" poster="media/himeji.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜約2分</span>
+        <h3>姫路城 大天守　外は五重、中は七階</h3>
+        <p>石垣が据わり、4つのブロックが積み木のように重なって、2本の大柱が貫く。中に入って地下1階から6階まで一段ずつ上がり、最上階の神さまへ。最後に白漆喰で塗りこめる。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+    <div class="item" style="grid-column:1/-1">
+      <div class="media h"><video src="media/nagoya-tenshu.mp4" poster="media/nagoya-tenshu.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜91秒</span>
+        <h3>名古屋城 大天守</h3>
+        <p>石垣から骨組み、壁と屋根。断面で地階の井戸から上へのぼり、金鯱が乗る。1周するあいだに銅瓦が緑青に変わる。「この姿は1945年まで」。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/ehon.mp4" poster="media/ehon.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜30秒</span>
+        <h3>飛び出す絵本　千年前と同じ紅葉</h3>
+        <p>百人一首の秋の歌3首が、光る切り絵になってひらく。竜田川、奥山の鹿、手向山の夕焼け。</p>
+        <p class="how">Blenderでつくる。曲はオリジナル</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/kaba.mp4" poster="media/kaba.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜35秒</span>
+        <h3>もう一度、歩く</h3>
+        <p>夜の展示室。脚を折られて眠る青いカバのファイアンスが、3000年ぶりに歩き出す。</p>
+        <p class="how">Blenderでつくる。曲はオリジナル</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/akazonae.mp4" poster="media/akazonae.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG＋AI動画｜35秒</span>
+        <h3>赤備え</h3>
+        <p>朱漆の具足が一枚ずつ組み上がり、空っぽの鎧が走り出す。霧の向こうに、赤備えの軍団。「赤は、受け継がれる。」</p>
+        <p class="how">Blenderで鎧をつくり、AI動画（Seedance）で動かす</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/haniwa.mp4" poster="media/haniwa.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜16秒</span>
+        <h3>机の上の古墳</h3>
+        <p>前方後円墳に円筒埴輪がならび、踊る埴輪と馬がコマ撮りのように跳ねる。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+  </div>
+  <p class="ask">展示や発信に使う、建物や道具の3DCGも。　<a href="../#contact">相談する →</a></p>
 </section>
 
 <section id="mv">
@@ -542,6 +492,126 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
       </div>
     </div>
   </div>
+  <p class="ask">MVは、企画から曲・映像まで。　<a href="../#contact">相談する →</a></p>
+</section>
+
+<section id="oto">
+  <div class="sh"><span class="en">History, Played</span><h2>鳴りだす歴史</h2><span class="note">3DCG（Blender）× 音楽シリーズ</span></div>
+  <p class="intro">古い楽器や、楽譜だけが残った曲を、3DCGの中でもう一度鳴らします。</p>
+  <div class="grid g-cg">
+    <div class="item">
+      <div class="media h"><video src="media/genkan.mp4" poster="media/genkan.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜68秒</span>
+        <h3>正倉院の阮咸と尺八 × 茉莉花</h3>
+        <p>月夜の正倉院で、螺鈿の阮咸と尺八が「茉莉花」（1804年の楽譜）を奏でる。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/orgel.mp4" poster="media/orgel.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜65秒</span>
+        <h3>オルゴール × モーツァルト K.616</h3>
+        <p>1791年、失われた機械オルガンの円筒のために書かれた曲を、19世紀スイス式の円筒オルゴールで。ピンの並びは楽譜から。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/hydraulis.mp4" poster="media/hydraulis.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜49秒</span>
+        <h3>水オルガン × セイキロスの墓碑銘</h3>
+        <p>紀元前3世紀に生まれた世界最古のパイプオルガンで、曲として丸ごと残る世界最古の歌を。夕焼けの円形闘技場に「生きているあいだは、輝いていなさい」。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/dotaku.mp4" poster="media/dotaku.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜79秒</span>
+        <h3>銅鐸と勾玉 × 木星</h3>
+        <p>星空にらせんを描いて浮かぶ銅鐸。打たれるたびに緑青から金へ、勾玉が音に合わせて跳ねる。曲はホルストの「木星」。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/jazz.mp4" poster="media/jazz.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜73秒</span>
+        <h3>ジャズ喫茶 × 円盤オルゴール</h3>
+        <p>19世紀の終わりに広まった円盤オルゴール。ゼンマイと星車が動いて、ジョプリンの「ソレース」が鳴る。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h"><video src="media/fossil.mp4" poster="media/fossil.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">3DCG｜86秒</span>
+        <h3>夜の博物館 × 化石</h3>
+        <p>サン＝サーンス《動物の謝肉祭》の「化石」を、イグアノドンの骨格の前でハープ・クラリネット・マリンバが合奏する。</p>
+        <p class="how">Blenderでつくり、音もコードで合成</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ippai">
+  <div class="sh"><span class="en">A Glass of Human History</span><h2>一杯の人類史</h2><span class="note">YouTubeチャンネル｜ナレーションつきの長尺の解説と、ショート</span></div>
+  <p class="intro">いまあたりまえにある暮らしや文化は、どこから来て、どう変わってきたのか。そのはじまりを、いちばん最初までさかのぼります。</p>
+  <div class="grid g-mv" style="margin-bottom:28px">
+    <div class="item">
+      <div class="media h yt" data-id="1BLX0x2WD_o"><img src="https://i.ytimg.com/vi/1BLX0x2WD_o/maxresdefault.jpg" alt="秀吉が聴いた音「ラウデ」" loading="lazy"><div class="pl"><span></span></div></div>
+      <div class="cap">
+        <span class="badge">長尺の解説｜10分</span>
+        <h3>秀吉が聴いた音「ラウデ」</h3>
+        <p>1591年、京都の聚楽第。ローマから帰ってきた4人の若者が、秀吉の前でヨーロッパの楽器を弾いた。その名前「ラウデ」をたどるとスペインへ、バグダッドへ。もうひとつの手がかりは、正倉院の琵琶に描かれた小さな絵にあった。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h yt" data-id="APMSmQNhxK4"><img src="https://i.ytimg.com/vi/APMSmQNhxK4/maxresdefault.jpg" alt="大航海時代の「驚異の部屋」" loading="lazy"><div class="pl"><span></span></div></div>
+      <div class="cap">
+        <span class="badge">長尺の解説｜26分</span>
+        <h3>大航海時代の「驚異の部屋」</h3>
+        <p>1735年、ハンブルクで、頭が7つある竜が売りに出されていた。ユニコーンの角、足のない鳥、海の向こうの羽根のかざり。めずらしい物を集めた部屋から、人はなぜ集めるのか、集めた物はどこへ行ったのかをたどる。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media h yt" data-id="TGTcEA_782A"><img src="https://i.ytimg.com/vi/TGTcEA_782A/maxresdefault.jpg" alt="奈良の僧が植えた謎の実" loading="lazy"><div class="pl"><span></span></div></div>
+      <div class="cap">
+        <span class="badge">長尺の解説｜15分</span>
+        <h3>奈良の僧が植えた謎の実</h3>
+        <p>1593年、奈良の僧の日記に「辛いこと、類がない」実が出てくる。胡椒と呼ばれたのに、胡椒の味がしない。その実が、海を渡って奈良まで来た道をたどる。</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid g-tate">
+    <div class="item">
+      <div class="media v"><video src="media/ippai_choco.mp4" poster="media/ippai_choco.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">ショート｜約1分</span>
+        <h3>チョコレート</h3>
+        <p>人は何千年ものあいだ、カカオを食べずに飲んでいた。マヤの泡立て、アステカの豆のお金、そして板チョコへ。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media v"><video src="media/ippai_ice.mp4" poster="media/ippai_ice.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">ショート｜約1分</span>
+        <h3>氷</h3>
+        <p>ほんの150年ほど前まで、夏の氷は宝物だった。砂漠の氷室から、ボストンの氷の船、五稜郭のお堀まで。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="media v"><video src="media/ippai_glass.mp4" poster="media/ippai_glass.jpg" controls playsinline preload="none"></video></div>
+      <div class="cap">
+        <span class="badge">ショート｜約1分</span>
+        <h3>ガラス</h3>
+        <p>きらきら光るガラスは、はじめ宝石のまねをして作られた。黒曜石からローマ、正倉院の切子、江戸切子へ。</p>
+      </div>
+    </div>
+  </div>
+  <a class="more" href="https://www.youtube.com/@histori_rekishi" target="_blank" rel="noopener">YouTubeで見る →</a>
 </section>
 
 <div class="cta">
@@ -551,6 +621,7 @@ footer{text-align:center;padding:10px 0 40px;font-size:.75rem;letter-spacing:.14
     <a class="btn btn-blue" href="../#contact">制作のご相談</a>
     <a class="btn btn-line" href="../#price">料金の目安</a>
   </div>
+  <a class="to-letter" href="../letter/?from=video"><img src="../letter/img/maru.jpg" alt=""><span><small>無料・登録のお礼に中世のマーケット</small>メルマガを受けとる →</span></a>
 </div>
 </main>
 
