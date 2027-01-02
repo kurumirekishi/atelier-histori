@@ -126,6 +126,13 @@
     font-family:var(--mincho);font-weight:700;font-size:16px;letter-spacing:.3em;color:rgba(31,26,20,.82);
     text-shadow:0 0 8px rgba(242,230,196,1),0 0 2px rgba(242,230,196,1)}
   .geo.water{color:var(--gunjo)}
+  /* いまの目印: 昔の名札（和紙・明朝）と見分けがつくように、紺地に白のゴシック */
+  .ima{position:fixed;z-index:4;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;transition:opacity .3s;font-family:var(--gothic);font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.5;
+    background:#1d3b6e;color:#fff;border:1px solid rgba(255,255,255,.85);border-radius:9px;padding:0 8px}
+  .ima.far{font-size:12px;padding:2px 12px;border-radius:12px}
+  .card .imalg{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-2)}
+  .imalg s{display:inline-block;width:18px;height:3px;background:#fff;border:1.5px solid #1d3b6e;margin-right:7px;vertical-align:middle}
+  @media (max-width:820px){ .tools #bXray,.tools #bIma,.tools #bCloud,.tools #bSpin{padding:4px 6px!important;letter-spacing:0;gap:5px} .card:not(.open) .imalg{display:none} .ima{font-size:11px;padding:0 6px} .ima.far{font-size:11.5px} }
   .off{opacity:0 !important}
 
   /* recording mode */
@@ -138,7 +145,7 @@
   body.rec #comp{display:block}
   body.rec .recbar{display:flex}
   body.rec #stage{visibility:hidden}
-  body.rec .plaque,body.rec .card,body.rec .tl,body.rec .lbl,body.rec .geo,body.rec #vig,body.rec #lsvg{display:none}
+  body.rec .plaque,body.rec .card,body.rec .tl,body.rec .lbl,body.rec .ima,body.rec .geo,body.rec #vig,body.rec #lsvg{display:none}
   body.rec #gstage{visibility:hidden}
 
   @media (max-width:820px){
@@ -174,10 +181,11 @@
     <div class="daisen"><h1>京都</h1><span class="seal">ひす鳥</span></div>
     <p class="sub">家は 消えても<br>月は いまも ここに のぼる。</p>
   </div>
-  <div class="meta">古墳時代〜いま ・ 北が上 ・ 標高＝国土地理院（高さ2.5倍） ・ 川・線路＝© OpenStreetMap contributors ・ 模型と印は大きく強調 ・ 線は目安</div>
+  <div class="meta">古墳時代〜いま ・ 北が上 ・ 標高＝国土地理院（高さ2.5倍） ・ 川・いまの通り＝© OpenStreetMap contributors ・ 模型と印は大きく強調 ・ 線は目安</div>
   <nav class="tools" aria-label="表示">
     <div class="grp">
       <button id="bXray"><span class="sw"></span>名前をすべて</button>
+      <button id="bIma"><span class="sw"></span>いまの目印</button>
       <button id="bCloud" class="on"><span class="sw"></span>金雲</button>
       <button id="bSpin" class="on"><span class="sw"></span>ゆっくり回す</button>
     </div>
@@ -201,6 +209,7 @@
   <div class="note fire" id="cFire" hidden><i></i><span></span></div>
   <div class="note end" id="cEnd" hidden><i></i><span></span></div>
   <div class="note under" id="cUnder" hidden><i></i><span></span></div>
+  <p class="imalg" id="imaLg" hidden><s></s>いまの通り（© OpenStreetMap contributors）。いまの五条通は、昔の五条（いまの松原通）より約300m南。</p>
   <div class="legend">
     <div class="lt">凡例</div>
     <ul id="legend"></ul>
@@ -998,7 +1007,7 @@ let FIN=null; const MYT=new THREE.Vector3();
 const HOOK_A=[-25,0,20,760,0.12], HOOK_B=[-13,0,-14,118,0.62];
 
 function earlyOut(i,ms0,ms1){ if(T<i-0.02) return 1; if(tw&&tw.from>=i-0.001) return 0; if(!tw&&HC&&HC.i===i){ const H=STOPS[i].hold||HOLD; return 1-ss(H-ms0,H-ms1,_now-HC.t); } return T>i+0.02?0:1; }
-let FREE_T=-1, FREE_P=0;   /* 触ったら自由に見られる（2026-12-22）: 場面が動いた時刻より後に回す・寄る・動かすをしたら、次に場面が動くまでカメラを決めた位置へ戻さない。動画の書き出しでは使わない */
+let FREE_T=0, FREE_P=0;   /* 触ったら自由に見られる（2026-12-22）: 場面が動いた時刻より後に回す・寄る・動かすをしたら、次に場面が動くまでカメラを決めた位置へ戻さない。動画の書き出しでは使わない */
 let HKOFF=null, HC=null, FV=null;      /* 冒頭のカメラを離れた時刻（問いの字幕を消す合図） */
 const b0=i=>at(i)&&!tw;
 function pers(i,dur,delay){ if(T<i-0.02) return 0; if(at(i)) return bt(i,dur,delay); return 1; }
@@ -1249,6 +1258,50 @@ const bX=$('bXray');
 bX.onclick=()=>{ allNames=!allNames; bX.classList.toggle('on',allNames); };
 const bCloud=$('bCloud'); bCloud.onclick=()=>{ state.clouds=!state.clouds; bCloud.classList.toggle('on',state.clouds); clouds.forEach(c=>c.m.visible=state.clouds); };
 
+
+const IMA_ROAD={"三条通":[[135.72,35.00828],[135.72477,35.00834],[135.72795,35.00826],[135.72954,35.00836],[135.73432,35.00846],[135.73909,35.00847],[135.74227,35.00854],[135.7534,35.00856],[135.76613,35.00864],[135.76931,35.00881],[135.77567,35.0094],[135.77886,35.0095],[135.78045,35.00936],[135.78204,35.00927],[135.78363,35.00937],[135.78522,35.00952],[135.78681,35.00946],[135.7884,35.00932]],"四条通":[[135.72,35.00359],[135.72477,35.00346],[135.72636,35.00346],[135.7343,35.00359],[135.74224,35.00361],[135.74542,35.00357],[135.75654,35.0037],[135.75972,35.00366],[135.76608,35.0037],[135.77084,35.00381],[135.77561,35.00383]],"五条通":[[135.72,34.99611],[135.72478,34.99607],[135.73116,34.99619],[135.73275,34.99618],[135.73435,34.99611],[135.73754,34.99611],[135.74232,34.99617],[135.7487,34.99633],[135.75029,34.99634],[135.75826,34.99624],[135.76145,34.99616],[135.76464,34.99603],[135.76623,34.99589],[135.76783,34.9957],[135.77102,34.99523],[135.77261,34.99496],[135.77421,34.99458],[135.7758,34.99416]]};
+const IMA={on:false,fade:0,items:[],lines:[]};
+const IMA_ST=(p=>[p[0],Math.max(heightAt(p[0],p[1]),0.05)+0.35,p[1]])(P_(34.9856,135.7586));
+{ const mk=(col,op,ro,off)=>new THREE.MeshBasicMaterial({color:C(col),side:THREE.DoubleSide,transparent:true,opacity:op,toneMapped:false,fog:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:off,polygonOffsetUnits:off*4});
+  Object.entries(IMA_ROAD).forEach(([n,A])=>{ const P=A.map(p=>LL(p[1],p[0])), Q=[]; for(let i=0;i<P.length-1;i++){ const [ax,az]=P[i],[bx,bz]=P[i+1], m=Math.max(1,Math.ceil(Math.hypot(bx-ax,bz-az)*2)); for(let k=0;k<m;k++) Q.push([ax+(bx-ax)*k/m,az+(bz-az)*k/m]); } Q.push(P[P.length-1]);
+    const Y=Q.map(p=>Math.max(heightAt(p[0],p[1]),heightAt(p[0],p[1]+0.6),heightAt(p[0],p[1]-0.6),0.05)+0.3);
+    const pair=[[mk('#1d3b6e',0.95,7,-3),0.0019,7],[mk('#ffffff',1,8,-5),0.0009,8]].map(([mat,w,ro])=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(Q.length*6),3)); const ix=[]; for(let i=0;i<Q.length-1;i++){ const a=i*2; ix.push(a,a+1,a+2,a+1,a+3,a+2); } g.setIndex(ix); const m=new THREE.Mesh(g,mat); m.frustumCulled=false; m.renderOrder=ro; m.visible=false; scene.add(m);
+      return {m,w,last:-1,op:mat.opacity,set(D){ const W=this.w*Math.max(D,8); if(Math.abs(W-this.last)<W*0.01) return; this.last=W; const a=g.attributes.position.array; Q.forEach(([x,z],i)=>{ const t=W*clamp(0.15+i/7,0,1); a[i*6]=x; a[i*6+1]=Y[i]; a[i*6+2]=z-t; a[i*6+3]=x; a[i*6+4]=Y[i]; a[i*6+5]=z+t; }); g.attributes.position.needsUpdate=true; }}; });
+    IMA.lines.push(...pair);
+    const at0={'三条通':-22,'四条通':-26,'五条通':-30}[n];
+    IMA.items.push({n:'いまの'+n,pts:Q.map((p,i)=>[p[0],Y[i],p[1]]),pref:p=>Math.abs(p[0]-at0),road:true}); });
+  const st=disc('#1d3b6e',3.0,HARDTEX), st2=disc('#ffffff',1.5,HARDTEX); st.renderOrder=9; st2.renderOrder=10; IMA.st=[st,st2];
+  const up=(x,z,h)=>[x,Math.max(heightAt(x,z),0.05)+(h||0.3),z];
+  const riv=RIVERS.filter(r=>r.n==='鴨川').reduce((a,r)=>a.concat(r.P),[]).filter(p=>p[1]>-45&&p[1]<75);
+  IMA.items.push({n:'京都駅',pts:[IMA_ST],pref:()=>0,dot:true});
+  IMA.items.push({n:'東山',pts:[[35.0000,135.7875],[34.9965,135.7870],[35.0035,135.7880],[35.0070,135.7890],[34.9930,135.7860],[35.0110,135.7950],[35.0000,135.7840],[34.9890,135.7840],[35.0050,135.7845],[34.9780,135.7850],[34.9690,135.7830]].map(q=>{ const p=P_(q[0],q[1]); return up(p[0],p[1]); }),pref:(p,i)=>i*3});
+  IMA.items.push({n:'鴨川',pts:riv.map(p=>up(p[0],p[1])),pref:p=>Math.abs(p[2]-(orbit.dist>200?58:2))}); }
+IMA.items.forEach(it=>{ const el=document.createElement('div'); el.className='ima off'; el.textContent=it.n; document.body.appendChild(el); it.el=el; it.cur=-1; });
+const imaFar=document.createElement('div'); imaFar.className='ima far off'; document.body.appendChild(imaFar);
+const IMA_Q=el=>{ if(!el._w||el._iw!==innerWidth){ el._w=el.offsetWidth; el._h=el.offsetHeight; el._iw=innerWidth; } };
+const IMA_V=new THREE.Vector3();
+function imaPx(p){ IMA_V.set(p[0],p[1],p[2]).project(camera); if(IMA_V.z>1) return null; return [(IMA_V.x+1)/2*innerWidth,(1-IMA_V.y)/2*innerHeight]; }
+let imaUI=[], imaUIt=-1e9;
+/* 名札は線の上をすべらせて、昔の名札・解説の札・道具と重ならない所に置く。一度決めた所は、重なるまで動かさない */
+function updateIma(now){ const show=IMA.on&&!rec; IMA.fade+=((show?1:0)-IMA.fade)*0.16; const a=show?IMA.fade:0, D=orbit.dist, vis=a>0.02;
+  IMA.lines.forEach(l=>{ l.m.visible=vis; if(vis){ l.m.material.opacity=l.op*a; l.set(D); } });
+  IMA.st.forEach((d,i)=>putDisc(d,[IMA_ST[0],IMA_ST[2]],vis?a:0,1,IMA_ST[1]));
+  if(!show){ IMA.items.forEach(it=>it.el.classList.add('off')); imaFar.classList.add('off'); return; }
+  if(now-imaUIt>250){ imaUIt=now; imaUI=[...document.querySelectorAll('.card,.tl,.tools button,.tools a,.tools .vl,.daisen,.sub,.meta')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0).map(r=>[r.left,r.top,r.right,r.bottom]); }
+  const ob=imaUI.slice(); document.querySelectorAll('.lbl:not(.off)').forEach(e=>{ IMA_Q(e); const x=parseFloat(e.style.left), y=parseFloat(e.style.top); ob.push([x-e._w/2,y-e._h,x+e._w/2,y+7]); });
+  const free=(b,g)=>b[0]>6&&b[2]<innerWidth-6&&b[1]>6&&b[3]<innerHeight-6&&!ob.some(o=>b[0]<o[2]+g&&b[2]>o[0]-g&&b[1]<o[3]+g&&b[3]>o[1]-g);
+  let near=D>70?1:0; { const q=imaPx(IMA_ST); if(q&&q[0]>0&&q[0]<innerWidth&&q[1]>0&&q[1]<innerHeight) near=1; } { const f=D>200; if(f!==IMA.far){ IMA.far=f; IMA.items.forEach(it=>it.cur=-1); } }
+  [0,1,2,3,4,5].forEach(k=>{ const it=IMA.items[k], el=it.el; IMA_Q(el); const w=el._w/2, h=el._h/2;
+    const spots=it.dot?[[0,h+9],[0,-h-9],[w+10,0],[-w-10,0]]:[[0,0]];
+    const box=(i,g)=>{ const L=it.pts.length, e=it.road&&i>=L, q=imaPx(it.pts[e?(i===L?0:L-1):(i/spots.length)|0]); if(!q) return null; const s=e?[i===L?-w-3:w+3,0]:spots[i%spots.length], x=q[0]+s[0], y=q[1]+s[1]; return free([x-w,y-h,x+w,y+h],g)?[x,y]:null; };
+    let p=it.cur>=0?box(it.cur,1):null;
+    if(!p){ it.cur=-1; let best=1e9; const n=it.pts.length*spots.length+(it.road?2:0); for(let i=0;i<n;i++){ const c=it.road&&i>=it.pts.length?900+i:it.pref(it.pts[(i/spots.length)|0],(i/spots.length)|0)+(i%spots.length); if(c>=best) continue; const q=box(i,5); if(q){ best=c; p=q; it.cur=i; } } }
+    if(p){ el.style.left=p[0]+'px'; el.style.top=p[1]+'px'; ob.push([p[0]-w,p[1]-h,p[0]+w,p[1]+h]); if(k<4) near++; } el.classList.toggle('off',!p); });
+  /* 寄っていて通りも駅も見えない場面: いまの京都駅からの向きと距離を1行だけ */
+  let fp=null; if(!near&&!(innerWidth<=820&&document.querySelector('.card').classList.contains('open'))){ const x=orbit.target.x-IMA_ST[0], z=orbit.target.z+orbit.dist*0.14-IMA_ST[2], km=Math.hypot(x,z)/10, dir=['北','北東','東','南東','南','南西','西','北西'][((Math.round(Math.atan2(x,-z)/(Math.PI/4))%8)+8)%8]; const tx='ここは いまの京都駅から '+dir+'へ 約'+Math.round(km)+'km'; if(imaFar._t!==tx){ imaFar.textContent=imaFar._t=tx; imaFar._w=0; } IMA_Q(imaFar); const w=imaFar._w/2, h=imaFar._h/2, cr=document.querySelector('.card').getBoundingClientRect(), mob=innerWidth<=820, tb=mob?cr.top:document.querySelector('.tl').getBoundingClientRect().top, cx=innerWidth/2;
+    for(let y=tb-h-10;y>innerHeight*0.3&&!fp;y-=6) if(free([cx-w,y-h,cx+w,y+h],4)) fp=[cx,y]; if(fp){ imaFar.style.left=fp[0]+'px'; imaFar.style.top=fp[1]+'px'; } } imaFar.classList.toggle('off',!fp); }
+const bIma=$('bIma'); bIma.onclick=()=>{ IMA.on=!IMA.on; bIma.classList.toggle('on',IMA.on); $('imaLg').hidden=!IMA.on; imaUIt=-1e9; };
+
 /* ============ timeline ============ */
 const track=$('track'), head=$('head'), fillbar=$('fillbar'), ticker=$('ticker');
 const pct=t=>(t/(NS-1)*100);
@@ -1467,6 +1520,7 @@ function frame(){
   applyCamera(); renderer.render(scene,camera); renderGlobe();
   if(rec){ cx2.drawImage(recBg(),0,0); cx2.drawImage(canvas,0,0,rec.W,rec.H); drawGlobeComp(cx2,rec.W,rec.H); drawOverlay(cx2,rec.W,rec.H,T,y,now); }
   else { updateCard(T); updateLabels(T,y); }
+  updateIma(now);
   requestAnimationFrame(frame);
 }
 frame();
