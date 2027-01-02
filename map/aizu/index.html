@@ -1087,7 +1087,7 @@ let FIN=null; const MYT=new THREE.Vector3();
 const HOOK_A=[-50,0,-110,1450,0.12], HOOK_B=[-45,0,-110,820,0.46];
 
 function earlyOut(i,ms0,ms1){ if(T<i-0.02) return 1; if(tw&&tw.from>=i-0.001) return 0; if(!tw&&HC&&HC.i===i){ const H=STOPS[i].hold||HOLD; return 1-ss(H-ms0,H-ms1,_now-HC.t); } return T>i+0.02?0:1; }
-let FREE_T=-1, FREE_P=0;   /* 触ったら自由に見られる（2026-12-22）: 場面が動いた時刻より後に回す・寄る・動かすをしたら、次に場面が動くまでカメラを決めた位置へ戻さない。動画の書き出しでは使わない */
+let FREE_T=0, FREE_P=0;   /* 触ったら自由に見られる（2026-12-22）: 場面が動いた時刻より後に回す・寄る・動かすをしたら、次に場面が動くまでカメラを決めた位置へ戻さない。動画の書き出しでは使わない */
 let HKOFF=null, HC=null, FV=null;      /* 冒頭のカメラを離れた時刻（問いの字幕を消す合図） */
 const b0=i=>at(i)&&!tw;
 function pers(i,dur,delay){ if(T<i-0.02) return 0; if(at(i)) return bt(i,dur,delay); return 1; }
