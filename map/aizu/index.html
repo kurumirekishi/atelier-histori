@@ -1401,7 +1401,7 @@ const V=new THREE.Vector3();
 function projectTo(p,W,Hh){ V.copy(p).project(camera); if(V.z>1||Math.abs(V.x)>1.1||Math.abs(V.y)>1.1) return null; return [(V.x+1)/2*W,(1-V.y)/2*Hh]; }
 function labelOn(E,t){ return E.xray==='buried'? (state.xray&&t>E.td) : E.alive; }
 function updateLabels(t,y){
-  const put=(el,on,p)=>{ let q=null; if(on) q=projectTo(p,innerWidth,innerHeight); if(q){ el.style.left=q[0]+'px'; el.style.top=q[1]+'px'; } el.classList.toggle('off',!q); };
+  const put=(el,on,p)=>{ let q=null; if(on) q=projectTo(p,innerWidth,innerHeight); if(q){ let x=q[0]; if(innerWidth/innerHeight<0.7){ const w=el.offsetWidth/2+6; x=x<0?x+w:x>innerWidth?x-w:clamp(x,w,innerWidth-w); } el.style.left=x+'px'; el.style.top=q[1]+'px'; } el.classList.toggle('off',!q); };
   labels.forEach(({E,el})=>put(el,labelOn(E,t),E.center));
   MOMENTS.forEach(m=>{ put(m.el,m.show(y),m.p); if(m.ln){ const on=!m.el.classList.contains('off'); const q=on?projectTo(m.p,innerWidth,innerHeight):null, gq=on?projectTo(m.g,innerWidth,innerHeight):null; if(q&&gq&&isFinite(q[0])&&isFinite(gq[0])){ m.ln.setAttribute('x1',q[0]); m.ln.setAttribute('y1',q[1]); m.ln.setAttribute('x2',gq[0]); m.ln.setAttribute('y2',gq[1]); m.ln.style.display=''; } else m.ln.style.display='none'; } });
   GEO.forEach(g=>put(g.el,g.show(y),g.p));
